@@ -67,6 +67,9 @@ namespace nexyth
             std::string layoutBuffer() const { return layout_buffer_; }
             const std::vector<std::string>& layoutNames() const { return layout_names_; }
             std::size_t layoutIndex() const { return layout_index_; }
+            std::string layoutFilter() const { return layout_filter_; }
+            bool layoutFiltering() const { return layout_filtering_; }
+            std::vector<std::string> filteredLayoutNames() const;
             std::vector<std::pair<std::string, std::string>> filteredBindings() const;
 
             void refresh();
@@ -104,6 +107,9 @@ namespace nexyth
             void layoutListApply();
             void layoutListDelete();
             void layoutListCancel();
+            void appendLayoutFilter(char character);
+            void backspaceLayoutFilter();
+            void clearLayoutFilter();
             void helpScroll(int delta);
             void appendHelpFilter(char character);
             void backspaceHelpFilter();
@@ -169,6 +175,8 @@ namespace nexyth
             std::string layout_buffer_;
             std::vector<std::string> layout_names_;
             std::size_t layout_index_ = 0;
+            std::string layout_filter_;
+            bool layout_filtering_ = false;
             std::string clipboard_;
             std::size_t help_offset_ = 0;
             std::size_t theme_index_ = 0;
