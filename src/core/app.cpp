@@ -497,13 +497,61 @@ namespace nexyth
 
             if (overlay_ == Overlay::Layouts)
             {
-                if (token == "<Up>" || token == "k")
+                if (token == "<Up>")
                 {
                     layoutListPrevious();
                     return true;
                 }
 
-                if (token == "<Down>" || token == "j")
+                if (token == "<Down>")
+                {
+                    layoutListNext();
+                    return true;
+                }
+
+                if (token == "<BS>" || raw == "\x7F")
+                {
+                    backspaceLayoutFilter();
+                    return true;
+                }
+
+                if (token == "<Esc>")
+                {
+                    if (layout_filtering_) clearLayoutFilter();
+                    else layoutListCancel();
+                    return true;
+                }
+
+                if (layout_filtering_)
+                {
+                    if (token == "<CR>" || token == "Enter")
+                    {
+                        layoutListApply();
+                        return true;
+                    }
+
+                    if (token == "D")
+                    {
+                        layoutListDelete();
+                        return true;
+                    }
+
+                    if (raw.size() == 1 && static_cast<unsigned char>(raw[0]) >= 0x20)
+                    {
+                        appendLayoutFilter(raw[0]);
+                        return true;
+                    }
+
+                    return true;
+                }
+
+                if (token == "k")
+                {
+                    layoutListPrevious();
+                    return true;
+                }
+
+                if (token == "j")
                 {
                     layoutListNext();
                     return true;
@@ -521,9 +569,24 @@ namespace nexyth
                     return true;
                 }
 
-                if (token == "<Esc>" || token == "q")
+                if (token == "q")
                 {
                     layoutListCancel();
+                    return true;
+                }
+
+                if (token == "/")
+                {
+                    layout_filtering_ = true;
+                    layout_filter_.clear();
+                    layout_index_ = 0;
+                    refresh();
+                    return true;
+                }
+
+                if (raw.size() == 1 && static_cast<unsigned char>(raw[0]) >= 0x20)
+                {
+                    appendLayoutFilter(raw[0]);
                     return true;
                 }
 
@@ -1867,6 +1930,8 @@ namespace nexyth
                 }
 
                 layout_index_ = 0;
+                layout_filter_.clear();
+                layout_filtering_ = false;
                 overlay_ = Overlay::Layouts;
                 clearPending();
                 refresh();
@@ -1880,9 +1945,10 @@ namespace nexyth
             */
             void App::layoutListNext()
             {
-                if (layout_names_.empty()) return;
+                const auto names = filteredLayoutNames();
+                if (names.empty()) return;
 
-                layout_index_ = (layout_index_ + 1) % layout_names_.size();
+                layout_index_ = (layout_index_ + 1) % names.size();
                 refresh();
             }
             //!
@@ -1894,9 +1960,10 @@ namespace nexyth
             */
             void App::layoutListPrevious()
             {
-                if (layout_names_.empty()) return;
+                const auto names = filteredLayoutNames();
+                if (names.empty()) return;
 
-                layout_index_ = (layout_index_ + layout_names_.size() - 1) % layout_names_.size();
+                layout_index_ = (layout_index_ + names.size() - 1) % names.size();
                 refresh();
             }
             //!
@@ -1908,13 +1975,12 @@ namespace nexyth
             */
             void App::layoutListApply()
             {
-                if (layout_index_ >= layout_names_.size())
-                {
-                    layoutListCancel();
-                    return;
-                }
+                const auto names = filteredLayoutNames();
+                if (names.empty()) return;
 
-                const std::string name = layout_names_[layout_index_];
+                if (layout_index_ >= names.size()) layout_index_ = 0;
+
+                const std::string name = names[layout_index_];
                 LayoutSnapshot snapshot;
                 std::string error;
 
@@ -1942,6 +2008,9 @@ namespace nexyth
 
                 overlay_ = Overlay::None;
                 layout_names_.clear();
+                layout_index_ = 0;
+                layout_filter_.clear();
+                layout_filtering_ = false;
                 statusMessage("layout restored: " + name);
             }
             //!
@@ -1953,13 +2022,12 @@ namespace nexyth
             */
             void App::layoutListDelete()
             {
-                if (layout_index_ >= layout_names_.size())
-                {
-                    layoutListCancel();
-                    return;
-                }
+                const auto names = filteredLayoutNames();
+                if (names.empty()) return;
 
-                const std::string name = layout_names_[layout_index_];
+                if (layout_index_ >= names.size()) layout_index_ = 0;
+
+                const std::string name = names[layout_index_];
                 std::string error;
 
                 if (!LayoutStore::remove(name, error))
@@ -1977,7 +2045,8 @@ namespace nexyth
                     return;
                 }
 
-                layout_index_ = std::min(layout_index_, layout_names_.size() - 1);
+                const auto filtered = filteredLayoutNames();
+                layout_index_ = filtered.empty() ? 0 : std::min(layout_index_, filtered.size() - 1);
                 statusMessage("layout deleted: " + name);
             }
             //!
@@ -1991,7 +2060,79 @@ namespace nexyth
             {
                 overlay_ = Overlay::None;
                 layout_names_.clear();
+                layout_index_ = 0;
+                layout_filter_.clear();
+                layout_filtering_ = false;
                 refresh();
+            }
+            //!
+
+            /*!
+                Layout List Filter
+            */
+
+            /*!
+                Append to Layout List Filter
+
+                !_method
+            */
+            void App::appendLayoutFilter(char character)
+            {
+                if (layout_filter_.size() >= 120) return;
+
+                layout_filtering_ = true;
+                layout_filter_ += character;
+                layout_index_ = 0;
+                refresh();
+            }
+            //!
+
+            /*!
+                Backspace Layout List Filter
+
+                !_method
+            */
+            void App::backspaceLayoutFilter()
+            {
+                if (!layout_filtering_ || layout_filter_.empty()) return;
+
+                layout_filter_.pop_back();
+                layout_index_ = 0;
+                refresh();
+            }
+            //!
+
+            /*!
+                Clear Layout List Filter
+
+                !_method
+            */
+            void App::clearLayoutFilter()
+            {
+                if (!layout_filtering_ && layout_filter_.empty()) return;
+
+                layout_filtering_ = false;
+                layout_filter_.clear();
+                layout_index_ = 0;
+                refresh();
+            }
+            //!
+
+            /*!
+                Filtered Layout Names
+
+                !_method
+            */
+            std::vector<std::string> App::filteredLayoutNames() const
+            {
+                if (!layout_filtering_ || layout_filter_.empty()) return layout_names_;
+
+                std::vector<std::string> result;
+                for (const auto& name : layout_names_)
+                {
+                    if (containsInsensitive(name, layout_filter_)) result.push_back(name);
+                }
+                return result;
             }
             //!
         //!

@@ -949,23 +949,35 @@ namespace nexyth
         const Rect box = centeredBox(width, height, 60, 16);
         fillRect(canvas, box, " ", fill);
         drawBox(canvas, box, fill);
-        writeText(canvas, box.x + 1, box.y, " nexyth layouts (j/k, Enter restore, D delete, Esc cancel)", fill);
+        writeText(canvas, box.x + 1, box.y, " nexyth layouts (Enter restore, D delete, Esc close)", fill);
+
+        if (app_.layoutFiltering())
+        {
+            const std::string filter = " filter: " + app_.layoutFilter() + " (arrows select, Esc clear)";
+            writeText(canvas, box.x + 1, box.y + 1, filter.substr(0, static_cast<std::size_t>(box.width - 2)), fill);
+        }
+        else
+        {
+            writeText(canvas, box.x + 1, box.y + 1, " j/k select; type or / to filter", fill);
+        }
+
         const Canvas::Stylizer normalStyle = fill;
         const Canvas::Stylizer selectedStyle = selected;
 
-        const auto& names = app_.layoutNames();
+        const auto names = app_.filteredLayoutNames();
         const std::size_t index = app_.layoutIndex();
         const std::size_t start = index > 10 ? index - 10 : 0;
 
         if (names.empty())
         {
-            writeText(canvas, box.x + 1, box.y + 2, " no saved layouts", fill);
+            const std::string empty = app_.layoutFiltering() ? " no matching layouts" : " no saved layouts";
+            writeText(canvas, box.x + 1, box.y + 3, empty, fill);
         }
 
-        for (std::size_t i = start; i < names.size() && i - start + 2 < static_cast<std::size_t>(box.height); ++i)
+        for (std::size_t i = start; i < names.size() && i - start + 3 < static_cast<std::size_t>(box.height) - 1; ++i)
         {
             const std::string prefix = i == index ? "> " : "  ";
-            writeText(canvas, box.x + 1, box.y + 2 + static_cast<int>(i - start), prefix + names[i], i == index ? selectedStyle : normalStyle);
+            writeText(canvas, box.x + 1, box.y + 3 + static_cast<int>(i - start), prefix + names[i], i == index ? selectedStyle : normalStyle);
         }
     }
     //!
