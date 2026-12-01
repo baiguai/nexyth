@@ -234,7 +234,11 @@ namespace nexyth
     */
     void Workspace::newTab(int columns, int rows)
     {
-        auto pane = makePane(columns, rows);
+        std::string cwd;
+
+        if (auto current = focusedPane()) cwd = current->cwd();
+
+        auto pane = makePane(columns, rows, {}, cwd);
         Tab tab;
         tab.root = makePaneNode(pane);
         tab.focusId = pane->id();
@@ -276,7 +280,7 @@ namespace nexyth
         auto current = findPane(tab.root, tab.focusId);
         if (!current || !current->pane) return;
 
-        auto fresh = makePane(columns, rows);
+        auto fresh = makePane(columns, rows, {}, current->pane->cwd());
         const SplitKind kind = vertical ? SplitKind::SideBySide : SplitKind::Stacked;
         auto split = makeSplitNode(current, makePaneNode(fresh), kind);
         replacePane(tab.root, tab.focusId, split);
@@ -294,7 +298,12 @@ namespace nexyth
         Tab& tab = tabs_[active_];
         if (!tab.root) return;
 
-        auto fresh = makePane(columns, rows);
+        std::string cwd;
+        const auto current = findPane(tab.root, tab.focusId);
+
+        if (current && current->pane) cwd = current->pane->cwd();
+
+        auto fresh = makePane(columns, rows, {}, cwd);
         const SplitKind kind =
         vertical ? SplitKind::SideBySide : SplitKind::Stacked;
         tab.root = makeSplitNode(tab.root, makePaneNode(fresh), kind);
@@ -464,6 +473,23 @@ namespace nexyth
         }
 
         active_ = std::clamp(snapshot.activeIndex, 0, static_cast<int>(tabs_.size()) - 1);
+    }
+    //!
+
+    /*!
+        Reset to the Initial Workspace
+
+        Recreates a single fresh tab and pane, discarding every current tab,
+        split and pane, exactly as when the application first starts.
+
+        !_method
+    */
+    void Workspace::reset(int columns, int rows)
+    {
+        tabs_.clear();
+        active_ = 0;
+        next_id_ = 1;
+        createInitial(columns, rows);
     }
     //!
 }

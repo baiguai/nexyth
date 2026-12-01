@@ -59,6 +59,7 @@ namespace nexyth
 
             LayoutSnapshot snapshot() const;
             void restore(const LayoutSnapshot& snapshot, int columns, int rows);
+            void reset(int columns, int rows);
             //<<
         //!
 

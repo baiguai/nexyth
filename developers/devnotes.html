@@ -1297,7 +1297,7 @@
               {
                 "id": "2189eabf",
                 "title": "The Action Registry",
-                "content": "The Action Registry\n\nActionRegistry::ActionRegistry()\n{\n    add(*this, \"plex\", [](App& app, const auto&) { app.setMode(Mode::Normal); });\n    add(*this, \"normal\", [](App& app, const auto&) { app.enterNormal(); });\n    add(*this, \"normal-home\", [](App& app, const auto&) { app.enterNormal(true, false); });\n    add(*this, \"normal-end\", [](App& app, const auto&) { app.enterNormal(false, true); });\n    add(*this, \"visual\", [](App& app, const auto&) { app.enterVisual(); });\n    add(*this, \"select-start\", [](App& app, const auto&) { app.startSelection(); });\n    add(*this, \"visual-exit\", [](App& app, const auto&) { app.exitVisual(); });\n    add(*this, \"help\", [](App& app, const auto&) { app.toggleHelp(); });\n    add(*this, \"tab-list\", [](App& app, const auto&) { app.toggleTabs(); });\n    add(*this, \"theme-list\", [](App& app, const auto&) { app.toggleThemes(); });\n    add(*this, \"quit\", [](App& app, const auto&) { app.quit(); });\n\n    add(*this, \"focus-left\", [](App& app, const auto&) { app.focusDirection(-1, 0); });\n    add(*this, \"focus-right\", [](App& app, const auto&) { app.focusDirection(1, 0); });\n    add(*this, \"focus-up\", [](App& app, const auto&) { app.focusDirection(0, -1); });\n    add(*this, \"focus-down\", [](App& app, const auto&) { app.focusDirection(0, 1); });\n    add(*this, \"focus-next\", [](App& app, const auto&) { app.focusNext(); });\n    add(*this, \"focus-previous\", [](App& app, const auto&) { app.focusPrevious(); });\n\n    add(*this, \"split-horizontal\", [](App& app, const auto&) { app.splitWindow(false); });\n    add(*this, \"split-vertical\", [](App& app, const auto&) { app.splitWindow(true); });\n    add(*this, \"split-pane-horizontal\", [](App& app, const auto&) { app.splitFocused(false); });\n    add(*this, \"split-pane-vertical\", [](App& app, const auto&) { app.splitFocused(true); });\n    add(*this, \"close-pane\", [](App& app, const auto&) { app.closePane(); });\n\n    add(*this, \"new-tab\", [](App& app, const auto&) { app.newTab(); });\n    add(*this, \"rename-tab\", [](App& app, const auto&) { app.startRenameTab(); });\n    add(*this, \"close-tab\", [](App& app, const auto&) { app.closeTab(); });\n    add(*this, \"tab-next\", [](App& app, const auto&) { app.nextTab(); });\n    add(*this, \"tab-prev\", [](App& app, const auto&) { app.previousTab(); });\n    add(*this, \"tab-select\", [](App& app, const auto& args){ app.selectTab(toInt(args, 0, 1)); });\n    add(*this, \"layout-save\", [](App& app, const auto&) { app.startLayoutSave(); });\n    add(*this, \"layout-list\", [](App& app, const auto&) { app.toggleLayoutList(); });\n\n    add(*this, \"resize-mode\", [](App& app, const auto&) { app.toggleResizeMode(); });\n    add(*this, \"resize-left\", [](App& app, const auto& args) { app.resizeFocused(-1, 0, toInt(args, 0, 0)); });\n    add(*this, \"resize-right\", [](App& app, const auto& args) { app.resizeFocused(1, 0, toInt(args, 0, 0)); });\n    add(*this, \"resize-up\", [](App& app, const auto& args) { app.resizeFocused(0, -1, toInt(args, 0, 0)); });\n    add(*this, \"resize-down\", [](App& app, const auto& args) { app.resizeFocused(0, 1, toInt(args, 0, 0)); });\n    add(*this, \"resize-equal\", [](App& app, const auto&) { app.resizeEqual(); });\n    add(*this, \"zoom-toggle\", [](App& app, const auto&) { app.toggleZoom(); });\n    add(*this, \"clock\", [](App& app, const auto&) { app.toggleClock(); });\n    add(*this, \"clock-toggle\", [](App& app, const auto&) { app.toggleClock(); });\n\n    add(*this, \"scroll-up\", [](App& app, const auto& args) { app.scroll(-toInt(args, 0, 5)); });\n    add(*this, \"scroll-down\", [](App& app, const auto& args) { app.scroll(toInt(args, 0, 5)); });\n    add(*this, \"scroll-top\", [](App& app, const auto&) { app.scrollToEdge(true); });\n    add(*this, \"scroll-bottom\", [](App& app, const auto&) { app.scrollToEdge(false); });\n\n    add(*this, \"move-left\", [](App& app, const auto&) { app.moveNavigation(-1, 0); });\n    add(*this, \"move-right\", [](App& app, const auto&) { app.moveNavigation(1, 0); });\n    add(*this, \"move-up\", [](App& app, const auto&) { app.moveNavigation(0, -1); });\n    add(*this, \"move-down\", [](App& app, const auto&) { app.moveNavigation(0, 1); });\n    add(*this, \"move-word-forward\", [](App& app, const auto&) { app.moveNavigationWord(1); });\n    add(*this, \"move-word-backward\", [](App& app, const auto&) { app.moveNavigationWord(-1); });\n    add(*this, \"move-line-start\", [](App& app, const auto&) { app.moveNavigationEdge(true, true); });\n    add(*this, \"move-line-end\", [](App& app, const auto&) { app.moveNavigationEdge(false, true); });\n    add(*this, \"move-top\", [](App& app, const auto&) { app.moveNavigationEdge(true, false); });\n    add(*this, \"move-bottom\", [](App& app, const auto&) { app.moveNavigationEdge(false, false); });\n    add(*this, \"select-here\", [](App& app, const auto&) { app.selectHere(); });\n    add(*this, \"yank\", [](App& app, const auto&) { app.yank(false); });\n    add(*this, \"yank-line\", [](App& app, const auto&) { app.yank(true); });\n    add(*this, \"paste\", [](App& app, const auto&) { app.paste(); });\n    add(*this, \"send-keys\", [](App& app, const auto& args) { app.sendKeys(join(args)); });\n}",
+                "content": "The Action Registry\n\nActionRegistry::ActionRegistry()\n{\n    add(*this, \"plex\", [](App& app, const auto&) { app.setMode(Mode::Normal); });\n    add(*this, \"normal\", [](App& app, const auto&) { app.enterNormal(); });\n    add(*this, \"normal-home\", [](App& app, const auto&) { app.enterNormal(true, false); });\n    add(*this, \"normal-end\", [](App& app, const auto&) { app.enterNormal(false, true); });\n    add(*this, \"visual\", [](App& app, const auto&) { app.enterVisual(); });\n    add(*this, \"select-start\", [](App& app, const auto&) { app.startSelection(); });\n    add(*this, \"visual-exit\", [](App& app, const auto&) { app.exitVisual(); });\n    add(*this, \"help\", [](App& app, const auto&) { app.toggleHelp(); });\n    add(*this, \"tab-list\", [](App& app, const auto&) { app.toggleTabs(); });\n    add(*this, \"theme-list\", [](App& app, const auto&) { app.toggleThemes(); });\n    add(*this, \"quit\", [](App& app, const auto&) { app.quit(); });\n\n    add(*this, \"focus-left\", [](App& app, const auto&) { app.focusDirection(-1, 0); });\n    add(*this, \"focus-right\", [](App& app, const auto&) { app.focusDirection(1, 0); });\n    add(*this, \"focus-up\", [](App& app, const auto&) { app.focusDirection(0, -1); });\n    add(*this, \"focus-down\", [](App& app, const auto&) { app.focusDirection(0, 1); });\n    add(*this, \"focus-next\", [](App& app, const auto&) { app.focusNext(); });\n    add(*this, \"focus-previous\", [](App& app, const auto&) { app.focusPrevious(); });\n\n    add(*this, \"split-horizontal\", [](App& app, const auto&) { app.splitWindow(false); });\n    add(*this, \"split-vertical\", [](App& app, const auto&) { app.splitWindow(true); });\n    add(*this, \"split-pane-horizontal\", [](App& app, const auto&) { app.splitFocused(false); });\n    add(*this, \"split-pane-vertical\", [](App& app, const auto&) { app.splitFocused(true); });\n    add(*this, \"close-pane\", [](App& app, const auto&) { app.closePane(); });\n\n    add(*this, \"new-tab\", [](App& app, const auto&) { app.newTab(); });\n    add(*this, \"rename-tab\", [](App& app, const auto&) { app.startRenameTab(); });\n    add(*this, \"close-tab\", [](App& app, const auto&) { app.closeTab(); });\n    add(*this, \"tab-next\", [](App& app, const auto&) { app.nextTab(); });\n    add(*this, \"tab-prev\", [](App& app, const auto&) { app.previousTab(); });\n    add(*this, \"tab-select\", [](App& app, const auto& args){ app.selectTab(toInt(args, 0, 1)); });\n    add(*this, \"layout-save\", [](App& app, const auto&) { app.startLayoutSave(); });\n    add(*this, \"layout-list\", [](App& app, const auto&) { app.toggleLayoutList(); });\n    add(*this, \"layout-reset\", [](App& app, const auto&) { app.resetLayout(); });\n\n    add(*this, \"resize-mode\", [](App& app, const auto&) { app.toggleResizeMode(); });\n    add(*this, \"resize-left\", [](App& app, const auto& args) { app.resizeFocused(-1, 0, toInt(args, 0, 0)); });\n    add(*this, \"resize-right\", [](App& app, const auto& args) { app.resizeFocused(1, 0, toInt(args, 0, 0)); });\n    add(*this, \"resize-up\", [](App& app, const auto& args) { app.resizeFocused(0, -1, toInt(args, 0, 0)); });\n    add(*this, \"resize-down\", [](App& app, const auto& args) { app.resizeFocused(0, 1, toInt(args, 0, 0)); });\n    add(*this, \"resize-equal\", [](App& app, const auto&) { app.resizeEqual(); });\n    add(*this, \"zoom-toggle\", [](App& app, const auto&) { app.toggleZoom(); });\n    add(*this, \"clock\", [](App& app, const auto&) { app.toggleClock(); });\n    add(*this, \"clock-toggle\", [](App& app, const auto&) { app.toggleClock(); });\n\n    add(*this, \"scroll-up\", [](App& app, const auto& args) { app.scroll(-toInt(args, 0, 5)); });\n    add(*this, \"scroll-down\", [](App& app, const auto& args) { app.scroll(toInt(args, 0, 5)); });\n    add(*this, \"scroll-top\", [](App& app, const auto&) { app.scrollToEdge(true); });\n    add(*this, \"scroll-bottom\", [](App& app, const auto&) { app.scrollToEdge(false); });\n\n    add(*this, \"move-left\", [](App& app, const auto&) { app.moveNavigation(-1, 0); });\n    add(*this, \"move-right\", [](App& app, const auto&) { app.moveNavigation(1, 0); });\n    add(*this, \"move-up\", [](App& app, const auto&) { app.moveNavigation(0, -1); });\n    add(*this, \"move-down\", [](App& app, const auto&) { app.moveNavigation(0, 1); });\n    add(*this, \"move-word-forward\", [](App& app, const auto&) { app.moveNavigationWord(1); });\n    add(*this, \"move-word-backward\", [](App& app, const auto&) { app.moveNavigationWord(-1); });\n    add(*this, \"move-line-start\", [](App& app, const auto&) { app.moveNavigationEdge(true, true); });\n    add(*this, \"move-line-end\", [](App& app, const auto&) { app.moveNavigationEdge(false, true); });\n    add(*this, \"move-top\", [](App& app, const auto&) { app.moveNavigationEdge(true, false); });\n    add(*this, \"move-bottom\", [](App& app, const auto&) { app.moveNavigationEdge(false, false); });\n    add(*this, \"select-here\", [](App& app, const auto&) { app.selectHere(); });\n    add(*this, \"yank\", [](App& app, const auto&) { app.yank(false); });\n    add(*this, \"yank-line\", [](App& app, const auto&) { app.yank(true); });\n    add(*this, \"paste\", [](App& app, const auto&) { app.paste(); });\n    add(*this, \"send-keys\", [](App& app, const auto& args) { app.sendKeys(join(args)); });\n}",
                 "children": [],
                 "expanded": false
               },
@@ -1396,7 +1396,7 @@
                   {
                     "id": "f36cc180",
                     "title": "Clear Pending",
-                    "content": "Clear Pending\n\nSignature: void App::clearPending()\nMethod: clearPending\nReturns: void App\nCalls: (none found)\nCalled By:\n    [closeOverlay]_Close the Overlay_\n    [handleKey]_Handle the Key Combination_\n    [setMode]_Set the Mode_\n    [toggleLayoutList]_Show or Hide the Layout List_\n    [startRenameTab]_Show the Rename Dialog_\n    [startLayoutSave]_Show the Save Layout Dialog_\n    [toggleHelp]_Toggle Help_\n    [toggleTabs]_Toggle Tabs_\n    [toggleThemes]_Toggle the Themes_",
+                    "content": "Clear Pending\n\nSignature: void App::clearPending()\nMethod: clearPending\nReturns: void App\nCalls: (none found)\nCalled By:\n    [closeOverlay]_Close the Overlay_\n    [handleKey]_Handle the Key Combination_\n    [resetLayout]_Reset to the Initial Layout_\n    [setMode]_Set the Mode_\n    [toggleLayoutList]_Show or Hide the Layout List_\n    [startRenameTab]_Show the Rename Dialog_\n    [startLayoutSave]_Show the Save Layout Dialog_\n    [toggleHelp]_Toggle Help_\n    [toggleTabs]_Toggle Tabs_\n    [toggleThemes]_Toggle the Themes_",
                     "children": [],
                     "expanded": false
                   },
@@ -1431,14 +1431,14 @@
                   {
                     "id": "f0f7f185",
                     "title": "Status Message",
-                    "content": "Status Message\n\nSignature: void App::statusMessage(std::string message)\nMethod: statusMessage\nReturns: void App\nParameters:\n    message std::string\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [layoutSaveApply]_Apply the Layout Save_\n    [layoutListApply]_Apply the Selected Layout_\n    [layoutListDelete]_Delete the Selected Layout_\n    [drawStatus]_Draw Status_\n    [execute]_Execute_\n    [Ftxui App]_Ftxui App_\n    [handleKey]_Handle the Key Combination_\n    [paste]_Paste_\n    [themeApply]_Select Theme to Apply_\n    [toggleLayoutList]_Show or Hide the Layout List_\n    [startLayoutSave]_Show the Save Layout Dialog_\n    [yank]_Yank_",
+                    "content": "Status Message\n\nSignature: void App::statusMessage(std::string message)\nMethod: statusMessage\nReturns: void App\nParameters:\n    message std::string\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [layoutSaveApply]_Apply the Layout Save_\n    [layoutListApply]_Apply the Selected Layout_\n    [layoutListDelete]_Delete the Selected Layout_\n    [drawStatus]_Draw Status_\n    [execute]_Execute_\n    [Ftxui App]_Ftxui App_\n    [handleKey]_Handle the Key Combination_\n    [paste]_Paste_\n    [resetLayout]_Reset to the Initial Layout_\n    [themeApply]_Select Theme to Apply_\n    [toggleLayoutList]_Show or Hide the Layout List_\n    [startLayoutSave]_Show the Save Layout Dialog_\n    [yank]_Yank_",
                     "children": [],
                     "expanded": false
                   },
                   {
                     "id": "8dfc9bde",
                     "title": "Status Message String",
-                    "content": "Status Message String\n\nSignature: std::string App::statusMessage() const\nMethod: statusMessage\nReturns: std::string App\nQualifiers: const\nCalls: (none found)\nCalled By:\n    [layoutSaveApply]_Apply the Layout Save_\n    [layoutListApply]_Apply the Selected Layout_\n    [layoutListDelete]_Delete the Selected Layout_\n    [drawStatus]_Draw Status_\n    [execute]_Execute_\n    [Ftxui App]_Ftxui App_\n    [handleKey]_Handle the Key Combination_\n    [paste]_Paste_\n    [themeApply]_Select Theme to Apply_\n    [toggleLayoutList]_Show or Hide the Layout List_\n    [startLayoutSave]_Show the Save Layout Dialog_\n    [yank]_Yank_",
+                    "content": "Status Message String\n\nSignature: std::string App::statusMessage() const\nMethod: statusMessage\nReturns: std::string App\nQualifiers: const\nCalls: (none found)\nCalled By:\n    [layoutSaveApply]_Apply the Layout Save_\n    [layoutListApply]_Apply the Selected Layout_\n    [layoutListDelete]_Delete the Selected Layout_\n    [drawStatus]_Draw Status_\n    [execute]_Execute_\n    [Ftxui App]_Ftxui App_\n    [handleKey]_Handle the Key Combination_\n    [paste]_Paste_\n    [resetLayout]_Reset to the Initial Layout_\n    [themeApply]_Select Theme to Apply_\n    [toggleLayoutList]_Show or Hide the Layout List_\n    [startLayoutSave]_Show the Save Layout Dialog_\n    [yank]_Yank_",
                     "children": [],
                     "expanded": false
                   }
@@ -1820,82 +1820,82 @@
                     "content": "Saved Layouts",
                     "children": [
                       {
-                        "id": "98ca6ab8",
+                        "id": "16cbfd17",
                         "title": "Apply the Layout Save",
                         "content": "Apply the Layout Save\n\nSignature: void App::layoutSaveApply()\nMethod: layoutSaveApply\nReturns: void App\nCalls:\n    [save]_Save a Named Layout_\n    [snapshot]_Snapshot the Workspace_\n    [statusMessage]_Status Message_\n    [statusMessage]_Status Message String_\n    [trim]_Trim_\nCalled By:\n    [handleKey]_Handle the Key Combination_",
                         "children": [],
                         "expanded": false
                       },
                       {
-                        "id": "e7560e80",
+                        "id": "322a16c7",
                         "title": "Apply the Selected Layout",
                         "content": "Apply the Selected Layout\n\nSignature: void App::layoutListApply()\nMethod: layoutListApply\nReturns: void App\nCalls:\n    [layoutListCancel]_Cancel the Layout List_\n    [filteredLayoutNames]_Filtered Layout Names_\n    [focusedPane]_Focus Pane_\n    [load]_Load a Named Layout_\n    [restore]_Restore a Workspace_\n    [snapshot]_Snapshot the Workspace_\n    [statusMessage]_Status Message_\n    [statusMessage]_Status Message String_\nCalled By:\n    [handleKey]_Handle the Key Combination_",
                         "children": [],
                         "expanded": false
                       },
                       {
-                        "id": "f1124cd6",
+                        "id": "4d68612c",
                         "title": "Cancel the Layout List",
                         "content": "Cancel the Layout List\n\nSignature: void App::layoutListCancel()\nMethod: layoutListCancel\nReturns: void App\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [layoutListApply]_Apply the Selected Layout_\n    [layoutListDelete]_Delete the Selected Layout_\n    [handleKey]_Handle the Key Combination_\n    [toggleLayoutList]_Show or Hide the Layout List_",
                         "children": [],
                         "expanded": false
                       },
                       {
-                        "id": "16cbfd17",
+                        "id": "156443d1",
                         "title": "Cancel the Layout Save",
                         "content": "Cancel the Layout Save\n\nSignature: void App::layoutSaveCancel()\nMethod: layoutSaveCancel\nReturns: void App\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [handleKey]_Handle the Key Combination_",
                         "children": [],
                         "expanded": false
                       },
                       {
-                        "id": "d02d7886",
+                        "id": "0b0f6b4c",
                         "title": "Close Current Tab",
                         "content": "Close Current Tab\n\nSignature: void App::closeTab()\nMethod: closeTab\nReturns: void App\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [closeTab]_Close Current Tab_\n    [The Action Registry]_The Action Registry_",
                         "children": [],
                         "expanded": false
                       },
                       {
-                        "id": "03b918f0",
+                        "id": "d02d7886",
                         "title": "Create a New Tab",
                         "content": "Create a New Tab\n\nSignature: void App::newTab()\nMethod: newTab\nReturns: void App\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [newTab]_Create a New Tab_\n    [The Action Registry]_The Action Registry_",
                         "children": [],
                         "expanded": false
                       },
                       {
-                        "id": "322a16c7",
+                        "id": "f1124cd6",
                         "title": "Delete the Selected Layout",
                         "content": "Delete the Selected Layout\n\nSignature: void App::layoutListDelete()\nMethod: layoutListDelete\nReturns: void App\nCalls:\n    [layoutListCancel]_Cancel the Layout List_\n    [remove]_Delete a Named Layout_\n    [filteredLayoutNames]_Filtered Layout Names_\n    [list]_List Saved Layout Names_\n    [statusMessage]_Status Message_\n    [statusMessage]_Status Message String_\nCalled By:\n    [handleKey]_Handle the Key Combination_",
                         "children": [],
                         "expanded": false
                       },
                       {
-                        "id": "4d68612c",
+                        "id": "6d16cd8e",
                         "title": "Layout List Filter",
                         "content": "Layout List Filter",
                         "children": [
                           {
-                            "id": "e77973a6",
+                            "id": "6f4d9093",
                             "title": "Append to Layout List Filter",
                             "content": "Append to Layout List Filter\n\nSignature: void App::appendLayoutFilter(char character)\nMethod: appendLayoutFilter\nReturns: void App\nParameters:\n    character char\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [handleKey]_Handle the Key Combination_",
                             "children": [],
                             "expanded": false
                           },
                           {
-                            "id": "6f4d9093",
+                            "id": "dea1d29a",
                             "title": "Backspace Layout List Filter",
                             "content": "Backspace Layout List Filter\n\nSignature: void App::backspaceLayoutFilter()\nMethod: backspaceLayoutFilter\nReturns: void App\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [handleKey]_Handle the Key Combination_",
                             "children": [],
                             "expanded": false
                           },
                           {
-                            "id": "dea1d29a",
+                            "id": "a32dd272",
                             "title": "Clear Layout List Filter",
                             "content": "Clear Layout List Filter\n\nSignature: void App::clearLayoutFilter()\nMethod: clearLayoutFilter\nReturns: void App\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [handleKey]_Handle the Key Combination_",
                             "children": [],
                             "expanded": false
                           },
                           {
-                            "id": "a32dd272",
+                            "id": "cca7c1c1",
                             "title": "Filtered Layout Names",
                             "content": "Filtered Layout Names\n\nSignature: std::vector<std::string> App::filteredLayoutNames() const\nMethod: filteredLayoutNames\nReturns: std::vector<std::string> App\nQualifiers: const\nCalls:\n    [containsInsensitive]_Case Insensitive Contains_\nCalled By:\n    [layoutListApply]_Apply the Selected Layout_\n    [layoutListDelete]_Delete the Selected Layout_\n    [drawLayoutListOverlay]_Draw Layout List Overlay_\n    [layoutListNext]_Layout List: Move Down_\n    [layoutListPrevious]_Layout List: Move Up_",
                             "children": [],
@@ -1905,63 +1905,70 @@
                         "expanded": false
                       },
                       {
-                        "id": "8b6761e0",
+                        "id": "3f92ea3e",
                         "title": "Layout List: Move Down",
                         "content": "Layout List: Move Down\n\nSignature: void App::layoutListNext()\nMethod: layoutListNext\nReturns: void App\nCalls:\n    [filteredLayoutNames]_Filtered Layout Names_\n    [refresh]_Refresh_\nCalled By:\n    [handleKey]_Handle the Key Combination_",
                         "children": [],
                         "expanded": false
                       },
                       {
-                        "id": "3f92ea3e",
+                        "id": "e7560e80",
                         "title": "Layout List: Move Up",
                         "content": "Layout List: Move Up\n\nSignature: void App::layoutListPrevious()\nMethod: layoutListPrevious\nReturns: void App\nCalls:\n    [filteredLayoutNames]_Filtered Layout Names_\n    [refresh]_Refresh_\nCalled By:\n    [handleKey]_Handle the Key Combination_",
                         "children": [],
                         "expanded": false
                       },
                       {
-                        "id": "1216cbf2",
+                        "id": "e095cc19",
+                        "title": "Reset to the Initial Layout",
+                        "content": "Reset to the Initial Layout\n\nSignature: void App::resetLayout()\nMethod: resetLayout\nReturns: void App\nCalls:\n    [clearPending]_Clear Pending_\n    [focusedPane]_Focus Pane_\n    [reset]_Reset_\n    [reset]_Reset to the Initial Workspace_\n    [statusMessage]_Status Message_\n    [statusMessage]_Status Message String_\nCalled By:\n    [The Action Registry]_The Action Registry_",
+                        "children": [],
+                        "expanded": false
+                      },
+                      {
+                        "id": "7cec662f",
                         "title": "Save Layout: Add Character",
                         "content": "Save Layout: Add Character\n\nSignature: void App::appendLayoutChar(char character)\nMethod: appendLayoutChar\nReturns: void App\nParameters:\n    character char\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [handleKey]_Handle the Key Combination_",
                         "children": [],
                         "expanded": false
                       },
                       {
-                        "id": "7cec662f",
+                        "id": "98ca6ab8",
                         "title": "Save Layout: Remove Character",
                         "content": "Save Layout: Remove Character\n\nSignature: void App::backspaceLayoutChar()\nMethod: backspaceLayoutChar\nReturns: void App\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [handleKey]_Handle the Key Combination_",
                         "children": [],
                         "expanded": false
                       },
                       {
-                        "id": "bb551ed1",
+                        "id": "4ea1bba7",
                         "title": "Select Next Tab",
                         "content": "Select Next Tab\n\nSignature: void App::nextTab()\nMethod: nextTab\nReturns: void App\nCalls:\n    [refresh]_Refresh_\n    [selectTab]_Select Tab By Number_\nCalled By:\n    [The Action Registry]_The Action Registry_",
                         "children": [],
                         "expanded": false
                       },
                       {
-                        "id": "4ea1bba7",
+                        "id": "c6258fbe",
                         "title": "Select Previous Tab",
                         "content": "Select Previous Tab\n\nSignature: void App::previousTab()\nMethod: previousTab\nReturns: void App\nCalls:\n    [refresh]_Refresh_\n    [selectTab]_Select Tab By Number_\nCalled By:\n    [The Action Registry]_The Action Registry_",
                         "children": [],
                         "expanded": false
                       },
                       {
-                        "id": "0b0f6b4c",
+                        "id": "bb551ed1",
                         "title": "Select Tab By Number",
                         "content": "Select Tab By Number\n\nSignature: void App::selectTab(int oneBased)\nMethod: selectTab\nReturns: void App\nParameters:\n    oneBased int\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [handleKey]_Handle the Key Combination_\n    [nextTab]_Select Next Tab_\n    [previousTab]_Select Previous Tab_\n    [selectTab]_Select Tab By Number_\n    [The Action Registry]_The Action Registry_",
                         "children": [],
                         "expanded": false
                       },
                       {
-                        "id": "156443d1",
+                        "id": "8b6761e0",
                         "title": "Show or Hide the Layout List",
                         "content": "Show or Hide the Layout List\n\nSignature: void App::toggleLayoutList()\nMethod: toggleLayoutList\nReturns: void App\nCalls:\n    [layoutListCancel]_Cancel the Layout List_\n    [clearPending]_Clear Pending_\n    [list]_List Saved Layout Names_\n    [refresh]_Refresh_\n    [statusMessage]_Status Message_\n    [statusMessage]_Status Message String_\nCalled By:\n    [The Action Registry]_The Action Registry_",
                         "children": [],
                         "expanded": false
                       },
                       {
-                        "id": "e095cc19",
+                        "id": "1216cbf2",
                         "title": "Show the Save Layout Dialog",
                         "content": "Show the Save Layout Dialog\n\nSignature: void App::startLayoutSave()\nMethod: startLayoutSave\nReturns: void App\nCalls:\n    [clearPending]_Clear Pending_\n    [list]_List Saved Layout Names_\n    [refresh]_Refresh_\n    [statusMessage]_Status Message_\n    [statusMessage]_Status Message String_\nCalled By:\n    [The Action Registry]_The Action Registry_",
                         "children": [],
@@ -1971,47 +1978,47 @@
                     "expanded": false
                   },
                   {
-                    "id": "0f42a558",
+                    "id": "657648c8",
                     "title": "Theme Handling",
                     "content": "Theme Handling",
                     "children": [
                       {
-                        "id": "a24c83da",
+                        "id": "f5d41a5d",
                         "title": "Apply Theme",
                         "content": "Apply Theme\n\nSignature: void App::applyTheme(const Theme& theme)\nMethod: applyTheme\nReturns: void App\nParameters:\n    theme const Theme&\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [themeNext]_Select Next Theme_\n    [themePrevious]_Select Previous Theme_\n    [themeApply]_Select Theme to Apply_",
                         "children": [],
                         "expanded": false
                       },
                       {
-                        "id": "f5d41a5d",
+                        "id": "c6d59ad9",
                         "title": "Cancel Theme Dialog",
                         "content": "Cancel Theme Dialog\n\nSignature: void App::themeCancel()\nMethod: themeCancel\nReturns: void App\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [handleKey]_Handle the Key Combination_\n    [toggleThemes]_Toggle the Themes_",
                         "children": [],
                         "expanded": false
                       },
                       {
-                        "id": "970d8826",
+                        "id": "1179d376",
                         "title": "Select Next Theme",
                         "content": "Select Next Theme\n\nSignature: void App::themeNext()\nMethod: themeNext\nReturns: void App\nCalls:\n    [applyTheme]_Apply Theme_\nCalled By:\n    [handleKey]_Handle the Key Combination_",
                         "children": [],
                         "expanded": false
                       },
                       {
-                        "id": "1179d376",
+                        "id": "0a719a6c",
                         "title": "Select Previous Theme",
                         "content": "Select Previous Theme\n\nSignature: void App::themePrevious()\nMethod: themePrevious\nReturns: void App\nCalls:\n    [applyTheme]_Apply Theme_\nCalled By:\n    [handleKey]_Handle the Key Combination_",
                         "children": [],
                         "expanded": false
                       },
                       {
-                        "id": "0a719a6c",
+                        "id": "a24c83da",
                         "title": "Select Theme to Apply",
                         "content": "Select Theme to Apply\n\nSignature: void App::themeApply()\nMethod: themeApply\nReturns: void App\nCalls:\n    [applyTheme]_Apply Theme_\n    [refresh]_Refresh_\n    [saveColorSettings]_Save the Color Settings_\n    [statusMessage]_Status Message_\n    [statusMessage]_Status Message String_\nCalled By:\n    [handleKey]_Handle the Key Combination_",
                         "children": [],
                         "expanded": false
                       },
                       {
-                        "id": "40e30b58",
+                        "id": "970d8826",
                         "title": "Toggle the Themes",
                         "content": "Toggle the Themes\n\nSignature: void App::toggleThemes()\nMethod: toggleThemes\nReturns: void App\nCalls:\n    [themeCancel]_Cancel Theme Dialog_\n    [clearPending]_Clear Pending_\n    [refresh]_Refresh_\nCalled By:\n    [The Action Registry]_The Action Registry_",
                         "children": [],
@@ -2053,7 +2060,7 @@
                   {
                     "id": "937a7fc9",
                     "title": "Public Members",
-                    "content": "Public Members\n\nApp(ftxui::ScreenInteractive* screen, std::string configPath);\n~App() override;\n\nftxui::Element OnRender() override;\nbool OnEvent(ftxui::Event event) override;\n\nConfig& config() { return config_; }\nWorkspace& workspace() { return workspace_; }\nRenderer& renderer() { return renderer_; }\nMode mode() const { return mode_; }\nOverlay overlay() const { return overlay_; }\nbool zoom() const { return zoom_; }\nbool clockActive() const { return clock_active_; }\nint clockPaneId() const { return clock_pane_id_; }\nbool helpVisible() const { return overlay_ == Overlay::Help; }\nstd::string pendingKeys() const { return pending_; }\nstd::string statusMessage() const;\nstd::string helpFilter() const { return help_filter_; }\nbool helpFiltering() const { return help_filtering_; }\nstd::size_t helpOffset() const { return help_offset_; }\nbool selecting() const { return selecting_; }\nbool resizeMode() const { return resize_mode_; }\nstd::size_t themeIndex() const { return theme_index_; }\nstd::string renameBuffer() const { return rename_buffer_; }\nstd::string layoutBuffer() const { return layout_buffer_; }\nconst std::vector<std::string>& layoutNames() const { return layout_names_; }\nstd::size_t layoutIndex() const { return layout_index_; }\nstd::string layoutFilter() const { return layout_filter_; }\nbool layoutFiltering() const { return layout_filtering_; }\nstd::vector<std::string> filteredLayoutNames() const;\nstd::vector<std::pair<std::string, std::string>> filteredBindings() const;\n\nvoid refresh();\nvoid statusMessage(std::string message);\nvoid quit();\nvoid runCommand(const std::string& name,\nconst std::vector<std::string>& args);\n\nvoid setMode(Mode mode);\nvoid enterNormal(bool home = false, bool end = false);\nvoid enterVisual();\nvoid startSelection();\nvoid exitVisual();\nvoid toggleHelp();\nvoid closeOverlay();\nvoid toggleTabs();\nvoid toggleThemes();\nvoid themeNext();\nvoid themePrevious();\nvoid themeApply();\nvoid themeCancel();\nvoid startRenameTab();\nvoid appendRenameChar(char character);\nvoid backspaceRenameChar();\nvoid renameTabApply();\nvoid renameTabCancel();\nvoid startLayoutSave();\nvoid appendLayoutChar(char character);\nvoid backspaceLayoutChar();\nvoid layoutSaveApply();\nvoid layoutSaveCancel();\nvoid toggleLayoutList();\nvoid layoutListNext();\nvoid layoutListPrevious();\nvoid layoutListApply();\nvoid layoutListDelete();\nvoid layoutListCancel();\nvoid appendLayoutFilter(char character);\nvoid backspaceLayoutFilter();\nvoid clearLayoutFilter();\nvoid helpScroll(int delta);\nvoid appendHelpFilter(char character);\nvoid backspaceHelpFilter();\nvoid toggleZoom();\nvoid toggleResizeMode();\nvoid toggleClock();\nvoid closeClock();\n\nvoid focusDirection(int dx, int dy);\nvoid focusNext();\nvoid focusPrevious();\nvoid splitFocused(bool vertical);\nvoid splitWindow(bool vertical);\nvoid closePane();\nvoid newTab();\nvoid closeTab();\nvoid selectTab(int oneBased);\nvoid nextTab();\nvoid previousTab();\n\nvoid resizeFocused(int dx, int dy, int amount = 0);\nvoid resizeEqual();\nvoid scroll(int delta);\nvoid scrollToEdge(bool top);\nvoid moveNavigation(int dx, int dy);\nvoid moveNavigationWord(int direction);\nvoid moveNavigationEdge(bool top, bool line);\nvoid selectHere();\nvoid yank(bool wholeLine);\nvoid paste();\nvoid sendKeys(const std::string& data);",
+                    "content": "Public Members\n\nApp(ftxui::ScreenInteractive* screen, std::string configPath);\n~App() override;\n\nftxui::Element OnRender() override;\nbool OnEvent(ftxui::Event event) override;\n\nConfig& config() { return config_; }\nWorkspace& workspace() { return workspace_; }\nRenderer& renderer() { return renderer_; }\nMode mode() const { return mode_; }\nOverlay overlay() const { return overlay_; }\nbool zoom() const { return zoom_; }\nbool clockActive() const { return clock_active_; }\nint clockPaneId() const { return clock_pane_id_; }\nbool helpVisible() const { return overlay_ == Overlay::Help; }\nstd::string pendingKeys() const { return pending_; }\nstd::string statusMessage() const;\nstd::string helpFilter() const { return help_filter_; }\nbool helpFiltering() const { return help_filtering_; }\nstd::size_t helpOffset() const { return help_offset_; }\nbool selecting() const { return selecting_; }\nbool resizeMode() const { return resize_mode_; }\nstd::size_t themeIndex() const { return theme_index_; }\nstd::string renameBuffer() const { return rename_buffer_; }\nstd::string layoutBuffer() const { return layout_buffer_; }\nconst std::vector<std::string>& layoutNames() const { return layout_names_; }\nstd::size_t layoutIndex() const { return layout_index_; }\nstd::string layoutFilter() const { return layout_filter_; }\nbool layoutFiltering() const { return layout_filtering_; }\nstd::vector<std::string> filteredLayoutNames() const;\nstd::vector<std::pair<std::string, std::string>> filteredBindings() const;\n\nvoid refresh();\nvoid statusMessage(std::string message);\nvoid quit();\nvoid runCommand(const std::string& name,\nconst std::vector<std::string>& args);\n\nvoid setMode(Mode mode);\nvoid enterNormal(bool home = false, bool end = false);\nvoid enterVisual();\nvoid startSelection();\nvoid exitVisual();\nvoid toggleHelp();\nvoid closeOverlay();\nvoid toggleTabs();\nvoid toggleThemes();\nvoid themeNext();\nvoid themePrevious();\nvoid themeApply();\nvoid themeCancel();\nvoid startRenameTab();\nvoid appendRenameChar(char character);\nvoid backspaceRenameChar();\nvoid renameTabApply();\nvoid renameTabCancel();\nvoid startLayoutSave();\nvoid resetLayout();\nvoid appendLayoutChar(char character);\nvoid backspaceLayoutChar();\nvoid layoutSaveApply();\nvoid layoutSaveCancel();\nvoid toggleLayoutList();\nvoid layoutListNext();\nvoid layoutListPrevious();\nvoid layoutListApply();\nvoid layoutListDelete();\nvoid layoutListCancel();\nvoid appendLayoutFilter(char character);\nvoid backspaceLayoutFilter();\nvoid clearLayoutFilter();\nvoid helpScroll(int delta);\nvoid appendHelpFilter(char character);\nvoid backspaceHelpFilter();\nvoid toggleZoom();\nvoid toggleResizeMode();\nvoid toggleClock();\nvoid closeClock();\n\nvoid focusDirection(int dx, int dy);\nvoid focusNext();\nvoid focusPrevious();\nvoid splitFocused(bool vertical);\nvoid splitWindow(bool vertical);\nvoid closePane();\nvoid newTab();\nvoid closeTab();\nvoid selectTab(int oneBased);\nvoid nextTab();\nvoid previousTab();\n\nvoid resizeFocused(int dx, int dy, int amount = 0);\nvoid resizeEqual();\nvoid scroll(int delta);\nvoid scrollToEdge(bool top);\nvoid moveNavigation(int dx, int dy);\nvoid moveNavigationWord(int direction);\nvoid moveNavigationEdge(bool top, bool line);\nvoid selectHere();\nvoid yank(bool wholeLine);\nvoid paste();\nvoid sendKeys(const std::string& data);",
                     "children": [],
                     "expanded": false
                   }
@@ -2280,7 +2287,7 @@
               {
                 "id": "0db03d65",
                 "title": "Find Pane",
-                "content": "Find Pane\n\nSignature: NodePtr findPane(const NodePtr& node, int paneId)\nMethod: findPane\nReturns: NodePtr\nParameters:\n    node   const NodePtr&\n    paneId int\nCalls: (none found)\nCalled By:\n    [closePane]_Close Pane_\n    [findPane]_Find Pane_\n    [findResizeSplit]_Find Resize Split_\n    [focusedPane]_Focus Pane_\n    [setFocus]_Set Focus_\n    [splitFocused]_Split Focused_",
+                "content": "Find Pane\n\nSignature: NodePtr findPane(const NodePtr& node, int paneId)\nMethod: findPane\nReturns: NodePtr\nParameters:\n    node   const NodePtr&\n    paneId int\nCalls: (none found)\nCalled By:\n    [closePane]_Close Pane_\n    [findPane]_Find Pane_\n    [findResizeSplit]_Find Resize Split_\n    [focusedPane]_Focus Pane_\n    [setFocus]_Set Focus_\n    [splitFocused]_Split Focused_\n    [splitWindow]_Split Window_",
                 "children": [],
                 "expanded": false
               },
@@ -2481,7 +2488,7 @@
               {
                 "id": "f9964e9a",
                 "title": "Create Initial",
-                "content": "Create Initial\n\nSignature: void Workspace::createInitial(int columns, int rows)\nMethod: createInitial\nReturns: void Workspace\nParameters:\n    columns int\n    rows    int\nCalls:\n    [makePane]_Make Pane_\n    [makePaneNode]_Make Pane Node_\n    [tab]_Tab_\nCalled By:\n    [Ftxui App]_Ftxui App_",
+                "content": "Create Initial\n\nSignature: void Workspace::createInitial(int columns, int rows)\nMethod: createInitial\nReturns: void Workspace\nParameters:\n    columns int\n    rows    int\nCalls:\n    [makePane]_Make Pane_\n    [makePaneNode]_Make Pane Node_\n    [tab]_Tab_\nCalled By:\n    [Ftxui App]_Ftxui App_\n    [reset]_Reset to the Initial Workspace_",
                 "children": [],
                 "expanded": false
               },
@@ -2495,7 +2502,7 @@
               {
                 "id": "580dec50",
                 "title": "Focus Pane",
-                "content": "Focus Pane\n\nSignature: std::shared_ptr<Pane> Workspace::focusedPane() const\nMethod: focusedPane\nReturns: std::shared_ptr<Pane> Workspace\nQualifiers: const\nCalls:\n    [findPane]_Find Pane_\nCalled By:\n    [layoutListApply]_Apply the Selected Layout_\n    [closePane]_Close Current Pane_\n    [computeLayout]_Compute Layout_\n    [focusDirection]_Directional Pane Focus_\n    [drawPane]_Draw Pane_\n    [drawStatus]_Draw Status_\n    [enterNormal]_Enter Normal Mode_\n    [enterVisual]_Enter Visual Mode_\n    [exitVisual]_Exit Visual Mode_\n    [handleKey]_Handle the Key Combination_\n    [moveNavigation]_Move Navigation_\n    [moveNavigationEdge]_Move Navigation Edge_\n    [Pane Handling]_Pane Handling_\n    [draw]_Renderer Draw_\n    [resizeFocused]_Resize Focused Pane_\n    [scroll]_Scroll Pane_\n    [scrollToEdge]_Scroll To Edge_\n    [selectHere]_Select Here_\n    [sendKeys]_Send Keys_\n    [setMode]_Set the Mode_\n    [splitFocused]_Split Current Pane_\n    [splitWindow]_Split Window_\n    [startSelection]_Start Selection_\n    [tabLabel]_Tab Label_\n    [toggleClock]_Toggle the Clock_\n    [yank]_Yank_",
+                "content": "Focus Pane\n\nSignature: std::shared_ptr<Pane> Workspace::focusedPane() const\nMethod: focusedPane\nReturns: std::shared_ptr<Pane> Workspace\nQualifiers: const\nCalls:\n    [findPane]_Find Pane_\nCalled By:\n    [layoutListApply]_Apply the Selected Layout_\n    [closePane]_Close Current Pane_\n    [computeLayout]_Compute Layout_\n    [focusDirection]_Directional Pane Focus_\n    [drawPane]_Draw Pane_\n    [drawStatus]_Draw Status_\n    [enterNormal]_Enter Normal Mode_\n    [enterVisual]_Enter Visual Mode_\n    [exitVisual]_Exit Visual Mode_\n    [handleKey]_Handle the Key Combination_\n    [moveNavigation]_Move Navigation_\n    [moveNavigationEdge]_Move Navigation Edge_\n    [newTab]_New Tab_\n    [Pane Handling]_Pane Handling_\n    [draw]_Renderer Draw_\n    [resetLayout]_Reset to the Initial Layout_\n    [resizeFocused]_Resize Focused Pane_\n    [scroll]_Scroll Pane_\n    [scrollToEdge]_Scroll To Edge_\n    [selectHere]_Select Here_\n    [sendKeys]_Send Keys_\n    [setMode]_Set the Mode_\n    [splitFocused]_Split Current Pane_\n    [splitWindow]_Split Window_\n    [startSelection]_Start Selection_\n    [tabLabel]_Tab Label_\n    [toggleClock]_Toggle the Clock_\n    [yank]_Yank_",
                 "children": [],
                 "expanded": false
               },
@@ -2516,7 +2523,7 @@
               {
                 "id": "c995508b",
                 "title": "New Tab",
-                "content": "New Tab\n\nSignature: void Workspace::newTab(int columns, int rows)\nMethod: newTab\nReturns: void Workspace\nParameters:\n    columns int\n    rows    int\nCalls:\n    [makePane]_Make Pane_\n    [makePaneNode]_Make Pane Node_\n    [tab]_Tab_\nCalled By:\n    [The Action Registry]_The Action Registry_",
+                "content": "New Tab\n\nSignature: void Workspace::newTab(int columns, int rows)\nMethod: newTab\nReturns: void Workspace\nParameters:\n    columns int\n    rows    int\nCalls:\n    [focusedPane]_Focus Pane_\n    [makePane]_Make Pane_\n    [makePaneNode]_Make Pane Node_\n    [tab]_Tab_\nCalled By:\n    [The Action Registry]_The Action Registry_",
                 "children": [],
                 "expanded": false
               },
@@ -2524,6 +2531,13 @@
                 "id": "fa014a97",
                 "title": "Normalize Focus",
                 "content": "Normalize Focus\n\nSignature: void Workspace::normalizeFocus(Tab& tab)\nMethod: normalizeFocus\nReturns: void Workspace\nParameters:\n    tab Tab&\nCalls:\n    [collectPanes]_Collect Panes_\nCalled By:\n    [closeTab]_Close Tab_\n    [selectTab]_Select Tab_",
+                "children": [],
+                "expanded": false
+              },
+              {
+                "id": "52a42e0f",
+                "title": "Reset to the Initial Workspace",
+                "content": "Reset to the Initial Workspace\n\nRecreates a single fresh tab and pane, discarding every current tab,\nsplit and pane, exactly as when the application first starts.\n\nSignature: void Workspace::reset(int columns, int rows)\nMethod: reset\nReturns: void Workspace\nParameters:\n    columns int\n    rows    int\nCalls:\n    [createInitial]_Create Initial_\nCalled By:\n    [computeLayout]_Compute Layout_\n    [Feed]_Feed_\n    [resetLayout]_Reset to the Initial Layout_",
                 "children": [],
                 "expanded": false
               },
@@ -2586,7 +2600,7 @@
               {
                 "id": "fc4b20b4",
                 "title": "Split Window",
-                "content": "Split Window\n\nSignature: void Workspace::splitWindow(bool vertical, int columns, int rows)\nMethod: splitWindow\nReturns: void Workspace\nParameters:\n    vertical bool\n    columns  int\n    rows     int\nCalls:\n    [makePane]_Make Pane_\n    [makePaneNode]_Make Pane Node_\n    [makeSplitNode]_Make Split Node_\nCalled By:\n    [The Action Registry]_The Action Registry_",
+                "content": "Split Window\n\nSignature: void Workspace::splitWindow(bool vertical, int columns, int rows)\nMethod: splitWindow\nReturns: void Workspace\nParameters:\n    vertical bool\n    columns  int\n    rows     int\nCalls:\n    [findPane]_Find Pane_\n    [makePane]_Make Pane_\n    [makePaneNode]_Make Pane Node_\n    [makeSplitNode]_Make Split Node_\nCalled By:\n    [The Action Registry]_The Action Registry_",
                 "children": [],
                 "expanded": false
               },
@@ -2634,7 +2648,7 @@
                   {
                     "id": "da39970f",
                     "title": "Public Members",
-                    "content": "Public Members\n\nWorkspace(std::string shell, int scrollback, std::function<void(int)> onData);\n\nvoid createInitial(int columns, int rows);\nstd::vector<Tab>& tabs() { return tabs_; }\nconst std::vector<Tab>& tabs() const { return tabs_; }\nTab& active() { return tabs_[active_]; }\nint activeIndex() const { return active_; }\nint tabCount() const { return static_cast<int>(tabs_.size()); }\nstd::string tabLabel(int index) const;\nvoid setTabName(std::string name);\n\nstd::shared_ptr<Pane> focusedPane() const;\nvoid setFocus(int paneId);\nvoid focusNextPane();\nvoid focusPreviousPane();\nvoid collectPanes(const NodePtr& node, std::vector<int>& out) const;\n\nvoid selectTab(int oneBased);\nvoid newTab(int columns, int rows);\nvoid closeTab();\n\nvoid splitFocused(bool vertical, int columns, int rows);\nvoid splitWindow(bool vertical, int columns, int rows);\nvoid closePane(int columns, int rows);\n\nLayoutSnapshot snapshot() const;\nvoid restore(const LayoutSnapshot& snapshot, int columns, int rows);",
+                    "content": "Public Members\n\nWorkspace(std::string shell, int scrollback, std::function<void(int)> onData);\n\nvoid createInitial(int columns, int rows);\nstd::vector<Tab>& tabs() { return tabs_; }\nconst std::vector<Tab>& tabs() const { return tabs_; }\nTab& active() { return tabs_[active_]; }\nint activeIndex() const { return active_; }\nint tabCount() const { return static_cast<int>(tabs_.size()); }\nstd::string tabLabel(int index) const;\nvoid setTabName(std::string name);\n\nstd::shared_ptr<Pane> focusedPane() const;\nvoid setFocus(int paneId);\nvoid focusNextPane();\nvoid focusPreviousPane();\nvoid collectPanes(const NodePtr& node, std::vector<int>& out) const;\n\nvoid selectTab(int oneBased);\nvoid newTab(int columns, int rows);\nvoid closeTab();\n\nvoid splitFocused(bool vertical, int columns, int rows);\nvoid splitWindow(bool vertical, int columns, int rows);\nvoid closePane(int columns, int rows);\n\nLayoutSnapshot snapshot() const;\nvoid restore(const LayoutSnapshot& snapshot, int columns, int rows);\nvoid reset(int columns, int rows);",
                     "children": [],
                     "expanded": false
                   }
@@ -2751,7 +2765,7 @@
                   {
                     "id": "01a022f0",
                     "title": "Reset",
-                    "content": "Reset\n\nSignature: void Buffer::reset()\nMethod: reset\nReturns: void Buffer\nCalls:\n    [blankCell]_Black Cell_\n    [clearSelection]_Clear Selection_\nCalled By:\n    [clearSelection]_Clear Selection_\n    [computeLayout]_Compute Layout_\n    [Feed]_Feed_\n    [leaveAlternateScreen]_Leave Alternate Screen_",
+                    "content": "Reset\n\nSignature: void Buffer::reset()\nMethod: reset\nReturns: void Buffer\nCalls:\n    [blankCell]_Black Cell_\n    [clearSelection]_Clear Selection_\nCalled By:\n    [clearSelection]_Clear Selection_\n    [computeLayout]_Compute Layout_\n    [Feed]_Feed_\n    [leaveAlternateScreen]_Leave Alternate Screen_\n    [resetLayout]_Reset to the Initial Layout_",
                     "children": [],
                     "expanded": false
                   },
@@ -3300,7 +3314,7 @@
               {
                 "id": "cd827023",
                 "title": "Compute Layout",
-                "content": "Compute Layout\n\nSignature: void Renderer::computeLayout(int width, int height)\nMethod: computeLayout\nReturns: void Renderer\nParameters:\n    width  int\n    height int\nCalls:\n    [buildLayout]_Build Layout_\n    [focusedPane]_Focus Pane_\n    [reset]_Reset_\n    [resize]_Resize_\n    [resize]_Resize_\n    [start]_Start_\n    [visibleStart]_Visible Start_\nCalled By:\n    [Ftxui Render]_Ftxui Render_",
+                "content": "Compute Layout\n\nSignature: void Renderer::computeLayout(int width, int height)\nMethod: computeLayout\nReturns: void Renderer\nParameters:\n    width  int\n    height int\nCalls:\n    [buildLayout]_Build Layout_\n    [focusedPane]_Focus Pane_\n    [reset]_Reset_\n    [reset]_Reset to the Initial Workspace_\n    [resize]_Resize_\n    [resize]_Resize_\n    [start]_Start_\n    [visibleStart]_Visible Start_\nCalled By:\n    [Ftxui Render]_Ftxui Render_",
                 "children": [],
                 "expanded": false
               },

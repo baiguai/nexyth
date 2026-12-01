@@ -1813,6 +1813,35 @@ namespace nexyth
             Saved Layouts
         */
             /*!
+                Reset to the Initial Layout
+
+                !_method
+            */
+            void App::resetLayout()
+            {
+                int columns = 80;
+                int rows = 24;
+
+                if (auto pane = workspace_.focusedPane())
+                {
+                    std::lock_guard<std::mutex> lock(pane->mutex());
+                    columns = std::max(1, pane->buffer().columns());
+                    rows = std::max(1, pane->buffer().rows());
+                }
+
+                workspace_.reset(columns, rows);
+
+                zoom_ = false;
+                resize_mode_ = false;
+                selecting_ = false;
+                clock_active_.store(false, std::memory_order_relaxed);
+                clock_pane_id_ = -1;
+                clearPending();
+                statusMessage("layout reset to initial state");
+            }
+            //!
+
+            /*!
                 Show the Save Layout Dialog
 
                 !_method
