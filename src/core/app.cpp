@@ -399,6 +399,13 @@ namespace nexyth
             seen by the child before PLEX is entered. Overlays, resize mode, and
             the clock still consume Escape before the forwarding path.
 
+            In NORMAL mode, Ctrl+C is forwarded to the focused pane so it can
+            interrupt the child process. Because some host terminals consume a
+            literal Ctrl+C first, the default config also binds Ctrl+K to the
+            interrupt action, which writes Ctrl+C to the focused pane. In the
+            other modes Ctrl+C is left unhandled so FTXUI's SIGINT handling
+            exits Nexyth as before.
+
             !_method
         */
         bool App::handleKey(const ftxui::Event& event)
@@ -424,6 +431,8 @@ namespace nexyth
             }
 
             if (token.empty()) return false;
+
+            if (token == "<C-c>" && mode_ != Mode::Insert) return false;
 
             if (clock_active_ && (token == "q" || mode_ == Mode::Insert))
             {
@@ -1812,6 +1821,35 @@ namespace nexyth
         /*!
             Saved Layouts
         */
+            /*!
+                Reset to the Initial Layout
+
+                !_method
+            */
+            void App::resetLayout()
+            {
+                int columns = 80;
+                int rows = 24;
+
+                if (auto pane = workspace_.focusedPane())
+                {
+                    std::lock_guard<std::mutex> lock(pane->mutex());
+                    columns = std::max(1, pane->buffer().columns());
+                    rows = std::max(1, pane->buffer().rows());
+                }
+
+                workspace_.reset(columns, rows);
+
+                zoom_ = false;
+                resize_mode_ = false;
+                selecting_ = false;
+                clock_active_.store(false, std::memory_order_relaxed);
+                clock_pane_id_ = -1;
+                clearPending();
+                statusMessage("layout reset to initial state");
+            }
+            //!
+
             /*!
                 Show the Save Layout Dialog
 

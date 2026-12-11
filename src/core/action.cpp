@@ -96,6 +96,7 @@ namespace nexyth
         add(*this, "tab-select", [](App& app, const auto& args){ app.selectTab(toInt(args, 0, 1)); });
         add(*this, "layout-save", [](App& app, const auto&) { app.startLayoutSave(); });
         add(*this, "layout-list", [](App& app, const auto&) { app.toggleLayoutList(); });
+        add(*this, "layout-reset", [](App& app, const auto&) { app.resetLayout(); });
 
         add(*this, "resize-mode", [](App& app, const auto&) { app.toggleResizeMode(); });
         add(*this, "resize-left", [](App& app, const auto& args) { app.resizeFocused(-1, 0, toInt(args, 0, 0)); });
@@ -127,6 +128,7 @@ namespace nexyth
         add(*this, "yank-line", [](App& app, const auto&) { app.yank(true); });
         add(*this, "paste", [](App& app, const auto&) { app.paste(); });
         add(*this, "send-keys", [](App& app, const auto& args) { app.sendKeys(join(args)); });
+        add(*this, "interrupt", [](App& app, const auto&) { app.sendKeys(std::string(1, '\x03')); });
     }
     //<<
     //!

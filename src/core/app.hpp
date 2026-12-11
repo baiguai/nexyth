@@ -97,6 +97,7 @@ namespace nexyth
             void renameTabApply();
             void renameTabCancel();
             void startLayoutSave();
+            void resetLayout();
             void appendLayoutChar(char character);
             void backspaceLayoutChar();
             void layoutSaveApply();
