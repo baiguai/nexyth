@@ -3239,16 +3239,23 @@
                     "expanded": false
                   },
                   {
-                    "id": "44f1c09b",
+                    "id": "f0c0d129",
                     "title": "Clock Colon Array",
-                    "content": "Clock Colon Array\n\nconst char* const kClockColon[5] = {\"   \", \" # \", \"   \", \" # \", \"   \"};",
+                    "content": "Clock Colon Array\n\nconst char* const kClockColon[5] = {\"     \", \"  #  \", \"     \", \"  #  \", \"     \"};",
+                    "children": [],
+                    "expanded": false
+                  },
+                  {
+                    "id": "44f1c09b",
+                    "title": "Clock Digits Array",
+                    "content": "Clock Digits Array\n\nconst char* const kClockDigits[10][5] =\n{\n    {\"#####\", \"#   #\", \"#   #\", \"#   #\", \"#####\"},\n    {\"  ##  \", \"  #  \", \"  #  \", \"  #  \", \" ### \"},\n    {\"#####\", \"    #\", \" ### \", \"#    \", \"#####\"},\n    {\"#####\", \"    #\", \"  ###\", \"    #\", \"#####\"},\n    {\"#   #\", \"#   #\", \" ####\", \"    #\", \"    #\"},\n    {\"#####\", \"#    \", \" ### \", \"    #\", \"#####\"},\n    {\"#####\", \"#    \", \"#### \", \"#   #\", \"#### \"},\n    {\"#####\", \"    #\", \"    #\", \"    #\", \"    #\"},\n    {\"#####\", \"#   #\", \" ### \", \"#   #\", \"#####\"},\n    {\" ####\", \"#   #\", \" ####\", \"    #\", \"#####\"}\n};",
                     "children": [],
                     "expanded": false
                   },
                   {
                     "id": "7533e16e",
-                    "title": "Clock Digits Array",
-                    "content": "Clock Digits Array\n\nconst char* const kClockDigits[10][5] =\n{\n    {\"###\", \"# #\", \"# #\", \"# #\", \"###\"},\n    {\"## \", \" # \", \" # \", \" # \", \"###\"},\n    {\"###\", \"  #\", \"###\", \"#  \", \"###\"},\n    {\"###\", \"  #\", \"###\", \"  #\", \"###\"},\n    {\"# #\", \"# #\", \"###\", \"  #\", \"  #\"},\n    {\"###\", \"#  \", \"###\", \"  #\", \"###\"},\n    {\"###\", \"#  \", \"###\", \"# #\", \"###\"},\n    {\"###\", \"  #\", \"  #\", \"  #\", \"  #\"},\n    {\"###\", \"# #\", \"###\", \"# #\", \"###\"},\n    {\"###\", \"# #\", \"###\", \"  #\", \"###\"}\n};",
+                    "title": "Clock Glyph Dimensions",
+                    "content": "Clock Glyph Dimensions\n\nconstexpr int kClockGlyphWidth = 5;\nconstexpr int kClockGlyphAdvance = 6;",
                     "children": [],
                     "expanded": false
                   },
@@ -3267,7 +3274,7 @@
                     "expanded": false
                   },
                   {
-                    "id": "f0c0d129",
+                    "id": "b1333ba3",
                     "title": "Draw the Clock",
                     "content": "Draw the Clock\n\nSignature: void drawClockGlyph(Canvas& canvas, int x, int y, const char* const glyph[5], const Canvas::Stylizer& stylizer)\nMethod: drawClockGlyph\nReturns: void\nParameters:\n    canvas   Canvas&\n    x        int\n    y        int\n    stylizer const Canvas::Stylizer&\nCalls:\n    [writeCell]_Write Cell_\nCalled By:\n    [drawClock]_Draw Clock_",
                     "children": [],
@@ -3305,119 +3312,119 @@
                 "expanded": false
               },
               {
-                "id": "af183363",
+                "id": "1a119aa2",
                 "title": "Build Layout",
                 "content": "Build Layout\n\nSignature: void Renderer::buildLayout(const NodePtr& node, Rect area)\nMethod: buildLayout\nReturns: void Renderer\nParameters:\n    node const NodePtr&\n    area Rect\nCalls: (none found)\nCalled By:\n    [buildLayout]_Build Layout_\n    [computeLayout]_Compute Layout_",
                 "children": [],
                 "expanded": false
               },
               {
-                "id": "cd827023",
+                "id": "af183363",
                 "title": "Compute Layout",
                 "content": "Compute Layout\n\nSignature: void Renderer::computeLayout(int width, int height)\nMethod: computeLayout\nReturns: void Renderer\nParameters:\n    width  int\n    height int\nCalls:\n    [buildLayout]_Build Layout_\n    [focusedPane]_Focus Pane_\n    [reset]_Reset_\n    [reset]_Reset to the Initial Workspace_\n    [resize]_Resize_\n    [resize]_Resize_\n    [start]_Start_\n    [visibleStart]_Visible Start_\nCalled By:\n    [Ftxui Render]_Ftxui Render_",
                 "children": [],
                 "expanded": false
               },
               {
-                "id": "66729e2c",
+                "id": "3126e573",
                 "title": "Draw Clock",
                 "content": "Draw Clock\n\nSignature: void Renderer::drawClock(ftxui::Canvas& canvas, ftxui::Color foreground, ftxui::Color background)\nMethod: drawClock\nReturns: void Renderer\nParameters:\n    canvas     ftxui::Canvas&\n    foreground ftxui::Color\n    background ftxui::Color\nCalls:\n    [drawClockGlyph]_Draw the Clock_\n    [fillRect]_Fill Rect_\n    [rectFor]_Rect For_\n    [writeText]_Write Text_\nCalled By:\n    [draw]_Renderer Draw_",
                 "children": [],
                 "expanded": false
               },
               {
-                "id": "d8f1b17d",
+                "id": "66729e2c",
                 "title": "Draw Help",
                 "content": "Draw Help\n\nSignature: void Renderer::drawHelp(ftxui::Canvas& canvas, int width, int height, ftxui::Color foreground, ftxui::Color background)\nMethod: drawHelp\nReturns: void Renderer\nParameters:\n    canvas     ftxui::Canvas&\n    width      int\n    height     int\n    foreground ftxui::Color\n    background ftxui::Color\nCalls:\n    [centeredBox]_Centered Box_\n    [drawBox]_Draw Box_\n    [fillRect]_Fill Rect_\n    [filteredBindings]_Filtered Bindings_\n    [parseColor]_Parse Color_\n    [writeText]_Write Text_\nCalled By:\n    [draw]_Renderer Draw_",
                 "children": [],
                 "expanded": false
               },
               {
-                "id": "d763b1de",
+                "id": "fcf32f86",
                 "title": "Draw Layout List Overlay",
                 "content": "Draw Layout List Overlay\n\nSignature: void Renderer::drawLayoutListOverlay(ftxui::Canvas& canvas, int width, int height, ftxui::Color foreground, ftxui::Color background)\nMethod: drawLayoutListOverlay\nReturns: void Renderer\nParameters:\n    canvas     ftxui::Canvas&\n    width      int\n    height     int\n    foreground ftxui::Color\n    background ftxui::Color\nCalls:\n    [centeredBox]_Centered Box_\n    [drawBox]_Draw Box_\n    [fillRect]_Fill Rect_\n    [filteredLayoutNames]_Filtered Layout Names_\n    [start]_Start_\n    [writeText]_Write Text_\nCalled By:\n    [draw]_Renderer Draw_",
                 "children": [],
                 "expanded": false
               },
               {
-                "id": "4483f553",
+                "id": "d763b1de",
                 "title": "Draw Layout Save Overlay",
                 "content": "Draw Layout Save Overlay\n\nShows existing layout names and warns when the typed name would\noverwrite one.\n\nSignature: void Renderer::drawLayoutSaveOverlay(ftxui::Canvas& canvas, int width, int height, ftxui::Color foreground, ftxui::Color background)\nMethod: drawLayoutSaveOverlay\nReturns: void Renderer\nParameters:\n    canvas     ftxui::Canvas&\n    width      int\n    height     int\n    foreground ftxui::Color\n    background ftxui::Color\nCalls:\n    [centeredBox]_Centered Box_\n    [drawBox]_Draw Box_\n    [fillRect]_Fill Rect_\n    [start]_Start_\n    [trim]_Trim_\n    [writeText]_Write Text_\nCalled By:\n    [draw]_Renderer Draw_",
                 "children": [],
                 "expanded": false
               },
               {
-                "id": "a5dc6613",
+                "id": "3fd701a3",
                 "title": "Draw Pane",
                 "content": "Draw Pane\n\nSignature: void Renderer::drawPane(ftxui::Canvas& canvas, const PaneRect& entry, ftxui::Color foreground, ftxui::Color background)\nMethod: drawPane\nReturns: void Renderer\nParameters:\n    canvas     ftxui::Canvas&\n    entry      const PaneRect&\n    foreground ftxui::Color\n    background ftxui::Color\nCalls:\n    [colorFrom]_Color From_\n    [focusedPane]_Focus Pane_\n    [parseColor]_Parse Color_\n    [visibleStart]_Visible Start_\n    [writeCell]_Write Cell_\nCalled By:\n    [draw]_Renderer Draw_",
                 "children": [],
                 "expanded": false
               },
               {
-                "id": "67d7c474",
+                "id": "4483f553",
                 "title": "Draw Rename Overlay",
                 "content": "Draw Rename Overlay\n\nSignature: void Renderer::drawRenameOverlay(ftxui::Canvas& canvas, int width, int height, ftxui::Color foreground, ftxui::Color background)\nMethod: drawRenameOverlay\nReturns: void Renderer\nParameters:\n    canvas     ftxui::Canvas&\n    width      int\n    height     int\n    foreground ftxui::Color\n    background ftxui::Color\nCalls:\n    [centeredBox]_Centered Box_\n    [drawBox]_Draw Box_\n    [fillRect]_Fill Rect_\n    [tabLabel]_Tab Label_\n    [writeText]_Write Text_\nCalled By:\n    [draw]_Renderer Draw_",
                 "children": [],
                 "expanded": false
               },
               {
-                "id": "fcf32f86",
+                "id": "28d3f1b9",
                 "title": "Draw Resize Indicator",
                 "content": "Draw Resize Indicator\n\nSignature: void Renderer::drawResizeIndicator(ftxui::Canvas& canvas, int width, int height, ftxui::Color foreground, ftxui::Color background)\nMethod: drawResizeIndicator\nReturns: void Renderer\nParameters:\n    canvas     ftxui::Canvas&\n    width      int\n    height     int\n    foreground ftxui::Color\n    background ftxui::Color\nCalls:\n    [writeText]_Write Text_\nCalled By:\n    [draw]_Renderer Draw_",
                 "children": [],
                 "expanded": false
               },
               {
-                "id": "69ad05e1",
+                "id": "d8f1b17d",
                 "title": "Draw Status",
                 "content": "Draw Status\n\nSignature: void Renderer::drawStatus(ftxui::Canvas& canvas, int width, int y, ftxui::Color foreground, ftxui::Color background)\nMethod: drawStatus\nReturns: void Renderer\nParameters:\n    canvas     ftxui::Canvas&\n    width      int\n    y          int\n    foreground ftxui::Color\n    background ftxui::Color\nCalls:\n    [focusedPane]_Focus Pane_\n    [modeName]_Mode Name_\n    [title]_Pane Tile_\n    [parseColor]_Parse Color_\n    [statusMessage]_Status Message_\n    [statusMessage]_Status Message String_\n    [writeCell]_Write Cell_\n    [writeText]_Write Text_\nCalled By:\n    [draw]_Renderer Draw_",
                 "children": [],
                 "expanded": false
               },
               {
-                "id": "3fd701a3",
+                "id": "69ad05e1",
                 "title": "Draw Tabs",
                 "content": "Draw Tabs\n\nSignature: void Renderer::drawTabs(ftxui::Canvas& canvas, int width, int y, ftxui::Color foreground, ftxui::Color background)\nMethod: drawTabs\nReturns: void Renderer\nParameters:\n    canvas     ftxui::Canvas&\n    width      int\n    y          int\n    foreground ftxui::Color\n    background ftxui::Color\nCalls:\n    [tabLabel]_Tab Label_\n    [writeCell]_Write Cell_\n    [writeText]_Write Text_\nCalled By:\n    [draw]_Renderer Draw_",
                 "children": [],
                 "expanded": false
               },
               {
-                "id": "3126e573",
+                "id": "b166ae3e",
                 "title": "Draw Tabs Overlay",
                 "content": "Draw Tabs Overlay\n\nSignature: void Renderer::drawTabsOverlay(ftxui::Canvas& canvas, int width, int height, ftxui::Color foreground, ftxui::Color background)\nMethod: drawTabsOverlay\nReturns: void Renderer\nParameters:\n    canvas     ftxui::Canvas&\n    width      int\n    height     int\n    foreground ftxui::Color\n    background ftxui::Color\nCalls:\n    [centeredBox]_Centered Box_\n    [drawBox]_Draw Box_\n    [fillRect]_Fill Rect_\n    [tabLabel]_Tab Label_\n    [writeText]_Write Text_\nCalled By:\n    [draw]_Renderer Draw_",
                 "children": [],
                 "expanded": false
               },
               {
-                "id": "b166ae3e",
+                "id": "67d7c474",
                 "title": "Draw Themes Overlay",
                 "content": "Draw Themes Overlay\n\nSignature: void Renderer::drawThemesOverlay(ftxui::Canvas& canvas, int width, int height, ftxui::Color foreground, ftxui::Color background)\nMethod: drawThemesOverlay\nReturns: void Renderer\nParameters:\n    canvas     ftxui::Canvas&\n    width      int\n    height     int\n    foreground ftxui::Color\n    background ftxui::Color\nCalls:\n    [centeredBox]_Centered Box_\n    [drawBox]_Draw Box_\n    [fillRect]_Fill Rect_\n    [start]_Start_\n    [writeText]_Write Text_\nCalled By:\n    [draw]_Renderer Draw_",
                 "children": [],
                 "expanded": false
               },
               {
-                "id": "28d3f1b9",
+                "id": "903fe745",
                 "title": "Rect For",
                 "content": "Rect For\n\nSignature: std::optional<Rect> Renderer::rectFor(int paneId) const\nMethod: rectFor\nReturns: std::optional<Rect> Renderer\nQualifiers: const\nParameters:\n    paneId int\nCalls: (none found)\nCalled By:\n    [focusDirection]_Directional Pane Focus_\n    [drawClock]_Draw Clock_",
                 "children": [],
                 "expanded": false
               },
               {
-                "id": "c920780d",
+                "id": "cd827023",
                 "title": "Renderer Constructor",
                 "content": "Renderer Constructor\n\nSignature: Renderer::Renderer(App& app) : app_(app)\nConstructor: Renderer\nParameters:\n    app App&\nInitializers:\n    app_ app\nCalls: (none found)\nCalled By: (none found)\n\nRenderer::Renderer(App& app) : app_(app) {}",
                 "children": [],
                 "expanded": false
               },
               {
-                "id": "1a119aa2",
+                "id": "a5dc6613",
                 "title": "Renderer Draw",
                 "content": "Renderer Draw\n\nSignature: void Renderer::draw(ftxui::Canvas& canvas, int width, int height)\nMethod: draw\nReturns: void Renderer\nParameters:\n    canvas ftxui::Canvas&\n    width  int\n    height int\nCalls:\n    [drawBox]_Draw Box_\n    [drawClock]_Draw Clock_\n    [drawHelp]_Draw Help_\n    [drawLayoutListOverlay]_Draw Layout List Overlay_\n    [drawLayoutSaveOverlay]_Draw Layout Save Overlay_\n    [drawPane]_Draw Pane_\n    [drawRenameOverlay]_Draw Rename Overlay_\n    [drawResizeIndicator]_Draw Resize Indicator_\n    [drawStatus]_Draw Status_\n    [drawTabs]_Draw Tabs_\n    [drawTabsOverlay]_Draw Tabs Overlay_\n    [drawThemesOverlay]_Draw Themes Overlay_\n    [fillRect]_Fill Rect_\n    [focusedPane]_Focus Pane_\n    [title]_Pane Tile_\n    [parseColor]_Parse Color_\n    [writeText]_Write Text_\nCalled By:\n    [Ftxui Render]_Ftxui Render_",
                 "children": [],
                 "expanded": false
               },
               {
-                "id": "903fe745",
+                "id": "cae79b3f",
                 "title": "Terminal Cursor Screen Position",
                 "content": "Terminal Cursor Screen Position\n\nSignature: std::optional<Pos> Renderer::terminalCursorScreenPosition() const\nMethod: terminalCursorScreenPosition\nReturns: std::optional<Pos> Renderer\nQualifiers: const\nCalls: (none found)\nCalled By:\n    [Ftxui Render]_Ftxui Render_",
                 "children": [],

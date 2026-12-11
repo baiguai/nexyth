@@ -164,21 +164,30 @@ namespace nexyth
         //!
 
         /*!
+            Clock Glyph Dimensions
+        */
+        //>>
+        constexpr int kClockGlyphWidth = 5;
+        constexpr int kClockGlyphAdvance = 6;
+        //<<
+        //!
+
+        /*!
             Clock Digits Array
         */
         //>>
         const char* const kClockDigits[10][5] =
         {
-            {"###", "# #", "# #", "# #", "###"},
-            {"## ", " # ", " # ", " # ", "###"},
-            {"###", "  #", "###", "#  ", "###"},
-            {"###", "  #", "###", "  #", "###"},
-            {"# #", "# #", "###", "  #", "  #"},
-            {"###", "#  ", "###", "  #", "###"},
-            {"###", "#  ", "###", "# #", "###"},
-            {"###", "  #", "  #", "  #", "  #"},
-            {"###", "# #", "###", "# #", "###"},
-            {"###", "# #", "###", "  #", "###"}
+            {"#####", "#   #", "#   #", "#   #", "#####"},
+            {"  ##  ", "  #  ", "  #  ", "  #  ", " ### "},
+            {"#####", "    #", " ### ", "#    ", "#####"},
+            {"#####", "    #", "  ###", "    #", "#####"},
+            {"#   #", "#   #", " ####", "    #", "    #"},
+            {"#####", "#    ", " ### ", "    #", "#####"},
+            {"#####", "#    ", "#### ", "#   #", "#### "},
+            {"#####", "    #", "    #", "    #", "    #"},
+            {"#####", "#   #", " ### ", "#   #", "#####"},
+            {" ####", "#   #", " ####", "    #", "#####"}
         };
         //<<
         //!
@@ -187,7 +196,7 @@ namespace nexyth
             Clock Colon Array
         */
         //>>
-        const char* const kClockColon[5] = {"   ", " # ", "   ", " # ", "   "};
+        const char* const kClockColon[5] = {"     ", "  #  ", "     ", "  #  ", "     "};
         //<<
         //!
 
@@ -200,7 +209,7 @@ namespace nexyth
         {
             for (int row = 0; row < 5; ++row)
             {
-                for (int column = 0; column < 3; ++column)
+                for (int column = 0; column < kClockGlyphWidth; ++column)
                 {
                     if (glyph[row][column] != '#') continue;
                     writeCell(canvas, x + column, y + row, "█", stylizer);
@@ -716,9 +725,9 @@ namespace nexyth
         std::strftime(timeBuffer, sizeof(timeBuffer), "%H:%M", local);
         std::strftime(dateBuffer, sizeof(dateBuffer), "%a %Y-%m-%d", local);
 
-        if (rect->width >= 24 && rect->height >= 9)
+        if (rect->width >= 34 && rect->height >= 9)
         {
-            const int clockWidth = 19;
+            const int clockWidth = 4 * kClockGlyphAdvance + kClockGlyphWidth;
             const int x = rect->x + std::max(0, (rect->width - clockWidth) / 2);
             const int y = rect->y + std::max(0, (rect->height - 8) / 2);
             int cursorX = x;
@@ -727,17 +736,17 @@ namespace nexyth
             {
                 drawClockGlyph(canvas, cursorX, y,
                 kClockDigits[timeBuffer[index] - '0'], style);
-                cursorX += 4;
+                cursorX += kClockGlyphAdvance;
             }
 
             drawClockGlyph(canvas, cursorX, y, kClockColon, style);
-            cursorX += 4;
+            cursorX += kClockGlyphAdvance;
 
             for (int index : {3, 4})
             {
                 drawClockGlyph(canvas, cursorX, y,
                 kClockDigits[timeBuffer[index] - '0'], style);
-                cursorX += 4;
+                cursorX += kClockGlyphAdvance;
             }
 
             const std::string date = dateBuffer;
