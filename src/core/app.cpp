@@ -399,6 +399,13 @@ namespace nexyth
             seen by the child before PLEX is entered. Overlays, resize mode, and
             the clock still consume Escape before the forwarding path.
 
+            In NORMAL mode, Ctrl+C is forwarded to the focused pane so it can
+            interrupt the child process. Because some host terminals consume a
+            literal Ctrl+C first, the default config also binds Ctrl+K to the
+            interrupt action, which writes Ctrl+C to the focused pane. In the
+            other modes Ctrl+C is left unhandled so FTXUI's SIGINT handling
+            exits Nexyth as before.
+
             !_method
         */
         bool App::handleKey(const ftxui::Event& event)
@@ -424,6 +431,8 @@ namespace nexyth
             }
 
             if (token.empty()) return false;
+
+            if (token == "<C-c>" && mode_ != Mode::Insert) return false;
 
             if (clock_active_ && (token == "q" || mode_ == Mode::Insert))
             {
