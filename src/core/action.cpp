@@ -128,6 +128,7 @@ namespace nexyth
         add(*this, "yank-line", [](App& app, const auto&) { app.yank(true); });
         add(*this, "paste", [](App& app, const auto&) { app.paste(); });
         add(*this, "send-keys", [](App& app, const auto& args) { app.sendKeys(join(args)); });
+        add(*this, "interrupt", [](App& app, const auto&) { app.sendKeys(std::string(1, '\x03')); });
     }
     //<<
     //!

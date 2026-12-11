@@ -71,6 +71,7 @@ int main(int argc, char** argv)
     if (argc > 1) configPath = argv[1];
 
     auto screen = ftxui::ScreenInteractive::Fullscreen();
+    screen.ForceHandleCtrlC(false);
     auto app = ftxui::Make<App>(&screen, configPath);
     screen.Loop(app);
 
