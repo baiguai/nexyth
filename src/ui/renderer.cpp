@@ -457,7 +457,8 @@ namespace nexyth
 
         if (app_.overlay() == Overlay::Help)
         {
-            drawHelp(canvas, width, height, foreground, background);
+            if (app_.helpDetail()) drawHelpDetail(canvas, width, height, foreground, background);
+            else drawHelp(canvas, width, height, foreground, background);
         }
         else if (app_.overlay() == Overlay::Tabs)
         {
@@ -691,6 +692,13 @@ namespace nexyth
             pixel.background_color = boxBg;
         };
 
+        const auto highlight = [boxFg, boxBg](ftxui::Cell& pixel)
+        {
+            pixel.foreground_color = boxBg;
+            pixel.background_color = boxFg;
+            pixel.bold = false;
+        };
+
         const auto heading = [boxBg, boxFg](ftxui::Cell& pixel)
         {
             pixel.foreground_color = boxBg;
@@ -702,14 +710,15 @@ namespace nexyth
         fillRect(canvas, box, " ", fill);
         drawBox(canvas, box, fill);
 
-        std::string header = " nexyth keys   (Escape close)";
+        std::string header = " nexyth keys   (Up/Down select, Enter details, Escape close)";
         if (app_.helpFiltering()) header += "  filter: " + app_.helpFilter();
         writeText(canvas, box.x + 1, box.y, header, heading);
 
-        const auto bindings = app_.filteredBindings();
+        const auto entries = app_.helpEntries();
         const int rows = std::max(0, box.height - 3);
         const int columnWidth = box.width / 2;
         const std::size_t offset = app_.helpOffset() * static_cast<std::size_t>(rows) * 2;
+        const std::size_t selected = app_.helpSelected();
 
         for (int row = 0; row < rows; ++row)
         {
@@ -718,13 +727,70 @@ namespace nexyth
                 const std::size_t index =
                 offset + static_cast<std::size_t>(column) * static_cast<std::size_t>(rows)
                 + static_cast<std::size_t>(row);
-                if (index >= bindings.size()) break;
-                const std::string text = bindings[index].first + "  " + bindings[index].second;
+                if (index >= entries.size()) break;
+                const std::string text = entries[index].display + "  " + entries[index].action;
                 const int x = box.x + 1 + column * columnWidth;
                 const int y = box.y + 2 + row;
-                writeText(canvas, x, y,
-                text.substr(0, static_cast<std::size_t>(columnWidth - 1)), fill);
+                const bool active = index == selected;
+                const int maxWidth = std::min(columnWidth - 1, box.x + box.width - 1 - x);
+
+                if (active && maxWidth > 0)
+                {
+                    fillRect(canvas, {x, y, maxWidth, 1}, " ", highlight);
+                }
+
+                const std::string clipped = text.substr(0,
+                static_cast<std::size_t>(std::max(0, columnWidth - 1)));
+
+                if (active) writeText(canvas, x, y, clipped, highlight);
+                else writeText(canvas, x, y, clipped, fill);
             }
+        }
+    }
+    //!
+
+    /*!
+        Draw Extended Help
+
+        !_method
+    */
+    void Renderer::drawHelpDetail(ftxui::Canvas& canvas, int width, int height, ftxui::Color foreground, ftxui::Color background)
+    {
+        const ftxui::Color boxBg = parseColor("#202020", background);
+        const ftxui::Color boxFg = foreground;
+
+        const auto fill = [boxFg, boxBg](ftxui::Cell& pixel)
+        {
+            pixel.foreground_color = boxFg;
+            pixel.background_color = boxBg;
+        };
+
+        const auto heading = [boxBg, boxFg](ftxui::Cell& pixel)
+        {
+            pixel.foreground_color = boxBg;
+            pixel.background_color = boxFg;
+            pixel.bold = true;
+        };
+
+        const Rect box = centeredBox(width, height, 96, 30);
+        fillRect(canvas, box, " ", fill);
+        drawBox(canvas, box, fill);
+
+        std::string header = " " + app_.helpDetailTitle() + "   (Escape back)";
+        writeText(canvas, box.x + 1, box.y,
+        header.substr(0, static_cast<std::size_t>(box.width - 2)), heading);
+
+        const int rows = std::max(0, box.height - 3);
+        const auto& lines = app_.helpDetailLines();
+        const std::size_t offset = app_.helpOffset() * static_cast<std::size_t>(rows);
+
+        for (int row = 0; row < rows; ++row)
+        {
+            const std::size_t index = offset + static_cast<std::size_t>(row);
+            if (index >= lines.size()) break;
+            const std::string text = lines[index].substr(0,
+            static_cast<std::size_t>(std::max(0, box.width - 2)));
+            writeText(canvas, box.x + 1, box.y + 2 + row, text, fill);
         }
     }
     //!

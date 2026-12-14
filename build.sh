@@ -76,6 +76,12 @@ if [ -f "bin/$APP_NAME" ]; then
     mkdir -p "bin/data"
     cp -f ../config/*.conf "bin/data/" 2>/dev/null || true
 
+    # Extended help documents (config/help/<mode>_<key>.txt)
+    mkdir -p "bin/data/help"
+    if [ -d ../config/help ]; then
+        cp -Rf ../config/help/. "bin/data/help/"
+    fi
+
     echo "-- Build successful --"
     echo "Executable: $(pwd)/bin/$APP_NAME"
     echo ""

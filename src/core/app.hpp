@@ -31,6 +31,23 @@ namespace nexyth
     //!
 
     /*!
+        Help Entry Struct
+
+        One row of the key binding list plus the raw data needed to locate an
+        extended help file on disk.
+    */
+    //>>
+    struct HelpEntry
+    {
+        Mode mode = Mode::Normal;
+        std::string key;
+        std::string display;
+        std::string action;
+    };
+    //<<
+    //!
+
+    /*!
         App Class
     */
     class App : public ftxui::ComponentBase
@@ -60,6 +77,10 @@ namespace nexyth
             std::string helpFilter() const { return help_filter_; }
             bool helpFiltering() const { return help_filtering_; }
             std::size_t helpOffset() const { return help_offset_; }
+            std::size_t helpSelected() const { return help_selected_; }
+            bool helpDetail() const { return help_detail_; }
+            const std::string& helpDetailTitle() const { return help_detail_title_; }
+            const std::vector<std::string>& helpDetailLines() const { return help_detail_lines_; }
             bool selecting() const { return selecting_; }
             bool resizeMode() const { return resize_mode_; }
             std::size_t themeIndex() const { return theme_index_; }
@@ -71,7 +92,7 @@ namespace nexyth
             std::string layoutFilter() const { return layout_filter_; }
             bool layoutFiltering() const { return layout_filtering_; }
             std::vector<std::string> filteredLayoutNames() const;
-            std::vector<std::pair<std::string, std::string>> filteredBindings() const;
+            std::vector<HelpEntry> helpEntries() const;
 
             void refresh();
             void statusMessage(std::string message);
@@ -119,6 +140,9 @@ namespace nexyth
             void backspaceLayoutFilter();
             void clearLayoutFilter();
             void helpScroll(int delta);
+            void helpMove(int delta);
+            void helpOpenDetail();
+            void helpCloseDetail();
             void appendHelpFilter(char character);
             void backspaceHelpFilter();
             void toggleZoom();
@@ -188,6 +212,10 @@ namespace nexyth
             bool layout_filtering_ = false;
             std::string clipboard_;
             std::size_t help_offset_ = 0;
+            std::size_t help_selected_ = 0;
+            bool help_detail_ = false;
+            std::string help_detail_title_;
+            std::vector<std::string> help_detail_lines_;
             std::size_t theme_index_ = 0;
             std::chrono::steady_clock::time_point pending_time_;
             std::chrono::steady_clock::time_point message_time_;

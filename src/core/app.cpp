@@ -7,8 +7,11 @@
 #include <csignal>
 #include <cstdlib>
 #include <cstring>
+#include <filesystem>
+#include <fstream>
 #include <iostream>
 #include <limits>
+#include <sstream>
 
 #ifdef _WIN32
 #ifndef NOMINMAX
@@ -90,6 +93,105 @@ namespace nexyth
             bool containsInsensitive(const std::string& haystack, const std::string& needle)
             {
                 return lower(haystack).find(lower(needle)) != std::string::npos;
+            }
+            //!
+
+            /*!
+                Help Mode Token
+
+                Maps a mode to the token used in the config file and in the
+                extended help file names (plex_p.txt, normal_CR.txt, ...).
+
+                !_method
+            */
+            std::string helpModeToken(Mode mode)
+            {
+                switch (mode)
+                {
+                    case Mode::Normal: return "plex";
+                    case Mode::Insert: return "normal";
+                    case Mode::Visual: return "visual";
+                }
+                return "plex";
+            }
+            //!
+
+            /*!
+                Sanitize Help Key
+
+                Strips the angle brackets used by special key tokens and swaps
+                path separators so the result is safe inside a file name.
+
+                !_method
+            */
+            std::string sanitizeHelpKey(const std::string& key)
+            {
+                std::string result;
+
+                for (char c : key)
+                {
+                    if (c == '<' || c == '>') continue;
+                    if (c == '/' || c == '\\' || c == ':') result += '_';
+                    else result += c;
+                }
+
+                return result;
+            }
+            //!
+
+            /*!
+                Wrap Help Lines
+
+                Soft-wraps text on word boundaries so extended help fits the
+                dialog, preserving intentional blank lines.
+
+                !_method
+            */
+            std::vector<std::string> wrapHelpLines(const std::vector<std::string>& lines, int width)
+            {
+                std::vector<std::string> result;
+                const int limit = std::max(1, width);
+
+                for (const auto& line : lines)
+                {
+                    if (line.empty() || static_cast<int>(line.size()) <= limit)
+                    {
+                        result.push_back(line);
+                        continue;
+                    }
+
+                    std::string current;
+                    std::istringstream stream(line);
+                    std::string word;
+
+                    while (stream >> word)
+                    {
+                        if (current.empty())
+                        {
+                            current = word;
+                        }
+                        else if (static_cast<int>(current.size() + 1 + word.size()) <= limit)
+                        {
+                            current += " " + word;
+                        }
+                        else
+                        {
+                            result.push_back(current);
+                            current = word;
+                        }
+
+                        while (static_cast<int>(current.size()) > limit)
+                        {
+                            result.push_back(current.substr(0, static_cast<std::size_t>(limit)));
+                            current.erase(0, static_cast<std::size_t>(limit));
+                        }
+                    }
+
+                    result.push_back(current);
+                }
+
+                if (result.empty()) result.emplace_back("");
+                return result;
             }
             //!
 
@@ -639,14 +741,34 @@ namespace nexyth
 
             if (overlay_ == Overlay::Help)
             {
+                if (help_detail_)
+                {
+                    if (token == "<Esc>" || token == "<CR>")
+                    {
+                        helpCloseDetail();
+                        return true;
+                    }
+                    if (token == "<Up>" || token == "<C-u>")
+                    {
+                        helpScroll(-1);
+                        return true;
+                    }
+                    if (token == "<Down>" || token == "<C-d>")
+                    {
+                        helpScroll(1);
+                        return true;
+                    }
+                    return true;
+                }
+
                 if (token == "<Up>")
                 {
-                    helpScroll(-1);
+                    helpMove(-1);
                     return true;
                 }
                 if (token == "<Down>")
                 {
-                    helpScroll(1);
+                    helpMove(1);
                     return true;
                 }
                 if (token == "<C-u>")
@@ -672,6 +794,7 @@ namespace nexyth
                         help_filtering_ = false;
                         help_filter_.clear();
                         help_offset_ = 0;
+                        help_selected_ = 0;
                         refresh();
                     }
                     else
@@ -683,7 +806,7 @@ namespace nexyth
 
                 if (token == "<CR>")
                 {
-                    closeOverlay();
+                    helpOpenDetail();
                     return true;
                 }
 
@@ -692,6 +815,7 @@ namespace nexyth
                     help_filtering_ = true;
                     help_filter_.clear();
                     help_offset_ = 0;
+                    help_selected_ = 0;
                     refresh();
                     return true;
                 }
@@ -1654,6 +1778,10 @@ namespace nexyth
             help_filter_.clear();
             help_filtering_ = false;
             help_offset_ = 0;
+            help_selected_ = 0;
+            help_detail_ = false;
+            help_detail_title_.clear();
+            help_detail_lines_.clear();
 
             clearPending();
             refresh();
@@ -1668,6 +1796,9 @@ namespace nexyth
         void App::closeOverlay()
         {
             overlay_ = Overlay::None;
+            help_detail_ = false;
+            help_detail_title_.clear();
+            help_detail_lines_.clear();
 
             clearPending();
             refresh();
@@ -1677,17 +1808,179 @@ namespace nexyth
         /*!
             Scroll Help Dialog
 
+            In the binding list this pages through entries. When extended help
+            is open it pages through the wrapped help text instead.
+
             !_method
         */
         void App::helpScroll(int delta)
         {
-            const auto bindings = filteredBindings();
             const int boxHeight = std::min(30, std::max(8, ftxui::Terminal::Size().dimy - 4));
-            const int perPage = std::max(1, (boxHeight - 3) * 2);
-            const int pages = std::max(0, (static_cast<int>(bindings.size()) + perPage - 1) / perPage - 1);
-            const int next = static_cast<int>(help_offset_) + delta;
-            help_offset_ = static_cast<std::size_t>(std::clamp(next, 0, pages));
+            const int rows = std::max(0, boxHeight - 3);
 
+            if (help_detail_)
+            {
+                const int perPage = std::max(1, rows);
+                const int lines = static_cast<int>(help_detail_lines_.size());
+                const int pages = std::max(0, (lines + perPage - 1) / perPage - 1);
+                const int next = std::clamp(static_cast<int>(help_offset_) + delta, 0, pages);
+                help_offset_ = static_cast<std::size_t>(next);
+                refresh();
+                return;
+            }
+
+            const auto entries = helpEntries();
+            const int perPage = std::max(1, rows * 2);
+            const int pages = std::max(0, (static_cast<int>(entries.size()) + perPage - 1) / perPage - 1);
+            const int next = std::clamp(static_cast<int>(help_offset_) + delta, 0, pages);
+            help_offset_ = static_cast<std::size_t>(next);
+
+            if (!entries.empty())
+            {
+                const int first = static_cast<int>(help_offset_) * perPage;
+                const int last = std::min(static_cast<int>(entries.size()) - 1,
+                first + perPage - 1);
+                help_selected_ = static_cast<std::size_t>(std::clamp(static_cast<int>(help_selected_),
+                first, last));
+            }
+
+            refresh();
+        }
+        //!
+
+        /*!
+            Move the Help Selection
+
+            Moves the highlighted binding one row at a time and scrolls the
+            list so the selection stays visible.
+
+            !_method
+        */
+        void App::helpMove(int delta)
+        {
+            const auto entries = helpEntries();
+
+            if (entries.empty())
+            {
+                help_selected_ = 0;
+                refresh();
+                return;
+            }
+
+            const int next = std::clamp(static_cast<int>(help_selected_) + delta, 0,
+            static_cast<int>(entries.size()) - 1);
+            help_selected_ = static_cast<std::size_t>(next);
+
+            const int boxHeight = std::min(30, std::max(8, ftxui::Terminal::Size().dimy - 4));
+            const int rows = std::max(0, boxHeight - 3);
+            const int perPage = std::max(1, rows * 2);
+            help_offset_ = static_cast<std::size_t>(next / perPage);
+
+            refresh();
+        }
+        //!
+
+        /*!
+            Open Extended Help
+
+            Looks for <mode>_<key>.txt in the config help directory and shows
+            it. Keys that use angle brackets are also tried with the brackets
+            stripped (for example <C-b>p becomes C-bp).
+
+            !_method
+        */
+        void App::helpOpenDetail()
+        {
+            const auto entries = helpEntries();
+
+            if (entries.empty()) return;
+
+            if (help_selected_ >= entries.size()) help_selected_ = entries.size() - 1;
+
+            const HelpEntry& entry = entries[help_selected_];
+            std::error_code ec;
+            const std::filesystem::path configPath(config_.path);
+            const std::vector<std::filesystem::path> directories = {
+                configPath.parent_path() / "help",
+                std::filesystem::path(executableDir()) / "data" / "help",
+                std::filesystem::path(executableDir()) / ".." / "data" / "help",
+                std::filesystem::path("config") / "help"
+            };
+
+            const std::string token = helpModeToken(entry.mode);
+            const std::vector<std::string> names = {
+                token + "_" + entry.key + ".txt",
+                token + "_" + sanitizeHelpKey(entry.key) + ".txt"
+            };
+
+            std::filesystem::path found;
+
+            for (const auto& directory : directories)
+            {
+                for (const auto& name : names)
+                {
+                    const auto candidate = directory / name;
+
+                    if (std::filesystem::is_regular_file(candidate, ec))
+                    {
+                        found = candidate;
+                        break;
+                    }
+                }
+
+                if (!found.empty()) break;
+            }
+
+            if (found.empty())
+            {
+                statusMessage("no extended help for " + entry.key);
+                return;
+            }
+
+            std::ifstream input(found);
+
+            if (!input)
+            {
+                statusMessage("could not read " + found.string());
+                return;
+            }
+
+            std::vector<std::string> raw;
+            std::string line;
+
+            while (std::getline(input, line))
+            {
+                if (!line.empty() && line.back() == '\r') line.pop_back();
+                raw.push_back(line);
+            }
+
+            if (raw.empty()) raw.emplace_back("(extended help is empty)");
+
+            const int boxWidth = std::min(96, std::max(20, ftxui::Terminal::Size().dimx - 6));
+            help_detail_lines_ = wrapHelpLines(raw, std::max(1, boxWidth - 2));
+            help_detail_title_ = entry.display + "  " + entry.action;
+            help_detail_ = true;
+            help_offset_ = 0;
+
+            refresh();
+        }
+        //!
+
+        /*!
+            Close Extended Help
+
+            !_method
+        */
+        void App::helpCloseDetail()
+        {
+            help_detail_ = false;
+            help_detail_title_.clear();
+            help_detail_lines_.clear();
+
+            const int boxHeight = std::min(30, std::max(8, ftxui::Terminal::Size().dimy - 4));
+            const int rows = std::max(0, boxHeight - 3);
+            const int perPage = std::max(1, rows * 2);
+            help_offset_ = help_selected_ / static_cast<std::size_t>(perPage);
             refresh();
         }
         //!
@@ -1702,6 +1995,7 @@ namespace nexyth
             help_filtering_ = true;
             help_filter_ += character;
             help_offset_ = 0;
+            help_selected_ = 0;
             refresh();
         }
         //!
@@ -1717,21 +2011,22 @@ namespace nexyth
             {
                 help_filter_.pop_back();
                 help_offset_ = 0;
+                help_selected_ = 0;
                 refresh();
             }
         }
         //!
 
         /*!
-            Filtered Bindings
+            Help Entries
 
             !_method
         */
-        std::vector<std::pair<std::string, std::string>> App::filteredBindings() const
+        std::vector<HelpEntry> App::helpEntries() const
         {
             const Mode modes[] = {Mode::Normal, Mode::Insert, Mode::Visual};
 
-            std::vector<std::pair<std::string, std::string>> result;
+            std::vector<HelpEntry> result;
 
             for (Mode mode : modes)
             {
@@ -1741,23 +2036,28 @@ namespace nexyth
                 for (auto binding : config_.listBindings(mode))
                 {
                     const std::string rawKey = binding.first;
+                    std::string shownKey = rawKey;
                     if (binding.second == "plex" &&
                         ((mode == Mode::Normal && rawKey == "<Esc>") ||
                          (mode == Mode::Insert && rawKey == "<C-Esc>")))
-                        binding.first = "<Esc> <Esc>";
+                        shownKey = "<Esc> <Esc>";
 
-                    binding.first = label + "  " + binding.first;
+                    HelpEntry entry;
+                    entry.mode = mode;
+                    entry.key = rawKey;
+                    entry.display = label + "  " + shownKey;
+                    entry.action = binding.second;
 
                     if (help_filtering_ && !help_filter_.empty())
                     {
-                        const std::string rawText = label + " " + rawKey + " " + binding.second;
-                        const std::string shownText = binding.first + " " + binding.second;
+                        const std::string rawText = label + " " + rawKey + " " + entry.action;
+                        const std::string shownText = entry.display + " " + entry.action;
                         if (!containsInsensitive(shownText, help_filter_) &&
                             !containsInsensitive(rawText, help_filter_))
                             continue;
                     }
 
-                    result.push_back(binding);
+                    result.push_back(std::move(entry));
                 }
             }
             return result;
