@@ -22,11 +22,11 @@ namespace nexyth
     */
     //>>
     std::shared_ptr<Pane> Workspace::makePane(int columns, int rows,
-    const std::string& command, const std::string& cwd)
+    const std::string& command, const std::string& cwd, const std::string& startupCommand)
     {
         const int id = next_id_++;
         const std::string& launch = command.empty() ? shell_ : command;
-        auto pane = std::make_shared<Pane>(id, launch, columns, rows, scrollback_, onData_, cwd);
+        auto pane = std::make_shared<Pane>(id, launch, columns, rows, scrollback_, onData_, cwd, startupCommand);
         pane->start();
         return pane;
     }
@@ -331,7 +331,8 @@ namespace nexyth
         {
             const std::string command = current->pane->command();
             const std::string cwd = current->pane->cwd();
-            auto fresh = makePane(columns, rows, command, cwd);
+            const std::string startup = current->pane->startupCommand();
+            auto fresh = makePane(columns, rows, command, cwd, startup);
             current->pane = fresh;
             tab.focusId = fresh->id();
             return;
@@ -366,6 +367,7 @@ namespace nexyth
             {
                 result->pane.command = node->pane->command();
                 result->pane.cwd = node->pane->cwd();
+                result->pane.startupCommand = node->pane->startupCommand();
             }
             return result;
         }
@@ -390,7 +392,8 @@ namespace nexyth
         {
             const std::string command = node ? node->pane.command : std::string();
             const std::string cwd = node ? node->pane.cwd : std::string();
-            return makePaneNode(makePane(columns, rows, command, cwd));
+            const std::string startup = node ? node->pane.startupCommand : std::string();
+            return makePaneNode(makePane(columns, rows, command, cwd, startup));
         }
 
         const SplitKind kind = node->vertical ? SplitKind::SideBySide : SplitKind::Stacked;

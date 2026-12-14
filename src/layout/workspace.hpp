@@ -69,7 +69,8 @@ namespace nexyth
         private:
             //>>
             std::shared_ptr<Pane> makePane(int columns, int rows,
-            const std::string& command = {}, const std::string& cwd = {});
+            const std::string& command = {}, const std::string& cwd = {},
+            const std::string& startupCommand = {});
             LayoutNodePtr snapshotNode(const NodePtr& node) const;
             NodePtr restoreNode(const LayoutNodePtr& node, int columns, int rows);
             void normalizeFocus(Tab& tab);

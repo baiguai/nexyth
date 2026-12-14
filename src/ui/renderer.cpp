@@ -164,6 +164,34 @@ namespace nexyth
         //!
 
         /*!
+            Split Text Into Lines
+
+            !_method
+        */
+        std::vector<std::string> splitLines(const std::string& text)
+        {
+            std::vector<std::string> lines;
+            std::size_t start = 0;
+
+            while (start <= text.size())
+            {
+                const std::size_t end = text.find('\n', start);
+                std::string line = text.substr(start,
+                end == std::string::npos ? std::string::npos : end - start);
+
+                if (!line.empty() && line.back() == '\r') line.pop_back();
+                lines.push_back(std::move(line));
+
+                if (end == std::string::npos) break;
+                start = end + 1;
+            }
+
+            if (lines.empty()) lines.push_back("");
+            return lines;
+        }
+        //!
+
+        /*!
             Clock Glyph Dimensions
         */
         //>>
@@ -450,6 +478,10 @@ namespace nexyth
         else if (app_.overlay() == Overlay::Layouts)
         {
             drawLayoutListOverlay(canvas, width, height, foreground, background);
+        }
+        else if (app_.overlay() == Overlay::PaneCommand)
+        {
+            drawPaneCommandOverlay(canvas, width, height, foreground, background);
         }
     }
     //!
@@ -988,6 +1020,61 @@ namespace nexyth
             const std::string prefix = i == index ? "> " : "  ";
             writeText(canvas, box.x + 1, box.y + 3 + static_cast<int>(i - start), prefix + names[i], i == index ? selectedStyle : normalStyle);
         }
+    }
+    //!
+
+    /*!
+        Draw Pane Command Overlay
+
+        Multiline editor for the startup command attached to the focused
+        pane. The command is saved with the layout and fired after the pane
+        is recreated.
+
+        !_method
+    */
+    void Renderer::drawPaneCommandOverlay(ftxui::Canvas& canvas, int width, int height, ftxui::Color foreground, ftxui::Color background)
+    {
+        const auto fill = [foreground, background](ftxui::Cell& pixel)
+        {
+            pixel.foreground_color = foreground;
+            pixel.background_color = background;
+        };
+
+        const auto heading = [foreground, background](ftxui::Cell& pixel)
+        {
+            pixel.foreground_color = background;
+            pixel.background_color = foreground;
+            pixel.bold = true;
+        };
+
+        const Rect box = centeredBox(width, height, 72, 18);
+        fillRect(canvas, box, " ", fill);
+        drawBox(canvas, box, fill);
+        writeText(canvas, box.x + 1, box.y, " nexyth pane startup command (Ctrl+S set, Esc cancel)", heading);
+
+        std::string target = " pane: ";
+
+        if (auto pane = app_.workspace().focusedPane())
+        {
+            target += pane->title();
+        }
+
+        writeText(canvas, box.x + 1, box.y + 1, target.substr(0, static_cast<std::size_t>(box.width - 2)), fill);
+
+        const auto lines = splitLines(app_.paneCommandBuffer());
+        const int available = std::max(1, box.height - 5);
+        const std::size_t start = lines.size() > static_cast<std::size_t>(available)
+        ? lines.size() - static_cast<std::size_t>(available) : 0;
+
+        for (std::size_t i = start; i < lines.size(); ++i)
+        {
+            const std::string line = "> " + lines[i];
+            writeText(canvas, box.x + 1, box.y + 2 + static_cast<int>(i - start),
+            line.substr(0, static_cast<std::size_t>(box.width - 2)), fill);
+        }
+
+        writeText(canvas, box.x + 1, box.y + box.height - 2,
+        " Enter adds a line; Ctrl+S saves; Backspace edits", fill);
     }
     //!
 

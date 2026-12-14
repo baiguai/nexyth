@@ -97,6 +97,7 @@ namespace nexyth
         add(*this, "layout-save", [](App& app, const auto&) { app.startLayoutSave(); });
         add(*this, "layout-list", [](App& app, const auto&) { app.toggleLayoutList(); });
         add(*this, "layout-reset", [](App& app, const auto&) { app.resetLayout(); });
+        add(*this, "pane-command", [](App& app, const auto&) { app.startPaneCommand(); });
 
         add(*this, "resize-mode", [](App& app, const auto&) { app.toggleResizeMode(); });
         add(*this, "resize-left", [](App& app, const auto& args) { app.resizeFocused(-1, 0, toInt(args, 0, 0)); });

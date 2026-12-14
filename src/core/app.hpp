@@ -26,7 +26,7 @@ namespace nexyth
         Overlay Enum Class
     */
     //>>
-    enum class Overlay { None, Help, Tabs, Themes, Rename, LayoutSave, Layouts };
+    enum class Overlay { None, Help, Tabs, Themes, Rename, LayoutSave, Layouts, PaneCommand };
     //<<
     //!
 
@@ -65,6 +65,7 @@ namespace nexyth
             std::size_t themeIndex() const { return theme_index_; }
             std::string renameBuffer() const { return rename_buffer_; }
             std::string layoutBuffer() const { return layout_buffer_; }
+            std::string paneCommandBuffer() const { return pane_command_buffer_; }
             const std::vector<std::string>& layoutNames() const { return layout_names_; }
             std::size_t layoutIndex() const { return layout_index_; }
             std::string layoutFilter() const { return layout_filter_; }
@@ -98,6 +99,12 @@ namespace nexyth
             void renameTabCancel();
             void startLayoutSave();
             void resetLayout();
+            void startPaneCommand();
+            void appendPaneCommandChar(char character);
+            void newlinePaneCommand();
+            void backspacePaneCommand();
+            void paneCommandApply();
+            void paneCommandCancel();
             void appendLayoutChar(char character);
             void backspaceLayoutChar();
             void layoutSaveApply();
@@ -174,6 +181,7 @@ namespace nexyth
             bool help_filtering_ = false;
             std::string rename_buffer_;
             std::string layout_buffer_;
+            std::string pane_command_buffer_;
             std::vector<std::string> layout_names_;
             std::size_t layout_index_ = 0;
             std::string layout_filter_;

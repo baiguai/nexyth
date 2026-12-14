@@ -504,6 +504,41 @@ namespace nexyth
                 return true;
             }
 
+            if (overlay_ == Overlay::PaneCommand)
+            {
+                if (token == "<Esc>")
+                {
+                    paneCommandCancel();
+                    return true;
+                }
+
+                if (token == "<C-s>")
+                {
+                    paneCommandApply();
+                    return true;
+                }
+
+                if (token == "<CR>" || token == "Enter")
+                {
+                    newlinePaneCommand();
+                    return true;
+                }
+
+                if (token == "<BS>" || raw == "\x7F")
+                {
+                    backspacePaneCommand();
+                    return true;
+                }
+
+                if (raw.size() == 1 && static_cast<unsigned char>(raw[0]) >= 0x20)
+                {
+                    appendPaneCommandChar(raw[0]);
+                    return true;
+                }
+
+                return true;
+            }
+
             if (overlay_ == Overlay::Layouts)
             {
                 if (token == "<Up>")
@@ -1848,6 +1883,110 @@ namespace nexyth
                 clearPending();
                 statusMessage("layout reset to initial state");
             }
+            //!
+
+            /*!
+                Pane Startup Command
+            */
+                /*!
+                    Show the Pane Command Dialog
+
+                    !_method
+                */
+                void App::startPaneCommand()
+                {
+                    auto pane = workspace_.focusedPane();
+
+                    if (!pane)
+                    {
+                        statusMessage("no focused pane");
+                        return;
+                    }
+
+                    pane_command_buffer_ = pane->startupCommand();
+                    overlay_ = Overlay::PaneCommand;
+                    clearPending();
+                    refresh();
+                }
+                //!
+
+                /*!
+                    Pane Command: Add Character
+
+                    !_method
+                */
+                void App::appendPaneCommandChar(char character)
+                {
+                    if (pane_command_buffer_.size() < 4000) pane_command_buffer_ += character;
+                    refresh();
+                }
+                //!
+
+                /*!
+                    Pane Command: Add Newline
+
+                    !_method
+                */
+                void App::newlinePaneCommand()
+                {
+                    if (pane_command_buffer_.size() < 4000) pane_command_buffer_ += '\n';
+                    refresh();
+                }
+                //!
+
+                /*!
+                    Pane Command: Remove Character
+
+                    !_method
+                */
+                void App::backspacePaneCommand()
+                {
+                    if (!pane_command_buffer_.empty()) pane_command_buffer_.pop_back();
+                    refresh();
+                }
+                //!
+
+                /*!
+                    Apply the Pane Command
+
+                    !_method
+                */
+                void App::paneCommandApply()
+                {
+                    std::string command = pane_command_buffer_;
+
+                    while (!command.empty() &&
+                           (command.back() == '\n' || command.back() == '\r'))
+                    {
+                        command.pop_back();
+                    }
+
+                    if (auto pane = workspace_.focusedPane())
+                    {
+                        pane->setStartupCommand(command);
+                    }
+
+                    overlay_ = Overlay::None;
+                    pane_command_buffer_.clear();
+
+                    statusMessage(command.empty()
+                    ? "pane startup command cleared"
+                    : "pane startup command set (fires when the pane is recreated)");
+                }
+                //!
+
+                /*!
+                    Cancel the Pane Command
+
+                    !_method
+                */
+                void App::paneCommandCancel()
+                {
+                    overlay_ = Overlay::None;
+                    pane_command_buffer_.clear();
+                    refresh();
+                }
+                //!
             //!
 
             /*!

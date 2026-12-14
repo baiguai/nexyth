@@ -175,7 +175,8 @@ namespace nexyth
             {
                 stream << indent << "node leaf "
                 << encodeField(node->pane.command) << " "
-                << optionalField(node->pane.cwd) << "\n";
+                << optionalField(node->pane.cwd) << " "
+                << optionalField(node->pane.startupCommand) << "\n";
                 return;
             }
 
@@ -321,9 +322,11 @@ namespace nexyth
             {
                 std::string command;
                 std::string cwd;
-                fields >> command >> cwd;
+                std::string startup;
+                fields >> command >> cwd >> startup;
                 node->pane.command = decodeField(command);
                 node->pane.cwd = decodeField(cwd);
+                node->pane.startupCommand = decodeField(startup);
             }
             else if (kind == "split")
             {
@@ -392,7 +395,7 @@ namespace nexyth
             return false;
         }
 
-        stream << "version 1\n";
+        stream << "version 2\n";
 
         for (const auto& layout : layouts)
         {
