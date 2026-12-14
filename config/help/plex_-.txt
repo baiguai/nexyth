@@ -1,0 +1,1 @@
+This will split the current pane horizontally.

@@ -1,0 +1,2 @@
+Themes are built into Nexyth.
+In the PLEX mode, users can hit % to preview all of the themes and apply a different theme using Enter, or cancel this by hitting Escape.

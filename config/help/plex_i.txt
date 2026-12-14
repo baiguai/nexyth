@@ -1,0 +1,2 @@
+The PLEX mode allows the user to create/delete and resize panes and tabs.
+NORMAL mode puts the user in normal input mode for the selected pane.

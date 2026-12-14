@@ -1,0 +1,2 @@
+This command displays the key bindings help.
+Users can select various key bindings and hit Enter to see extended help on that key binding.

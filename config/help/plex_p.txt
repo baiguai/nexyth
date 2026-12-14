@@ -1,1 +1,8 @@
-This is the extended help for the pane command feature.
+The pane command feature is there for layout definitions.
+
+To use this, you can create the tabs and panes you want for your layout.
+Then you can save the layout.
+You can test your layout by loading it, then entering the commands in each of its panes, if those are as you like, you can then replicate that by entering PLEX mode and hitting p.
+Then enter the commands you used to get the pane as you like.
+You can load your layout THEN use p to add commands to the panes in your layout.
+It doesn't have to be done all at once - you can add commands after the fact.

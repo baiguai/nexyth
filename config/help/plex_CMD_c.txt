@@ -1,0 +1,6 @@
+TITLE: Clock
+
+Binding: <Leader>c
+Action: clock
+
+Shows a clock overlay in the focused pane. Press Esc to close.

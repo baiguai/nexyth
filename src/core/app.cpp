@@ -1908,10 +1908,19 @@ namespace nexyth
             };
 
             const std::string token = helpModeToken(entry.mode);
-            const std::vector<std::string> names = {
+            std::vector<std::string> names = {
                 token + "_" + entry.key + ".txt",
                 token + "_" + sanitizeHelpKey(entry.key) + ".txt"
             };
+
+            const std::string& leader = config_.settings.leader;
+            if (!leader.empty() && entry.key.rfind(leader, 0) == 0)
+            {
+                const std::string rest = entry.key.substr(leader.size());
+                const std::string cleanRest = sanitizeHelpKey(rest.empty() ? "leader" : rest);
+                names.push_back(token + "_CMD_" + cleanRest + ".txt");
+                names.push_back("CMD_" + cleanRest + ".txt");
+            }
 
             std::filesystem::path found;
 
