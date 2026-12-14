@@ -386,19 +386,34 @@ namespace nexyth
 
         !_method
     */
-    NodePtr Workspace::restoreNode(const LayoutNodePtr& node, int columns, int rows)
+    NodePtr Workspace::restoreNode(const LayoutNodePtr& node, int width, int height)
     {
         if (!node || node->type == LayoutNode::Type::Leaf)
         {
             const std::string command = node ? node->pane.command : std::string();
             const std::string cwd = node ? node->pane.cwd : std::string();
             const std::string startup = node ? node->pane.startupCommand : std::string();
-            return makePaneNode(makePane(columns, rows, command, cwd, startup));
+            return makePaneNode(makePane(std::max(1, width - 2), std::max(1, height - 2),
+            command, cwd, startup));
         }
 
-        const SplitKind kind = node->vertical ? SplitKind::SideBySide : SplitKind::Stacked;
-        return makeSplitNode(restoreNode(node->first, columns, rows),
-        restoreNode(node->second, columns, rows), kind, node->ratio);
+        const bool sideBySide = node->vertical;
+        const int total = sideBySide ? width : height;
+        int firstSize = static_cast<int>(total * std::clamp(node->ratio, 0.05, 0.95));
+        firstSize = std::clamp(firstSize, 1, std::max(1, total - 1));
+
+        if (sideBySide)
+        {
+            return makeSplitNode(
+            restoreNode(node->first, firstSize, height),
+            restoreNode(node->second, width - firstSize, height),
+            SplitKind::SideBySide, node->ratio);
+        }
+
+        return makeSplitNode(
+        restoreNode(node->first, width, firstSize),
+        restoreNode(node->second, width, height - firstSize),
+        SplitKind::Stacked, node->ratio);
     }
     //!
 
@@ -446,7 +461,7 @@ namespace nexyth
 
         !_method
     */
-    void Workspace::restore(const LayoutSnapshot& snapshot, int columns, int rows)
+    void Workspace::restore(const LayoutSnapshot& snapshot, int width, int height)
     {
         if (snapshot.tabs.empty()) return;
 
@@ -458,14 +473,14 @@ namespace nexyth
         {
             Tab tab;
             tab.name = saved.name;
-            tab.root = restoreNode(saved.root, columns, rows);
+            tab.root = restoreNode(saved.root, width, height);
 
             std::vector<int> panes;
             collectPanes(tab.root, panes);
 
             if (panes.empty())
             {
-                auto pane = makePane(columns, rows);
+                auto pane = makePane(std::max(1, width - 2), std::max(1, height - 2));
                 tab.root = makePaneNode(pane);
                 panes.push_back(pane->id());
             }

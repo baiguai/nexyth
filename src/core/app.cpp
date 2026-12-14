@@ -2168,17 +2168,15 @@ namespace nexyth
                     return;
                 }
 
-                int columns = 80;
-                int rows = 24;
+                const auto terminal = ftxui::Terminal::Size();
+                const auto& settings = config_.settings;
+                const int width = std::max(10, terminal.dimx);
+                const int height = std::max(4, terminal.dimy);
+                const int top = settings.tabbar ? 1 : 0;
+                const int bottom = settings.statusline ? 1 : 0;
+                const int contentHeight = std::max(1, height - top - bottom);
 
-                if (auto pane = workspace_.focusedPane())
-                {
-                    std::lock_guard<std::mutex> lock(pane->mutex());
-                    columns = std::max(1, pane->buffer().columns());
-                    rows = std::max(1, pane->buffer().rows());
-                }
-
-                workspace_.restore(snapshot, columns, rows);
+                workspace_.restore(snapshot, width, contentHeight);
                 zoom_ = false;
                 clock_active_.store(false, std::memory_order_relaxed);
                 clock_pane_id_ = -1;
