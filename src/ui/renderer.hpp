@@ -90,6 +90,8 @@ namespace nexyth
             ftxui::Color foreground, ftxui::Color background);
             void drawHelp(ftxui::Canvas& canvas, int width, int height,
             ftxui::Color foreground, ftxui::Color background);
+            void drawHelpDetail(ftxui::Canvas& canvas, int width, int height,
+            ftxui::Color foreground, ftxui::Color background);
             void drawClock(ftxui::Canvas& canvas,
             ftxui::Color foreground, ftxui::Color background);
             void drawTabsOverlay(ftxui::Canvas& canvas, int width, int height,
@@ -101,6 +103,8 @@ namespace nexyth
             void drawLayoutSaveOverlay(ftxui::Canvas& canvas, int width, int height,
             ftxui::Color foreground, ftxui::Color background);
             void drawLayoutListOverlay(ftxui::Canvas& canvas, int width, int height,
+            ftxui::Color foreground, ftxui::Color background);
+            void drawPaneCommandOverlay(ftxui::Canvas& canvas, int width, int height,
             ftxui::Color foreground, ftxui::Color background);
             void drawResizeIndicator(ftxui::Canvas& canvas, int width, int height,
             ftxui::Color foreground, ftxui::Color background);

@@ -1,0 +1,14 @@
+Move cursor down (arrow)
+========================
+Key: <Down>
+Mode: VISUAL mode
+Action: move-down
+
+Moves the visual cursor down (arrow-key equivalent).
+
+WHAT IT DOES
+- Moves the selection cursor down within the pane buffer.
+- Extends the active selection if one is anchored.
+
+NOTES
+- Equivalent to the Vim-style h/j/k/l movement keys in VISUAL mode.

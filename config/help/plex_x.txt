@@ -1,0 +1,21 @@
+Close pane
+==========
+Key: x
+Mode: PLEX (normal mode)
+Action: close-pane
+
+Closes the focused pane.
+
+WHAT IT DOES
+- Closes the currently focused pane and removes it from the split layout.
+- Focus moves to a remaining pane in the tab.
+
+WHEN TO USE
+- Done with a shell or program in a pane and want to reclaim space.
+
+NOTES
+- If the pane is running a process, closing it will terminate that pane's
+  session (behavior depends on the underlying PTY/process).
+- To close a whole tab (and its panes), use `<Leader>x` (close-tab).
+- Closing the last pane/tab may quit or leave an empty workspace depending on
+  app behavior; use `<Leader>q` to quit Nexyth explicitly.

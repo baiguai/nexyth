@@ -1,0 +1,16 @@
+Move to line end
+================
+Key: $
+Mode: VISUAL mode
+Action: move-line-end
+
+Moves the cursor to the end of the current line.
+
+WHAT IT DOES
+- Jumps the visual cursor to the end of the current line.
+
+WHEN TO USE
+- Select to end of line.
+
+NOTES
+- Vim-style motion. Use `0` for line start.

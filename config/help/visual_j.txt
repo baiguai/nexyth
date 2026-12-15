@@ -1,0 +1,18 @@
+Move cursor down
+================
+Key: j
+Mode: VISUAL mode
+Action: move-down
+
+Moves the visual cursor down.
+
+WHAT IT DOES
+- Moves the selection cursor down within the pane buffer while in VISUAL mode.
+- If a selection is anchored, the selection extends as you move.
+
+WHEN TO USE
+- Navigate to the text you want to select/copy.
+
+NOTES
+- Arrow-key equivalents are also available.
+- Combine with `v`/`<Space>` to anchor and `y` to yank.

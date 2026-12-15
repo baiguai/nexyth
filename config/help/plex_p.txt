@@ -1,0 +1,25 @@
+Pane command
+============
+Key: p
+Mode: PLEX (normal mode)
+Action: pane-command
+
+Attaches a startup command to the focused pane.
+
+WHAT IT DOES
+- Opens an editor to define a command for the focused pane.
+- The command is stored with saved layouts and executed in the pane when the
+  layout recreates it.
+
+EDITOR CONTROLS
+- Enter: add a line
+- Ctrl+S: save
+- Esc: cancel
+
+WHEN TO USE
+- Make a layout self-starting (e.g. run a dev server, tail logs, open an ssh
+  session) when restored.
+
+NOTES
+- Commands are per-pane and tied to layout restoration.
+- Save the layout with `<Leader>s` after setting pane commands.

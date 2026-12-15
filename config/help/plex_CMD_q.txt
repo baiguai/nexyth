@@ -1,0 +1,18 @@
+Quit Nexyth
+===========
+Key: <Leader>q (default: <C-b>q)
+Mode: PLEX (normal mode)
+Action: quit
+
+Quits Nexyth.
+
+WHAT IT DOES
+- Exits the Nexyth application.
+
+WHEN TO USE
+- When you are done with the session.
+
+NOTES
+- Leader binding: press <C-b> then `q` by default.
+- Make sure important processes in panes have been stopped or saved as needed.
+- Layouts can be saved first with `<Leader>s`.

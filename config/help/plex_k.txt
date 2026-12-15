@@ -1,0 +1,20 @@
+Focus up
+========
+Key: k
+Mode: PLEX (normal mode)
+Action: focus-up
+
+Moves focus to the pane up of the current pane.
+
+WHAT IT DOES
+- Changes the active/focused pane to the nearest pane in the up direction
+  within the current tab's split layout.
+
+WHEN TO USE
+- Navigate between split panes without the mouse.
+
+NOTES
+- Vim-style key: `k` moves up. Arrow equivalent: `<Up>`.
+- If there is no pane in that direction, focus stays where it is.
+- The focused pane receives input in INSERT mode and is the target of pane
+  commands (split, resize, close, yank, etc.).

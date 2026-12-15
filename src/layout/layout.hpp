@@ -17,6 +17,7 @@ namespace nexyth
     {
         std::string command;
         std::string cwd;
+        std::string startupCommand;
     };
     //<<
     //!

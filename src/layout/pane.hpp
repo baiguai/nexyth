@@ -1,11 +1,13 @@
 #pragma once
 
 #include <atomic>
+#include <chrono>
 #include <functional>
 #include <memory>
 #include <mutex>
 #include <string>
 #include <thread>
+#include <utility>
 
 #include "../terminal/buffer.hpp"
 #include "../terminal/pty.hpp"
@@ -22,7 +24,8 @@ namespace nexyth
         public:
             //>>
             Pane(int id, std::string command, int columns, int rows, int scrollback,
-            std::function<void(int)> onData, std::string cwd = "");
+            std::function<void(int)> onData, std::string cwd = "",
+            std::string startupCommand = "");
             ~Pane();
             Pane(const Pane&) = delete;
             Pane& operator=(const Pane&) = delete;
@@ -32,6 +35,8 @@ namespace nexyth
             void resize(int columns, int rows);
             int id() const { return id_; }
             std::string command() const { return command_; }
+            std::string startupCommand() const { return startup_command_; }
+            void setStartupCommand(std::string command) { startup_command_ = std::move(command); }
             std::string cwd() const { return pty_.workingDirectory(); }
             std::string title() const;
             void setTitle(std::string title);
@@ -47,9 +52,11 @@ namespace nexyth
         private:
             //>>
             void readLoop();
+            void fireStartupCommand();
 
             int id_ = 0;
             std::string command_;
+            std::string startup_command_;
             std::string cwd_;
             Buffer buffer_;
             std::function<void(int)> onData_;
@@ -60,6 +67,8 @@ namespace nexyth
             std::string title_;
             std::atomic<bool> running_{true};
             std::atomic<bool> alive_{true};
+            std::atomic<bool> startup_pending_{false};
+            std::chrono::steady_clock::time_point started_;
             //<<
         //!
     };

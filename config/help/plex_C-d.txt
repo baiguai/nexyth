@@ -1,0 +1,17 @@
+Scroll down
+===========
+Key: <C-d>
+Mode: PLEX (normal mode)
+Action: scroll-down 5
+
+Scrolls the focused pane's scrollback down.
+
+WHAT IT DOES
+- Moves the viewport down by 5 lines.
+
+WHEN TO USE
+- Return toward newer output after scrolling up.
+
+NOTES
+- Paired with `<C-u>` (scroll up). `<C-f>` is also bound to scroll-down here.
+- Adjust the line count in default.conf if you want faster/slower scrolling.

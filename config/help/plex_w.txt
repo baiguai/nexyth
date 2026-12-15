@@ -1,0 +1,17 @@
+Focus next pane
+===============
+Key: w
+Mode: PLEX (normal mode)
+Action: focus-next
+
+Cycles focus to the next pane.
+
+WHAT IT DOES
+- Moves focus forward through the panes in the current tab's layout.
+
+WHEN TO USE
+- Quickly cycle through panes when you don't want to think about directions.
+
+NOTES
+- Use `W` to cycle in reverse.
+- Directional focus is also available via h/j/k/l and arrow keys.
