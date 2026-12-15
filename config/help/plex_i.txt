@@ -1,2 +1,22 @@
-The PLEX mode allows the user to create/delete and resize panes and tabs.
-NORMAL mode puts the user in normal input mode for the selected pane.
+Enter INSERT mode
+=================
+Key: i
+Mode: PLEX (normal mode)
+Action: normal
+
+Switches the focused pane from PLEX mode into INSERT mode.
+
+WHAT IT DOES
+- PLEX mode is Nexyth's command mode (like Vim's Normal mode). Keystrokes are
+  interpreted as Nexyth bindings instead of being sent to the running program.
+- Pressing `i` enters INSERT mode so your keystrokes go directly to the
+  focused terminal pane (shell, editor, etc.).
+
+WHEN TO USE
+- After navigating/selecting panes in PLEX, press `i` to type into the shell.
+- This is the most common way to "get back" to interacting with the pane.
+
+NOTES
+- The status line shows the current mode; confirm it reads INSERT before typing.
+- To return to PLEX, press Esc twice quickly (or the configured <C-Esc> binding).
+- Only the focused pane receives input in INSERT mode.

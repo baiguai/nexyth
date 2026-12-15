@@ -1,0 +1,16 @@
+Move word forward
+=================
+Key: w
+Mode: VISUAL mode
+Action: move-word-forward
+
+Moves the cursor forward by one word.
+
+WHAT IT DOES
+- Advances the visual cursor to the next word boundary.
+
+WHEN TO USE
+- Quickly traverse text when selecting words/commands/paths.
+
+NOTES
+- Pair with `b` (word backward). Use `0`/`$` for line start/end.

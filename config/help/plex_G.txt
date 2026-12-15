@@ -1,0 +1,16 @@
+Scroll to bottom
+================
+Key: G
+Mode: PLEX (normal mode)
+Action: scroll-bottom
+
+Jumps to the bottom of the scrollback buffer.
+
+WHAT IT DOES
+- Moves the viewport to the latest output in the focused pane.
+
+WHEN TO USE
+- Return to live output after scrolling up through history.
+
+NOTES
+- Vim-style counterpart to `gg` (top).

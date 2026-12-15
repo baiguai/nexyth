@@ -77,6 +77,7 @@ if [ -f "bin/$APP_NAME" ]; then
     cp -f ../config/*.conf "bin/data/" 2>/dev/null || true
 
     # Extended help documents (config/help/<mode>_<key>.txt)
+    rm -rf "bin/data/help"
     mkdir -p "bin/data/help"
     if [ -d ../config/help ]; then
         cp -Rf ../config/help/. "bin/data/help/"

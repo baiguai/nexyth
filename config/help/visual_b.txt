@@ -1,0 +1,16 @@
+Move word backward
+==================
+Key: b
+Mode: VISUAL mode
+Action: move-word-backward
+
+Moves the cursor backward by one word.
+
+WHAT IT DOES
+- Moves the visual cursor to the previous word boundary.
+
+WHEN TO USE
+- Move backward through text during selection.
+
+NOTES
+- Pair with `w` (word forward).

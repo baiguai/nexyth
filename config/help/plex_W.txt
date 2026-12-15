@@ -1,0 +1,16 @@
+Focus previous pane
+===================
+Key: W
+Mode: PLEX (normal mode)
+Action: focus-previous
+
+Cycles focus to the previous pane.
+
+WHAT IT DOES
+- Moves focus backward through the panes in the current tab's layout.
+
+WHEN TO USE
+- Cycle to the previous pane; handy as the reverse of `w`.
+
+NOTES
+- `w` cycles forward, `W` cycles backward.

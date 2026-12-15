@@ -1,1 +1,20 @@
-Places the focus on the pane to the right of the current pane (if there is one).
+Focus right
+===========
+Key: l
+Mode: PLEX (normal mode)
+Action: focus-right
+
+Moves focus to the pane right of the current pane.
+
+WHAT IT DOES
+- Changes the active/focused pane to the nearest pane in the right direction
+  within the current tab's split layout.
+
+WHEN TO USE
+- Navigate between split panes without the mouse.
+
+NOTES
+- Vim-style key: `l` moves right. Arrow equivalent: `<Right>`.
+- If there is no pane in that direction, focus stays where it is.
+- The focused pane receives input in INSERT mode and is the target of pane
+  commands (split, resize, close, yank, etc.).

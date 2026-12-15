@@ -1,0 +1,18 @@
+Start/toggle selection anchor
+=============================
+Key: v
+Mode: VISUAL mode
+Action: select-start
+
+Starts (anchors) a selection at the cursor.
+
+WHAT IT DOES
+- Sets the selection anchor at the current cursor position in VISUAL mode.
+- Move the cursor after anchoring to extend the selection.
+
+WHEN TO USE
+- Mark the beginning of text you want to yank.
+
+NOTES
+- You can also use `<Space>` (select-here) to anchor at the cursor.
+- After selecting, press `y` to yank or `Y` to yank line.

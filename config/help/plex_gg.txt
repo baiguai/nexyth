@@ -1,0 +1,19 @@
+Scroll to top
+=============
+Key: gg
+Mode: PLEX (normal mode)
+Action: scroll-top
+
+Jumps to the top of the scrollback buffer.
+
+WHAT IT DOES
+- Moves the viewport to the oldest available line in the focused pane's
+  scrollback history.
+
+WHEN TO USE
+- Quickly return to the beginning of captured output.
+
+NOTES
+- Two-key sequence: press `g`, then `g` (Vim-style).
+- Use `G` to jump to the bottom (latest output).
+- Scrollback limit is set by `set scrollback 20000`.

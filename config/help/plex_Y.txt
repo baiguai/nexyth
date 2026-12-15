@@ -1,1 +1,21 @@
-This command copies the selected line of text.
+Yank current line
+=================
+Key: Y
+Mode: PLEX (normal mode)
+Action: yank-line
+
+Copies the current line from the focused pane to the clipboard.
+
+WHAT IT DOES
+- Yanks (copies) the line under the cursor/selection context in the focused
+  pane without requiring a full visual selection workflow.
+- The copied text is sent to the system clipboard via OSC52.
+
+WHEN TO USE
+- Quick copy of a single line of output (an error line, a path, a command).
+
+NOTES
+- For selecting an arbitrary range, use `v` to enter VISUAL mode and `y` to yank.
+- In VISUAL mode, `Y` also yanks the current line (see visual_Y.txt).
+- Clipboard delivery depends on your terminal supporting OSC52; most modern
+  terminals do.

@@ -1,0 +1,17 @@
+Paste
+=====
+Key: p
+Mode: VISUAL mode
+Action: paste
+
+Pastes clipboard content.
+
+WHAT IT DOES
+- Pastes text into the focused pane/context as configured by the paste action.
+
+WHEN TO USE
+- Insert previously yanked/copied text.
+
+NOTES
+- Paste behavior depends on terminal/pane context. In normal terminal workflows
+  you may also paste via the host terminal; this binding provides an in-app action.

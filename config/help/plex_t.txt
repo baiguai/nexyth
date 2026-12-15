@@ -1,0 +1,18 @@
+New tab
+=======
+Key: t
+Mode: PLEX (normal mode)
+Action: new-tab
+
+Creates a new tab.
+
+WHAT IT DOES
+- Opens a new workspace tab with a fresh shell pane.
+
+WHEN TO USE
+- Start a separate workspace (e.g. editor in one tab, servers in another).
+
+NOTES
+- Switch tabs with `<Tab>` (next tab) or `gt` (tab list).
+- Rename the current tab with `r`.
+- Close the current tab with `<Leader>x`.

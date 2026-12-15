@@ -1,0 +1,26 @@
+Interrupt focused pane
+======================
+Key: <C-k>
+Mode: INSERT (normal/input) mode
+Action: interrupt
+
+Sends an interrupt (Ctrl+C / SIGINT) to the process in the focused pane.
+
+WHAT IT DOES
+- Delivers an interrupt signal to the foreground process running in the focused
+  terminal pane, equivalent to pressing Ctrl+C in that terminal.
+
+WHY <C-k> (NOT Ctrl+C)
+- Many host terminals intercept a literal Ctrl+C before Nexyth can see it.
+- Ctrl+K is not a terminal-reserved key, so it is a reliable cross-platform
+  trigger inside Nexyth.
+
+WHEN TO USE
+- Stop a running command (a build, server, tail -f, etc.) in the focused pane
+  while you are in INSERT mode.
+
+NOTES
+- Ctrl+K normally performs "kill-line" in readline/bash; this binding shadows it
+  in INSERT mode. Rebind or remove it in your config if you prefer readline's
+  default behavior.
+- The interrupt goes to the focused pane only.

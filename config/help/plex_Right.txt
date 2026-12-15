@@ -1,0 +1,18 @@
+Focus right (arrow)
+===================
+Key: <Right>
+Mode: PLEX (normal mode)
+Action: focus-right
+
+Moves focus to the pane right of the current pane.
+
+WHAT IT DOES
+- Changes the active/focused pane to the nearest pane in the right direction.
+- Arrow-key equivalent of the Vim-style `l` binding.
+
+WHEN TO USE
+- Convenient directional navigation when you prefer arrow keys.
+
+NOTES
+- Equivalent to `l` in PLEX mode.
+- If there is no pane in that direction, focus does not change.
