@@ -18,6 +18,13 @@
     So there are a LOT of actions you can take that require a single key press!
 */
 
+/*[/Downloading Nexyth]
+    You can download either the source code for Nexyth, or its binaries from GitHub:
+
+    [GitHub]
+    https://github.com/baiguai/nexyth
+*/
+
 /*[/Scripts]
     Nexyth ships with some helpful scripts:
 
@@ -44,6 +51,10 @@
 
     * upgrade.sh
         This script will upgrade the dependencies that Nexyth uses.
+*/
+
+/*[/Quick Links]
+    [Key Handling]_HandleKey_
 */
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -79,3 +90,8 @@ int main(int argc, char** argv)
 }
 //<<
 //!
+
+
+/*[/About]
+    Nexyth was created by Baiguai.
+*/
