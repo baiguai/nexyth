@@ -1,0 +1,1 @@
+Places the focus on the pane above the current pane (if there is one).
