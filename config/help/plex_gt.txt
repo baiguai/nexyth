@@ -1,0 +1,17 @@
+Tab list
+========
+Key: gt
+Mode: PLEX (normal mode)
+Action: tab-list
+
+Opens the tab list overlay.
+
+WHAT IT DOES
+- Shows all open tabs and lets you select/switch to one.
+
+WHEN TO USE
+- When you have several tabs and want to jump directly by name.
+
+NOTES
+- `t` creates a new tab, `r` renames, `<Tab>` cycles next.
+- This is a two-key sequence: press `g`, then `t`.

@@ -1,0 +1,17 @@
+Exit visual mode
+================
+Key: <Esc>
+Mode: VISUAL mode
+Action: visual-exit
+
+Exits VISUAL mode and returns to PLEX mode.
+
+WHAT IT DOES
+- Cancels the current visual selection/mode and returns to PLEX command mode.
+
+WHEN TO USE
+- When you are done selecting/copying, or want to cancel a selection.
+
+NOTES
+- Also mapped as "end select" in config comment; effect is leaving visual mode.
+- From PLEX you can re-enter with `v`.

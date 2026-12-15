@@ -1,0 +1,16 @@
+Yank current line
+=================
+Key: Y
+Mode: VISUAL mode
+Action: yank-line
+
+Yanks (copies) the current line to the clipboard.
+
+WHAT IT DOES
+- Copies the whole current line without needing a character-range selection.
+
+WHEN TO USE
+- Quick single-line copy while in VISUAL mode.
+
+NOTES
+- In PLEX mode, `Y` is also bound to yank-line.

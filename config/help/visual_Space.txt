@@ -1,0 +1,16 @@
+Select here (anchor)
+====================
+Key: <Space>
+Mode: VISUAL mode
+Action: select-here
+
+Anchors the selection at the current cursor position.
+
+WHAT IT DOES
+- Sets the selection start/anchor at the cursor, like `v` in visual mode.
+
+WHEN TO USE
+- Convenient alternative to `v` for starting a selection.
+
+NOTES
+- After anchoring, move the cursor to extend the selection, then yank with `y`.

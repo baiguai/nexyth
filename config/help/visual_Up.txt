@@ -1,0 +1,14 @@
+Move cursor up (arrow)
+======================
+Key: <Up>
+Mode: VISUAL mode
+Action: move-up
+
+Moves the visual cursor up (arrow-key equivalent).
+
+WHAT IT DOES
+- Moves the selection cursor up within the pane buffer.
+- Extends the active selection if one is anchored.
+
+NOTES
+- Equivalent to the Vim-style h/j/k/l movement keys in VISUAL mode.

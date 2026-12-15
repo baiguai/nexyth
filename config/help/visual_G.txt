@@ -1,0 +1,16 @@
+Move to bottom
+==============
+Key: G
+Mode: VISUAL mode
+Action: move-bottom
+
+Moves the cursor to the bottom of the buffer.
+
+WHAT IT DOES
+- Jumps the visual cursor to the bottom/latest part of the pane buffer.
+
+WHEN TO USE
+- Extend selection to the end of output.
+
+NOTES
+- Counterpart to `gg`.

@@ -1,0 +1,19 @@
+Zoom toggle
+===========
+Key: z
+Mode: PLEX (normal mode)
+Action: zoom-toggle
+
+Toggles zoom for the focused pane.
+
+WHAT IT DOES
+- Zooms the focused pane to fill the available area (hiding other panes
+  visually) or restores the previous split layout when already zoomed.
+
+WHEN TO USE
+- Temporarily maximize a pane to read long output or focus on a task, then
+  toggle back to the multi-pane layout.
+
+NOTES
+- The other panes remain running; zoom is a layout/view toggle.
+- Use `=` if pane sizes feel off after layout changes.

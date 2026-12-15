@@ -1,0 +1,19 @@
+Rename tab
+==========
+Key: r
+Mode: PLEX (normal mode)
+Action: rename-tab
+
+Renames the current tab.
+
+WHAT IT DOES
+- Opens the tab-rename dialog prefilled with the current tab name.
+- Type a new name and confirm to apply it.
+
+WHEN TO USE
+- Give tabs meaningful names ("build", "logs", "ssh", "editor") for easy
+  navigation.
+
+NOTES
+- Tab names appear in the tab bar (enable with `set tabbar true`).
+- Use `gt` to view the tab list.

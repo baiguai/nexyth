@@ -1,0 +1,27 @@
+Return to PLEX mode
+===================
+Key: <C-Esc>
+Mode: INSERT (normal/input) mode
+Action: plex
+
+Returns from INSERT mode to PLEX (command) mode.
+
+WHAT IT DOES
+- Leaves INSERT mode and re-enters PLEX mode, so keys are interpreted as
+  Nexyth commands again.
+
+HOW TO TRIGGER
+- This binding is <C-Esc> in the config. In practice Nexyth also treats a fast
+  double-Esc press (second Esc within ~350 ms, or a fused press) as <C-Esc>.
+- The help shows "NORMAL -> PLEX" as <Esc> <Esc>: the first Esc is forwarded to
+  the focused pane (so apps like vim still receive it); the second enters PLEX.
+
+WHEN TO USE
+- Any time you are done typing into a pane and want to run Nexyth commands
+  (split, focus, resize, switch tabs, etc.).
+
+NOTES
+- A single Esc is forwarded to the running program on purpose, which keeps
+  terminal programs (vim, less, etc.) responsive.
+- If you press Esc twice slowly, the pane may receive the first Esc; press
+  twice quickly to reliably enter PLEX.

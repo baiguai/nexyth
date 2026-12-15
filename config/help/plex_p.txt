@@ -1,8 +1,25 @@
-The pane command feature is there for layout definitions.
+Pane command
+============
+Key: p
+Mode: PLEX (normal mode)
+Action: pane-command
 
-To use this, you can create the tabs and panes you want for your layout.
-Then you can save the layout.
-You can test your layout by loading it, then entering the commands in each of its panes, if those are as you like, you can then replicate that by entering PLEX mode and hitting p.
-Then enter the commands you used to get the pane as you like.
-You can load your layout THEN use p to add commands to the panes in your layout.
-It doesn't have to be done all at once - you can add commands after the fact.
+Attaches a startup command to the focused pane.
+
+WHAT IT DOES
+- Opens an editor to define a command for the focused pane.
+- The command is stored with saved layouts and executed in the pane when the
+  layout recreates it.
+
+EDITOR CONTROLS
+- Enter: add a line
+- Ctrl+S: save
+- Esc: cancel
+
+WHEN TO USE
+- Make a layout self-starting (e.g. run a dev server, tail logs, open an ssh
+  session) when restored.
+
+NOTES
+- Commands are per-pane and tied to layout restoration.
+- Save the layout with `<Leader>s` after setting pane commands.

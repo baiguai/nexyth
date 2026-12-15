@@ -1,1 +1,20 @@
-Split the window itself horizontally.
+Split horizontal (window)
+=========================
+Key: _
+Mode: PLEX (normal mode)
+Action: split-horizontal
+
+Splits the window horizontally.
+
+WHAT IT DOES
+- Performs a horizontal split (top/bottom layout). Compared to `-`
+  (split-pane-horizontal), this uses the window/split-tree split action.
+- A new shell is launched in the created pane.
+
+WHEN TO USE
+- When you want a horizontal split at the window layout level.
+
+NOTES
+- `-` maps to split-pane-horizontal; `_` maps to split-horizontal. Both create
+  a top/bottom split; pick the one whose behavior matches your layout needs.
+- You can undo a split by closing the pane with `x`.

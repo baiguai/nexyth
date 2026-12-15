@@ -1,1 +1,18 @@
-Split the current pane vertically.
+Split pane vertically
+=====================
+Key: \
+Mode: PLEX (normal mode)
+Action: split-pane-vertical
+
+Splits the focused pane vertically (left/right).
+
+WHAT IT DOES
+- Divides the currently focused pane into two panes side by side.
+- The new pane starts a shell (using the configured `shell`).
+
+WHEN TO USE
+- Side-by-side workflow: code/output, two shells, or monitoring + interaction.
+
+NOTES
+- Also see `|` (split-vertical). `-` / `_` produce horizontal (top/bottom) splits.
+- Move focus with `h`/`l` or `<Left>`/`<Right>`.

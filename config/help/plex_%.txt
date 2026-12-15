@@ -1,2 +1,21 @@
-Themes are built into Nexyth.
-In the PLEX mode, users can hit % to preview all of the themes and apply a different theme using Enter, or cancel this by hitting Escape.
+Theme list / picker
+===================
+Key: %
+Mode: PLEX (normal mode)
+Action: theme-list
+
+Opens the theme list/picker overlay.
+
+WHAT IT DOES
+- Shows available color themes defined in the configuration (themes.conf) so you
+  can preview and switch the UI color scheme.
+
+WHEN TO USE
+- Change foreground/background, border, status line, and selection colors
+  without manually editing config values.
+
+NOTES
+- Themes are loaded from the config (see themes.conf alongside default.conf).
+- Theme changes affect the Nexyth UI chrome; terminal programs control their own
+  colors unless configured to follow the palette.
+- Use the overlay controls shown on screen to select/apply a theme.

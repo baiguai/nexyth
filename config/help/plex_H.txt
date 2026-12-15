@@ -1,0 +1,19 @@
+Resize pane left
+================
+Key: H
+Mode: PLEX (normal mode)
+Action: resize-left
+
+Resizes the focused pane/split in the left direction.
+
+WHAT IT DOES
+- Adjusts the split boundary, moving it left by the configured resize step.
+- This changes how much space the focused pane (and its neighbor) occupy.
+
+WHEN TO USE
+- Give more room to the pane you are working in.
+
+NOTES
+- Resize step is controlled by `set resize-step 5` in default.conf.
+- Use `=` to reset/equalize pane sizes.
+- Uppercase H/J/K/L mirror Vim's window resize conventions.

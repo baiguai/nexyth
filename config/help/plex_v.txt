@@ -1,1 +1,28 @@
-Visual mode allows the user to select the pane's content for copying it.
+Enter VISUAL mode
+=================
+Key: v
+Mode: PLEX (normal mode)
+Action: visual
+
+Switches the focused pane into VISUAL mode for text selection and copying.
+
+WHAT IT DOES
+- Enters VISUAL mode on the focused pane's scrollback/screen buffer.
+- In VISUAL mode you can move a cursor, anchor a selection, and yank (copy)
+  text to the system clipboard.
+
+WHEN TO USE
+- Use when you want to copy output from a pane without using the mouse.
+- Navigate to the text with hjkl/arrows/word motions, start a selection, then
+  yank with `y`.
+
+BASIC WORKFLOW
+  v            -> enter VISUAL (from PLEX)
+  hjkl / arrows -> move cursor
+  v / <Space>  -> set selection anchor at cursor
+  y            -> yank selection to clipboard (OSC52)
+  <Esc>        -> exit VISUAL back to PLEX
+
+NOTES
+- VISUAL mode is per-pane and works over the pane's visible/scrollback buffer.
+- See visual_* help entries for the full set of motions and yank commands.

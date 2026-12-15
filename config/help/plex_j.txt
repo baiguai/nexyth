@@ -1,0 +1,20 @@
+Focus down
+==========
+Key: j
+Mode: PLEX (normal mode)
+Action: focus-down
+
+Moves focus to the pane down of the current pane.
+
+WHAT IT DOES
+- Changes the active/focused pane to the nearest pane in the down direction
+  within the current tab's split layout.
+
+WHEN TO USE
+- Navigate between split panes without the mouse.
+
+NOTES
+- Vim-style key: `j` moves down. Arrow equivalent: `<Down>`.
+- If there is no pane in that direction, focus stays where it is.
+- The focused pane receives input in INSERT mode and is the target of pane
+  commands (split, resize, close, yank, etc.).
