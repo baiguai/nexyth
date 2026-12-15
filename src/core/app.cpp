@@ -492,7 +492,7 @@ namespace nexyth
         //!
 
         /*!
-            Handle the Key Combination
+            HandleKey
 
             In NORMAL mode, a single Escape is forwarded to the focused pane.
             A second Escape within 350 ms, or fused <Esc><Esc> input, is treated
@@ -515,8 +515,18 @@ namespace nexyth
             const std::string raw = event.input();
             std::string token = keys::normalizeToken(raw);
 
+            /*>
+                Escape Escape Key (C-Esc)
+            */
+            //>>
             if (raw == "\x1B\x1B") token = "<C-Esc>";
+            //<<
+            //!
 
+            /*>
+                Escape the Clock
+            */
+            //>>
             if (raw == "\x1B" && mode_ == Mode::Insert)
             {
                 const auto now = std::chrono::steady_clock::now();
@@ -531,11 +541,30 @@ namespace nexyth
                     last_escape_time_ = now;
                 }
             }
+            //<<
+            //!
 
+            /*>
+                Empty Key Check
+            */
+            //>>
             if (token.empty()) return false;
+            //<<
+            //!
 
+            /*>
+                Ctrl+C INSERT
+                If we are in INSERT mode, don't capture Ctrl+c
+            */
+            //>>
             if (token == "<C-c>" && mode_ != Mode::Insert) return false;
+            //<<
+            //!
 
+            /*>
+                Exit the Clock (q)
+            */
+            //>>
             if (clock_active_ && (token == "q" || mode_ == Mode::Insert))
             {
                 if (auto pane = workspace_.focusedPane())
@@ -547,383 +576,748 @@ namespace nexyth
                     }
                 }
             }
+            //<<
+            //!
 
+            /*>
+                Rename Dialog Keys
+            */
             if (overlay_ == Overlay::Rename)
             {
-                if (token == "<Esc>")
-                {
-                    renameTabCancel();
-                    return true;
-                }
+                /*>
+                    Escape - Rename
+                */
+                //>>
+                    if (token == "<Esc>")
+                    {
+                        renameTabCancel();
+                        return true;
+                    }
+                //<<
+                //!
 
-                if (token == "<CR>")
-                {
-                    renameTabApply();
-                    return true;
-                }
+                /*>
+                    Return - Rename
+                */
+                //>>
+                    if (token == "<CR>")
+                    {
+                        renameTabApply();
+                        return true;
+                    }
+                //<<
+                //!
 
-                if (token == "<BS>" || raw == "\x7F")
-                {
-                    backspaceRenameChar();
-                    return true;
-                }
+                /*>
+                    Backspace - Rename
+                */
+                //>>
+                    if (token == "<BS>" || raw == "\x7F")
+                    {
+                        backspaceRenameChar();
+                        return true;
+                    }
+                //<<
+                //!
 
-                if (raw.size() == 1 && static_cast<unsigned char>(raw[0]) >= 0x20)
-                {
-                    appendRenameChar(raw[0]);
-                    return true;
-                }
+                /*>
+                    Space - Rename
+                */
+                //>>
+                    if (raw.size() == 1 && static_cast<unsigned char>(raw[0]) >= 0x20)
+                    {
+                        appendRenameChar(raw[0]);
+                        return true;
+                    }
+                //<<
+                //!
 
                 return true;
             }
+            //!
 
+            /*>
+                Save Layout Dialog Keys
+            */
             if (overlay_ == Overlay::LayoutSave)
             {
-                if (token == "<Esc>")
-                {
-                    layoutSaveCancel();
-                    return true;
-                }
+                /*>
+                    Escape - Save Layout
+                */
+                //>>
+                    if (token == "<Esc>")
+                    {
+                        layoutSaveCancel();
+                        return true;
+                    }
+                //<<
+                //!
 
-                if (token == "<CR>")
-                {
-                    layoutSaveApply();
-                    return true;
-                }
+                /*>
+                    Return - Save Layout
+                */
+                //>>
+                    if (token == "<CR>")
+                    {
+                        layoutSaveApply();
+                        return true;
+                    }
+                //<<
+                //!
 
-                if (token == "<BS>" || raw == "\x7F")
-                {
-                    backspaceLayoutChar();
-                    return true;
-                }
+                /*>
+                    Backspace - Save Layout
+                */
+                //>>
+                    if (token == "<BS>" || raw == "\x7F")
+                    {
+                        backspaceLayoutChar();
+                        return true;
+                    }
+                //<<
+                //!
 
-                if (raw.size() == 1 && static_cast<unsigned char>(raw[0]) >= 0x20)
-                {
-                    appendLayoutChar(raw[0]);
-                    return true;
-                }
+                /*>
+                    Space - Save Layout
+                */
+                //>>
+                    if (raw.size() == 1 && static_cast<unsigned char>(raw[0]) >= 0x20)
+                    {
+                        appendLayoutChar(raw[0]);
+                        return true;
+                    }
+                //<<
+                //!
 
                 return true;
             }
+            //!
 
+            /*>
+                Pane Keys
+            */
             if (overlay_ == Overlay::PaneCommand)
             {
-                if (token == "<Esc>")
-                {
-                    paneCommandCancel();
-                    return true;
-                }
+                /*>
+                    Escape - Pane
+                */
+                //>>
+                    if (token == "<Esc>")
+                    {
+                        paneCommandCancel();
+                        return true;
+                    }
+                //<<
+                //!
 
-                if (token == "<C-s>")
-                {
-                    paneCommandApply();
-                    return true;
-                }
+                /*>
+                    Ctrl+s - Pane
+                    Save the current pane command.
+                */
+                //>>
+                    if (token == "<C-s>")
+                    {
+                        paneCommandApply();
+                        return true;
+                    }
+                //<<
+                //!
 
-                if (token == "<CR>" || token == "Enter")
-                {
-                    newlinePaneCommand();
-                    return true;
-                }
+                /*>
+                    Enter - Pane
+                */
+                //>>
+                    if (token == "<CR>" || token == "Enter")
+                    {
+                        newlinePaneCommand();
+                        return true;
+                    }
+                //<<
+                //!
 
-                if (token == "<BS>" || raw == "\x7F")
-                {
-                    backspacePaneCommand();
-                    return true;
-                }
+                /*>
+                    Backspace - Pane
+                */
+                //>>
+                    if (token == "<BS>" || raw == "\x7F")
+                    {
+                        backspacePaneCommand();
+                        return true;
+                    }
+                //<<
+                //!
 
-                if (raw.size() == 1 && static_cast<unsigned char>(raw[0]) >= 0x20)
-                {
-                    appendPaneCommandChar(raw[0]);
-                    return true;
-                }
+                /*>
+                    Space - Pane
+                */
+                //>>
+                    if (raw.size() == 1 && static_cast<unsigned char>(raw[0]) >= 0x20)
+                    {
+                        appendPaneCommandChar(raw[0]);
+                        return true;
+                    }
+                //<<
+                //!
 
                 return true;
             }
+            //!
 
+            /*>
+                Layouts List Keys
+            */
             if (overlay_ == Overlay::Layouts)
             {
-                if (token == "<Up>")
-                {
-                    layoutListPrevious();
-                    return true;
-                }
+                /*>
+                    Up - Layouts
+                */
+                //>>
+                    if (token == "<Up>")
+                    {
+                        layoutListPrevious();
+                        return true;
+                    }
+                //<<
+                //!
 
-                if (token == "<Down>")
-                {
-                    layoutListNext();
-                    return true;
-                }
+                /*>
+                    Down - Layouts
+                */
+                //>>
+                    if (token == "<Down>")
+                    {
+                        layoutListNext();
+                        return true;
+                    }
+                //<<
+                //!
 
-                if (token == "<BS>" || raw == "\x7F")
-                {
-                    backspaceLayoutFilter();
-                    return true;
-                }
+                /*>
+                    Backspace - Layouts
+                */
+                //>>
+                    if (token == "<BS>" || raw == "\x7F")
+                    {
+                        backspaceLayoutFilter();
+                        return true;
+                    }
+                //<<
+                //!
 
-                if (token == "<Esc>")
-                {
-                    if (layout_filtering_) clearLayoutFilter();
-                    else layoutListCancel();
-                    return true;
-                }
+                /*>
+                    Escape - Layouts
+                */
+                //>>
+                    if (token == "<Esc>")
+                    {
+                        if (layout_filtering_) clearLayoutFilter();
+                        else layoutListCancel();
+                        return true;
+                    }
+                //<<
+                //!
 
+                /*>
+                    Layouts - Filtered Keys
+                */
                 if (layout_filtering_)
                 {
+                    /*>
+                        Enter - Filtered Layouts
+                    */
+                    //>>
+                        if (token == "<CR>" || token == "Enter")
+                        {
+                            layoutListApply();
+                            return true;
+                        }
+                    //<<
+                    //!
+
+                    /*>
+                        D - Layouts
+                    */
+                    //>>
+                        if (token == "D")
+                        {
+                            layoutListDelete();
+                            return true;
+                        }
+                    //<<
+                    //!
+
+                    /*>
+                        Space - Filtered Layouts
+                    */
+                    //>>
+                        if (raw.size() == 1 && static_cast<unsigned char>(raw[0]) >= 0x20)
+                        {
+                            appendLayoutFilter(raw[0]);
+                            return true;
+                        }
+                    //<<
+                    //!
+
+                    return true;
+                }
+                //!
+
+                /*>
+                    k - Layouts
+                */
+                //>>
+                    if (token == "k")
+                    {
+                        layoutListPrevious();
+                        return true;
+                    }
+                //<<
+                //!
+
+                /*>
+                    j - Layouts
+                */
+                //>>
+                    if (token == "j")
+                    {
+                        layoutListNext();
+                        return true;
+                    }
+                //<<
+                //!
+
+                /*>
+                    Enter - Layouts
+                */
+                //>>
                     if (token == "<CR>" || token == "Enter")
                     {
                         layoutListApply();
                         return true;
                     }
+                //<<
+                //!
 
+                /*>
+                    D - Layouts
+                */
+                //>>
                     if (token == "D")
                     {
                         layoutListDelete();
                         return true;
                     }
+                //<<
+                //!
 
+                /*>
+                    q - Layouts
+                */
+                //>>
+                    if (token == "q")
+                    {
+                        layoutListCancel();
+                        return true;
+                    }
+                //<<
+                //!
+
+                /*>
+                    / - Layouts
+                */
+                //>>
+                    if (token == "/")
+                    {
+                        layout_filtering_ = true;
+                        layout_filter_.clear();
+                        layout_index_ = 0;
+                        refresh();
+                        return true;
+                    }
+                //<<
+                //!
+
+                /*>
+                    Space - Layouts
+                */
+                //>>
                     if (raw.size() == 1 && static_cast<unsigned char>(raw[0]) >= 0x20)
                     {
                         appendLayoutFilter(raw[0]);
                         return true;
                     }
-
-                    return true;
-                }
-
-                if (token == "k")
-                {
-                    layoutListPrevious();
-                    return true;
-                }
-
-                if (token == "j")
-                {
-                    layoutListNext();
-                    return true;
-                }
-
-                if (token == "<CR>" || token == "Enter")
-                {
-                    layoutListApply();
-                    return true;
-                }
-
-                if (token == "D")
-                {
-                    layoutListDelete();
-                    return true;
-                }
-
-                if (token == "q")
-                {
-                    layoutListCancel();
-                    return true;
-                }
-
-                if (token == "/")
-                {
-                    layout_filtering_ = true;
-                    layout_filter_.clear();
-                    layout_index_ = 0;
-                    refresh();
-                    return true;
-                }
-
-                if (raw.size() == 1 && static_cast<unsigned char>(raw[0]) >= 0x20)
-                {
-                    appendLayoutFilter(raw[0]);
-                    return true;
-                }
+                //<<
+                //!
 
                 return true;
             }
+            //!
 
+            /*>
+                Help Keys
+            */
             if (overlay_ == Overlay::Help)
             {
+                /*>
+                    Help Detail Keys
+                */
                 if (help_detail_)
                 {
-                    if (token == "<Esc>" || token == "<CR>")
+                    /*>
+                        Escape - Detailed Help
+                    */
+                    //>>
+                        if (token == "<Esc>" || token == "<CR>")
+                        {
+                            helpCloseDetail();
+                            return true;
+                        }
+                    //<<
+                    //!
+
+                    /*>
+                        Up - Detailed Help
+                    */
+                    //>>
+                        if (token == "<Up>" || token == "<C-u>")
+                        {
+                            helpScroll(-1);
+                            return true;
+                        }
+                    //<<
+                    //!
+
+                    /*>
+                        Down - Detailed Help
+                    */
+                    //>>
+                        if (token == "<Down>" || token == "<C-d>")
+                        {
+                            helpScroll(1);
+                            return true;
+                        }
+                    //<<
+                    //!
+                    return true;
+                }
+                //!
+
+                /*>
+                    Up - Help
+                */
+                //>>
+                    if (token == "<Up>")
                     {
-                        helpCloseDetail();
+                        helpMove(-1);
                         return true;
                     }
-                    if (token == "<Up>" || token == "<C-u>")
+                //<<
+                //!
+
+                /*>
+                    Down - Help
+                */
+                //>>
+                    if (token == "<Down>")
+                    {
+                        helpMove(1);
+                        return true;
+                    }
+                //<<
+                //!
+
+                /*>
+                    Control+u - Help
+                */
+                //>>
+                    if (token == "<C-u>")
                     {
                         helpScroll(-1);
                         return true;
                     }
-                    if (token == "<Down>" || token == "<C-d>")
+                //<<
+                //!
+
+                /*>
+                    Control+d - Help
+                */
+                //>>
+                    if (token == "<C-d>")
                     {
                         helpScroll(1);
                         return true;
                     }
-                    return true;
-                }
+                //<<
+                //!
 
-                if (token == "<Up>")
-                {
-                    helpMove(-1);
-                    return true;
-                }
-                if (token == "<Down>")
-                {
-                    helpMove(1);
-                    return true;
-                }
-                if (token == "<C-u>")
-                {
-                    helpScroll(-1);
-                    return true;
-                }
-                if (token == "<C-d>")
-                {
-                    helpScroll(1);
-                    return true;
-                }
-                if (token == "<BS>" || raw == "\x7F")
-                {
-                    backspaceHelpFilter();
-                    return true;
-                }
-
-                if (token == "<Esc>")
-                {
-                    if (help_filtering_)
+                /*>
+                    Backspace - Help
+                */
+                //>>
+                    if (token == "<BS>" || raw == "\x7F")
                     {
-                        help_filtering_ = false;
+                        backspaceHelpFilter();
+                        return true;
+                    }
+                //<<
+                //!
+
+                /*>
+                    Escape - Help
+                */
+                //>>
+                    if (token == "<Esc>")
+                    {
+                        if (help_filtering_)
+                        {
+                            help_filtering_ = false;
+                            help_filter_.clear();
+                            help_offset_ = 0;
+                            help_selected_ = 0;
+                            refresh();
+                        }
+                        else
+                        {
+                            closeOverlay();
+                        }
+                        return true;
+                    }
+                //<<
+                //!
+
+                /*>
+                    Return - Help
+                */
+                //>>
+                    if (token == "<CR>")
+                    {
+                        helpOpenDetail();
+                        return true;
+                    }
+                //<<
+                //!
+
+                /*>
+                    / - Help
+                */
+                //>>
+                    if (token == "/" && !help_filtering_)
+                    {
+                        help_filtering_ = true;
                         help_filter_.clear();
                         help_offset_ = 0;
                         help_selected_ = 0;
                         refresh();
+                        return true;
                     }
-                    else
+                //<<
+                //!
+
+                /*>
+                    Space - Help
+                */
+                //>>
+                    if (raw.size() == 1 && static_cast<unsigned char>(raw[0]) >= 0x20)
+                    {
+                        appendHelpFilter(raw[0]);
+                        return true;
+                    }
+                //<<
+                //!
+
+                return true;
+            }
+            //!
+
+            /*>
+                Escape / q - Tabs
+            */
+            //>>
+                if (overlay_ == Overlay::Tabs) {
+                    if (token == "<Esc>" || token == "q")
                     {
                         closeOverlay();
+                        return true;
                     }
+
+                    if (token.size() == 1 && std::isdigit(static_cast<unsigned char>(token[0])))
+                    {
+                        selectTab(token[0] - '0');
+                        closeOverlay();
+                        return true;
+                    }
+
                     return true;
                 }
+            //<<
+            //!
 
-                if (token == "<CR>")
-                {
-                    helpOpenDetail();
-                    return true;
-                }
+            /*>
+                Themes Keys
+            */
+            if (overlay_ == Overlay::Themes)
+            {
+                /*>
+                    Escape - Themes
+                */
+                //>>
+                    if (token == "<Esc>" || token == "q" || (token == "?" && !help_filtering_))
+                    {
+                        themeCancel();
+                        return true;
+                    }
+                //<<
+                //!
 
-                if (token == "/" && !help_filtering_)
+                /*>
+                    Up - Themes
+                */
+                //>>
+                    if (token == "<Up>" || token == "k")
+                    {
+                        themePrevious();
+                        return true;
+                    }
+                //<<
+                //!
+
+                /*>
+                    Down - Themes
+                */
+                //>>
+                    if (token == "<Down>" || token == "j")
+                    {
+                        themeNext();
+                        return true;
+                    }
+                //<<
+                //!
+
+                /*>
+                    Return - Themes
+                */
+                //>>
+                    if (token == "<CR>" || token == "Enter")
+                    {
+                        themeApply();
+                        return true;
+                    }
+                //<<
+                //!
+
+                return true;
+            }
+            //!
+
+            // TODO: This may need to be removed.
+                if (resize_mode_ && token == "<Esc>")
                 {
-                    help_filtering_ = true;
-                    help_filter_.clear();
-                    help_offset_ = 0;
-                    help_selected_ = 0;
+                    resize_mode_ = false;
                     refresh();
                     return true;
                 }
 
-                if (raw.size() == 1 && static_cast<unsigned char>(raw[0]) >= 0x20)
+                if (resize_mode_)
                 {
-                    appendHelpFilter(raw[0]);
-                    return true;
+                    if (token == "h" || token == "H")
+                    {
+                        resizeFocused(-1, 0);
+                        return true;
+                    }
+                    if (token == "l" || token == "L")
+                    {
+                        resizeFocused(1, 0);
+                        return true;
+                    }
+                    if (token == "k" || token == "K")
+                    {
+                        resizeFocused(0, -1);
+                        return true;
+                    }
+                    if (token == "j" || token == "J")
+                    {
+                        resizeFocused(0, 1);
+                        return true;
+                    }
+                    if (token == "=")
+                    {
+                        resizeEqual();
+                        return true;
+                    }
                 }
+            // End resize mode
 
-                return true;
-            }
+            /*>
+                Multiple Key Timers
+            */
+            //>>
+                const auto now = std::chrono::steady_clock::now();
 
-            if (overlay_ == Overlay::Tabs) {
-                if (token == "<Esc>" || token == "q")
-                {
-                    closeOverlay();
-                    return true;
-                }
-
-                if (token.size() == 1 && std::isdigit(static_cast<unsigned char>(token[0])))
-                {
-                    selectTab(token[0] - '0');
-                    closeOverlay();
-                    return true;
-                }
-
-                return true;
-            }
-
-            if (overlay_ == Overlay::Themes)
-            {
-                if (token == "<Esc>" || token == "q" || (token == "?" && !help_filtering_))
-                {
-                    themeCancel();
-                    return true;
-                }
-                if (token == "<Up>" || token == "k")
-                {
-                    themePrevious();
-                    return true;
-                }
-                if (token == "<Down>" || token == "j")
-                {
-                    themeNext();
-                    return true;
-                }
-                if (token == "<CR>" || token == "Enter")
-                {
-                    themeApply();
-                    return true;
-                }
-
-                return true;
-            }
-
-            if (resize_mode_ && token == "<Esc>")
-            {
-                resize_mode_ = false;
-                refresh();
-                return true;
-            }
-
-            if (resize_mode_)
-            {
-                if (token == "h" || token == "H")
-                {
-                    resizeFocused(-1, 0);
-                    return true;
-                }
-                if (token == "l" || token == "L")
-                {
-                    resizeFocused(1, 0);
-                    return true;
-                }
-                if (token == "k" || token == "K")
-                {
-                    resizeFocused(0, -1);
-                    return true;
-                }
-                if (token == "j" || token == "J")
-                {
-                    resizeFocused(0, 1);
-                    return true;
-                }
-                if (token == "=")
-                {
-                    resizeEqual();
-                    return true;
-                }
-            }
-
-            const auto now = std::chrono::steady_clock::now();
-
-            if (!pending_.empty() && now - pending_time_ > std::chrono::milliseconds(1200))
-            {
-                clearPending();
-            }
-
-            if (!pending_.empty())
-            {
-                const std::string sequence = pending_ + token;
-
-                if (const Binding* sequenceBinding = config_.findBinding(mode_, sequence))
+                if (!pending_.empty() && now - pending_time_ > std::chrono::milliseconds(1200))
                 {
                     clearPending();
-                    runCommand(sequenceBinding->command.action,
-                    sequenceBinding->command.args);
+                }
+
+                if (!pending_.empty())
+                {
+                    const std::string sequence = pending_ + token;
+
+                    if (const Binding* sequenceBinding = config_.findBinding(mode_, sequence))
+                    {
+                        clearPending();
+                        runCommand(sequenceBinding->command.action,
+                        sequenceBinding->command.args);
+                        return true;
+                    }
+
+                    if (config_.hasPrefix(mode_, sequence))
+                    {
+                        pending_ = sequence;
+                        pending_time_ = now;
+                        refresh();
+                        return true;
+                    }
+
+                    clearPending();
+                }
+
+                const Binding* binding = config_.findBinding(mode_, token);
+
+                if (binding != nullptr)
+                {
+                    clearPending();
+                    runCommand(binding->command.action, binding->command.args);
+                    return true;
+                }
+            //<<
+            //!
+
+            /*>
+                Insert Keys
+            */
+            //>>
+                if (mode_ == Mode::Insert)
+                {
+                    clearPending();
+                    if (auto pane = workspace_.focusedPane())
+                    {
+                        pane->write(token == "<CR>" ? "\r" : raw);
+                    }
+                    return true;
+                }
+            //<<
+            //!
+
+            /*>
+                Key Bindings Wrap Up
+            */
+            //>>
+                const std::string sequence = token;
+                binding = config_.findBinding(mode_, sequence);
+
+                if (binding != nullptr) {
+                    clearPending();
+                    runCommand(binding->command.action, binding->command.args);
                     return true;
                 }
 
@@ -936,46 +1330,10 @@ namespace nexyth
                 }
 
                 clearPending();
-            }
+                statusMessage("unbound key: " + sequence);
+            //<<
+            //!
 
-            const Binding* binding = config_.findBinding(mode_, token);
-
-            if (binding != nullptr)
-            {
-                clearPending();
-                runCommand(binding->command.action, binding->command.args);
-                return true;
-            }
-
-            if (mode_ == Mode::Insert)
-            {
-                clearPending();
-                if (auto pane = workspace_.focusedPane())
-                {
-                    pane->write(token == "<CR>" ? "\r" : raw);
-                }
-                return true;
-            }
-
-            const std::string sequence = token;
-            binding = config_.findBinding(mode_, sequence);
-
-            if (binding != nullptr) {
-                clearPending();
-                runCommand(binding->command.action, binding->command.args);
-                return true;
-            }
-
-            if (config_.hasPrefix(mode_, sequence))
-            {
-                pending_ = sequence;
-                pending_time_ = now;
-                refresh();
-                return true;
-            }
-
-            clearPending();
-            statusMessage("unbound key: " + sequence);
             return true;
         }
         //!
