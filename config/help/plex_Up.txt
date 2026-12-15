@@ -1,0 +1,18 @@
+Focus up (arrow)
+================
+Key: <Up>
+Mode: PLEX (normal mode)
+Action: focus-up
+
+Moves focus to the pane up of the current pane.
+
+WHAT IT DOES
+- Changes the active/focused pane to the nearest pane in the up direction.
+- Arrow-key equivalent of the Vim-style `k` binding.
+
+WHEN TO USE
+- Convenient directional navigation when you prefer arrow keys.
+
+NOTES
+- Equivalent to `k` in PLEX mode.
+- If there is no pane in that direction, focus does not change.

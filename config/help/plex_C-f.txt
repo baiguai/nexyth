@@ -1,0 +1,18 @@
+Scroll down (page-ish)
+======================
+Key: <C-f>
+Mode: PLEX (normal mode)
+Action: scroll-down 5
+
+Scrolls the focused pane's scrollback down.
+
+WHAT IT DOES
+- Moves the viewport down by 5 lines (configured the same as <C-d> in the
+  default config).
+
+WHEN TO USE
+- Alternate key for scrolling down through output.
+
+NOTES
+- Default config binds both `<C-d>` and `<C-f>` to `scroll-down 5`. You can
+  rebind `<C-f>` to a larger amount for page-like movement.

@@ -1,0 +1,16 @@
+Move to line start
+==================
+Key: 0
+Mode: VISUAL mode
+Action: move-line-start
+
+Moves the cursor to the start of the current line.
+
+WHAT IT DOES
+- Jumps the visual cursor to column 0 / line start.
+
+WHEN TO USE
+- Select from the beginning of a line.
+
+NOTES
+- Vim-style motion. Use `$` for line end.

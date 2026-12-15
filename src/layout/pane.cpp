@@ -9,8 +9,8 @@ namespace nexyth
 
         !_ctor
     */
-    Pane::Pane(int id, std::string command, int columns, int rows, int scrollback, std::function<void(int)> onData, std::string cwd)
-        : id_(id), command_(std::move(command)), cwd_(std::move(cwd)), buffer_(columns, rows, scrollback), onData_(std::move(onData)) {}
+    Pane::Pane(int id, std::string command, int columns, int rows, int scrollback, std::function<void(int)> onData, std::string cwd, std::string startupCommand)
+        : id_(id), command_(std::move(command)), startup_command_(std::move(startupCommand)), cwd_(std::move(cwd)), buffer_(columns, rows, scrollback), onData_(std::move(onData)) {}
     //!
 
     /*!
@@ -48,6 +48,8 @@ namespace nexyth
             return;
         }
 
+        started_ = std::chrono::steady_clock::now();
+        startup_pending_ = !startup_command_.empty();
         reader_ = std::thread([this] { readLoop(); });
     }
     //<<
@@ -121,6 +123,36 @@ namespace nexyth
     //!
 
     /*!
+        Fire the Startup Command
+
+        Writes each stored line to the pane followed by Enter, matching what
+        a user would type after the pane has been created.
+
+        !_method
+    */
+    void Pane::fireStartupCommand()
+    {
+        std::string input;
+        std::size_t start = 0;
+
+        while (start <= startup_command_.size())
+        {
+            const std::size_t end = startup_command_.find('\n', start);
+            std::string line = startup_command_.substr(start,
+            end == std::string::npos ? std::string::npos : end - start);
+
+            if (!line.empty() && line.back() == '\r') line.pop_back();
+            if (!line.empty()) input += line + "\r";
+
+            if (end == std::string::npos) break;
+            start = end + 1;
+        }
+
+        if (!input.empty()) pty_.write(input);
+    }
+    //!
+
+    /*!
         Read Loop
 
         !_method
@@ -130,6 +162,13 @@ namespace nexyth
         while (running_)
         {
             const std::string data = pty_.readAvailable();
+
+            if (startup_pending_ &&
+                (!data.empty() ||
+                 std::chrono::steady_clock::now() - started_ > std::chrono::milliseconds(500)))
+            {
+                if (startup_pending_.exchange(false)) fireStartupCommand();
+            }
 
             if (!data.empty())
             {

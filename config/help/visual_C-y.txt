@@ -1,0 +1,16 @@
+Yank selection (Ctrl-Y)
+=======================
+Key: <C-y>
+Mode: VISUAL mode
+Action: yank
+
+Yanks (copies) the current selection to the clipboard.
+
+WHAT IT DOES
+- Same as `y` in VISUAL mode: copies the selected text to the clipboard.
+
+WHEN TO USE
+- Alternative yank binding if you prefer Ctrl-Y.
+
+NOTES
+- Uses OSC52 clipboard integration.

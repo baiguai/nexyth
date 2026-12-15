@@ -1,0 +1,18 @@
+Yank selection
+==============
+Key: y
+Mode: VISUAL mode
+Action: yank
+
+Yanks (copies) the current selection to the clipboard.
+
+WHAT IT DOES
+- Copies the selected text range to the system clipboard (via OSC52).
+
+WHEN TO USE
+- After selecting text with motions + anchor (`v` / `<Space>`).
+
+NOTES
+- `Y` yanks the current line. `<C-y>` also performs yank in the default config.
+- The selection/visual mode behavior follows the configured visual-exit rules;
+  check status/UI feedback after yanking.

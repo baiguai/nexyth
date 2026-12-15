@@ -1,0 +1,16 @@
+Move to top
+===========
+Key: gg
+Mode: VISUAL mode
+Action: move-top
+
+Moves the cursor to the top of the buffer.
+
+WHAT IT DOES
+- Jumps the visual cursor to the top/oldest part of the pane buffer.
+
+WHEN TO USE
+- Start a selection from the top of scrollback.
+
+NOTES
+- Two-key sequence. Use `G` to go to bottom.

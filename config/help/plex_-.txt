@@ -1,0 +1,22 @@
+Split pane horizontally
+=======================
+Key: -
+Mode: PLEX (normal mode)
+Action: split-pane-horizontal
+
+Splits the focused pane horizontally (top/bottom).
+
+WHAT IT DOES
+- Divides the currently focused pane into two panes stacked vertically: one
+  above and one below.
+- The new pane starts a shell (using the configured `shell`).
+
+WHEN TO USE
+- Keep a command running on top while working in a shell below (or vice versa).
+- Side-by-side-in-rows layout for logs + interactive work.
+
+NOTES
+- Also see `_` (split-horizontal, window-level variant) and `\` / `|` for
+  vertical splits.
+- Focus stays predictable; use h/j/k/l or arrows to move between panes.
+- Use `=` to equalize sizes after several splits, and `z` to zoom a pane.

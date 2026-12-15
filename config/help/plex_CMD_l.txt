@@ -1,0 +1,21 @@
+Layout list
+===========
+Key: <Leader>l (default: <C-b>l)
+Mode: PLEX (normal mode)
+Action: layout-list
+
+Opens the saved-layouts list.
+
+WHAT IT DOES
+- Shows saved layouts and lets you restore or delete them.
+
+CONTROLS (in the list)
+- j/k: move selection
+- Enter: restore selected layout
+- D: delete selected layout
+- Esc: cancel/close
+
+NOTES
+- Restoring recreates tabs/splits/sizes/focus and pane working directories.
+- Live processes/scrollback are not restored; pane commands (set with `p`) are
+  fired when panes are recreated.

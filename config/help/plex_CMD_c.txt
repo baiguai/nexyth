@@ -1,0 +1,18 @@
+Clock
+=====
+Key: <Leader>c (default: <C-b>c)
+Mode: PLEX (normal mode)
+Action: clock
+
+Shows a clock overlay.
+
+WHAT IT DOES
+- Displays a clock in the Nexyth interface.
+
+WHEN TO USE
+- Quick glance at the current time without leaving your terminal workspace.
+
+NOTES
+- This is a leader binding: press the leader key (<C-b> by default) then `c`.
+- The leader key is configurable via `set leader ...` in default.conf.
+- Close/dismiss it with the usual overlay dismissal key (Esc / toggle as shown).

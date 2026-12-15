@@ -1,0 +1,22 @@
+Save layout
+===========
+Key: <Leader>s (default: <C-b>s)
+Mode: PLEX (normal mode)
+Action: layout-save
+
+Saves the current workspace layout.
+
+WHAT IT DOES
+- Saves the current layout (tabs, splits, sizes, focus, and pane working
+  directories) so it can be restored later.
+
+WHEN TO USE
+- After arranging a useful workspace you want to return to.
+
+NOTES
+- Layouts persist structure/working directories; live processes and scrollback
+  are restarted/recreated on restore (they are not snapshotted).
+- Restore with `<Leader>l` (layout list) or reset to startup layout with
+  `<Leader>n`.
+- Attach per-pane startup commands with `p` before saving to auto-run them on
+  restore.

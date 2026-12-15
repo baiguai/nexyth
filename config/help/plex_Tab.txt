@@ -1,0 +1,17 @@
+Next tab
+========
+Key: <Tab>
+Mode: PLEX (normal mode)
+Action: tab-next
+
+Switches to the next tab.
+
+WHAT IT DOES
+- Cycles focus to the next tab in the tab list.
+
+WHEN TO USE
+- Quickly move between tabs.
+
+NOTES
+- `gt` opens the tab list for direct selection.
+- New tabs are created with `t`.

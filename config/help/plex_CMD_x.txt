@@ -1,0 +1,18 @@
+Close tab
+=========
+Key: <Leader>x (default: <C-b>x)
+Mode: PLEX (normal mode)
+Action: close-tab
+
+Closes the current tab.
+
+WHAT IT DOES
+- Closes the active tab and all panes within it.
+
+WHEN TO USE
+- Tear down a whole workspace tab when finished.
+
+NOTES
+- Leader binding: press <C-b> then `x` by default.
+- To close only the focused pane (keeping the tab), use `x`.
+- Be mindful of running processes in the tab's panes before closing.

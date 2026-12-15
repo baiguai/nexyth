@@ -1,0 +1,20 @@
+Split vertical (window)
+=======================
+Key: |
+Mode: PLEX (normal mode)
+Action: split-vertical
+
+Splits the window vertically.
+
+WHAT IT DOES
+- Performs a vertical split (left/right layout). A new shell is launched in the
+  created pane.
+
+WHEN TO USE
+- Place two panes side by side (editor/build output, shell/logs, etc.).
+
+NOTES
+- `\` maps to split-pane-vertical; `|` maps to split-vertical. Both create a
+  left/right split.
+- Use `h`/`l` or Left/Right to move focus between vertical panes.
+- Use `H`/`L` to resize, `=` to equalize, `z` to zoom.

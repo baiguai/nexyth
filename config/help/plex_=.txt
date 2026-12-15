@@ -1,0 +1,17 @@
+Equalize pane sizes
+===================
+Key: =
+Mode: PLEX (normal mode)
+Action: resize-equal
+
+Equalizes pane sizes in the current layout.
+
+WHAT IT DOES
+- Resets split sizes so panes share space evenly.
+
+WHEN TO USE
+- After several manual resizes, quickly return to a balanced layout.
+
+NOTES
+- Works on the current tab's split layout.
+- Combine with `z` (zoom-toggle) for temporary focus on one pane.

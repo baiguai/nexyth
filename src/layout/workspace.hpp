@@ -58,7 +58,7 @@ namespace nexyth
             void closePane(int columns, int rows);
 
             LayoutSnapshot snapshot() const;
-            void restore(const LayoutSnapshot& snapshot, int columns, int rows);
+            void restore(const LayoutSnapshot& snapshot, int width, int height);
             void reset(int columns, int rows);
             //<<
         //!
@@ -69,9 +69,10 @@ namespace nexyth
         private:
             //>>
             std::shared_ptr<Pane> makePane(int columns, int rows,
-            const std::string& command = {}, const std::string& cwd = {});
+            const std::string& command = {}, const std::string& cwd = {},
+            const std::string& startupCommand = {});
             LayoutNodePtr snapshotNode(const NodePtr& node) const;
-            NodePtr restoreNode(const LayoutNodePtr& node, int columns, int rows);
+            NodePtr restoreNode(const LayoutNodePtr& node, int width, int height);
             void normalizeFocus(Tab& tab);
 
             std::string shell_;

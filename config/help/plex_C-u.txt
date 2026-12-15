@@ -1,0 +1,19 @@
+Scroll up
+=========
+Key: <C-u>
+Mode: PLEX (normal mode)
+Action: scroll-up 5
+
+Scrolls the focused pane's scrollback up.
+
+WHAT IT DOES
+- Moves the viewport up through scrollback history by 5 lines (as configured).
+
+WHEN TO USE
+- Read earlier output without leaving PLEX mode or using a mouse.
+
+NOTES
+- The argument `5` in the binding controls the scroll amount; change it in
+  default.conf to taste.
+- Use `<C-d>` / `<C-f>` to scroll down, `gg` to jump to top, `G` to bottom.
+- Scrollback size is controlled by `set scrollback 20000`.
