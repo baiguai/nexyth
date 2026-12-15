@@ -1008,9 +1008,23 @@
     "expanded": false
   },
   {
+    "id": "4915f4c2",
+    "title": "Downloading Nexyth",
+    "content": "Downloading Nexyth\n\nYou can download either the source code for Nexyth, or its binaries from GitHub:\n\n[GitHub]\nhttps://github.com/baiguai/nexyth",
+    "children": [],
+    "expanded": false
+  },
+  {
     "id": "98bda0e9",
     "title": "Scripts",
     "content": "Scripts\n\nNexyth ships with some helpful scripts:\n\n* app.sh\n    This script JUST run Nexyth. It doesn't do a build etc.\n\n* build-windows.sh\n    Builds the Windows executable version of Nexyth.\n\n* build.sh\n    Builds Nexyth - if you call the script followed by the parameter 'r' like:\n    ./build.sh r\n    It will do a release build.\n    (note: when you do a build, this help system is re-generated)\n\n* leakcheck.sh\n    Run this - and do work in Nexyth for a bit - when you exit it will report any potential memory leaks.\n\n* run.sh\n    This will do a build and then run Nexyth from that build.\n\n* setup.sh\n    This will ensure that the dependencies are installed on your machine (Linux obviously).\n\n* upgrade.sh\n    This script will upgrade the dependencies that Nexyth uses.",
+    "children": [],
+    "expanded": false
+  },
+  {
+    "id": "ef84f20a",
+    "title": "Quick Links",
+    "content": "Quick Links\n\n[Key Handling]_HandleKey_",
     "children": [],
     "expanded": false
   },
@@ -1053,7 +1067,7 @@
               {
                 "id": "4a06c696",
                 "title": "Check for a Prefix",
-                "content": "Check for a Prefix\n\nSignature: bool Config::hasPrefix(Mode mode, const std::string& key) const\nMethod: hasPrefix\nReturns: bool Config\nQualifiers: const\nParameters:\n    mode Mode\n    key  const std::string&\nCalls: (none found)\nCalled By:\n    [handleKey]_Handle the Key Combination_",
+                "content": "Check for a Prefix\n\nSignature: bool Config::hasPrefix(Mode mode, const std::string& key) const\nMethod: hasPrefix\nReturns: bool Config\nQualifiers: const\nParameters:\n    mode Mode\n    key  const std::string&\nCalls: (none found)\nCalled By:\n    [Key Bindings Wrap Up]_Key Bindings Wrap Up_\n    [Multiple Key Timers]_Multiple Key Timers_",
                 "children": [],
                 "expanded": false
               },
@@ -1103,7 +1117,7 @@
               {
                 "id": "02253939",
                 "title": "Look for the Key Binding",
-                "content": "Look for the Key Binding\n\nSignature: const Binding* Config::findBinding(Mode mode, const std::string& key) const\nMethod: findBinding\nReturns: const Binding* Config\nQualifiers: const\nParameters:\n    mode Mode\n    key  const std::string&\nCalls: (none found)\nCalled By:\n    [handleKey]_Handle the Key Combination_",
+                "content": "Look for the Key Binding\n\nSignature: const Binding* Config::findBinding(Mode mode, const std::string& key) const\nMethod: findBinding\nReturns: const Binding* Config\nQualifiers: const\nParameters:\n    mode Mode\n    key  const std::string&\nCalls: (none found)\nCalled By:\n    [Key Bindings Wrap Up]_Key Bindings Wrap Up_\n    [Multiple Key Timers]_Multiple Key Timers_",
                 "children": [],
                 "expanded": false
               },
@@ -1217,7 +1231,7 @@
               {
                 "id": "b6f7738c",
                 "title": "Translate the Key Code",
-                "content": "Translate the Key Code\n\nSignature: std::string normalizeToken(const std::string& raw)\nMethod: normalizeToken\nReturns: std::string\nParameters:\n    raw const std::string&\nCalls: (none found)\nCalled By:\n    [applySetting]_Apply Setting_\n    [handleKey]_Handle the Key Combination_\n    [load]_Load Configuration_",
+                "content": "Translate the Key Code\n\nSignature: std::string normalizeToken(const std::string& raw)\nMethod: normalizeToken\nReturns: std::string\nParameters:\n    raw const std::string&\nCalls: (none found)\nCalled By:\n    [applySetting]_Apply Setting_\n    [handleKey]_HandleKey_\n    [load]_Load Configuration_",
                 "children": [],
                 "expanded": false
               },
@@ -1410,56 +1424,56 @@
                 "expanded": false
               },
               {
-                "id": "ba122141",
+                "id": "f1124cd6",
                 "title": "App Methods",
                 "content": "App Methods",
                 "children": [
                   {
-                    "id": "e0050c34",
+                    "id": "d2047fd4",
                     "title": "Clear Pending",
-                    "content": "Clear Pending\n\nSignature: void App::clearPending()\nMethod: clearPending\nReturns: void App\nCalls: (none found)\nCalled By:\n    [closeOverlay]_Close the Overlay_\n    [handleKey]_Handle the Key Combination_\n    [resetLayout]_Reset to the Initial Layout_\n    [setMode]_Set the Mode_\n    [toggleLayoutList]_Show or Hide the Layout List_\n    [startPaneCommand]_Show the Pane Command Dialog_\n    [startRenameTab]_Show the Rename Dialog_\n    [startLayoutSave]_Show the Save Layout Dialog_\n    [toggleHelp]_Toggle Help_\n    [toggleTabs]_Toggle Tabs_\n    [toggleThemes]_Toggle the Themes_",
+                    "content": "Clear Pending\n\nSignature: void App::clearPending()\nMethod: clearPending\nReturns: void App\nCalls: (none found)\nCalled By:\n    [closeOverlay]_Close the Overlay_\n    [Insert Keys]_Insert Keys_\n    [Key Bindings Wrap Up]_Key Bindings Wrap Up_\n    [Multiple Key Timers]_Multiple Key Timers_\n    [resetLayout]_Reset to the Initial Layout_\n    [setMode]_Set the Mode_\n    [toggleLayoutList]_Show or Hide the Layout List_\n    [startPaneCommand]_Show the Pane Command Dialog_\n    [startRenameTab]_Show the Rename Dialog_\n    [startLayoutSave]_Show the Save Layout Dialog_\n    [toggleHelp]_Toggle Help_\n    [toggleTabs]_Toggle Tabs_\n    [toggleThemes]_Toggle the Themes_",
                     "children": [],
                     "expanded": false
                   },
                   {
-                    "id": "f0f7f185",
+                    "id": "96d3e98e",
                     "title": "Quit",
                     "content": "Quit\n\nSignature: void App::quit()\nMethod: quit\nReturns: void App\nCalls: (none found)\nCalled By:\n    [The Action Registry]_The Action Registry_",
                     "children": [],
                     "expanded": false
                   },
                   {
-                    "id": "9ff03ce0",
+                    "id": "6f4d9093",
                     "title": "Refresh",
-                    "content": "Refresh\n\nSignature: void App::refresh()\nMethod: refresh\nReturns: void App\nCalls: (none found)\nCalled By:\n    [appendLayoutFilter]_Append to Layout List Filter_\n    [renameTabApply]_Apply the Rename_\n    [applyTheme]_Apply Theme_\n    [backspaceLayoutFilter]_Backspace Layout List Filter_\n    [renameTabCancel]_Cancel Rename_\n    [layoutListCancel]_Cancel the Layout List_\n    [layoutSaveCancel]_Cancel the Layout Save_\n    [paneCommandCancel]_Cancel the Pane Command_\n    [themeCancel]_Cancel Theme Dialog_\n    [clearLayoutFilter]_Clear Layout List Filter_\n    [closePane]_Close Current Pane_\n    [closeTab]_Close Current Tab_\n    [helpCloseDetail]_Close Extended Help_\n    [closeClock]_Close the Clock_\n    [closeOverlay]_Close the Overlay_\n    [newTab]_Create a New Tab_\n    [toggleResizeMode]_Deprecated: Toggle Resize Mode_\n    [focusDirection]_Directional Pane Focus_\n    [resizeEqual]_Equal Size All Panes_\n    [exitVisual]_Exit Visual Mode_\n    [focusNext]_Focus Next Pane_\n    [focusPrevious]_Focus Previous Pane_\n    [Ftxui App]_Ftxui App_\n    [handleKey]_Handle the Key Combination_\n    [handleMouse]_Handle the Mouse_\n    [backspaceHelpFilter]_Help Filter: Remove Character_\n    [appendHelpFilter]_Help Filter: Type Character_\n    [layoutListNext]_Layout List: Move Down_\n    [layoutListPrevious]_Layout List: Move Up_\n    [moveNavigation]_Move Navigation_\n    [moveNavigationEdge]_Move Navigation Edge_\n    [helpMove]_Move the Help Selection_\n    [helpOpenDetail]_Open Extended Help_\n    [appendPaneCommandChar]_Pane Command: Add Character_\n    [newlinePaneCommand]_Pane Command: Add Newline_\n    [backspacePaneCommand]_Pane Command: Remove Character_\n    [Pane Handling]_Pane Handling_\n    [appendRenameChar]_Rename: Add Character_\n    [backspaceRenameChar]_Rename: Remove Character_\n    [resizeFocused]_Resize Focused Pane_\n    [appendLayoutChar]_Save Layout: Add Character_\n    [backspaceLayoutChar]_Save Layout: Remove Character_\n    [helpScroll]_Scroll Help Dialog_\n    [scroll]_Scroll Pane_\n    [scrollToEdge]_Scroll To Edge_\n    [selectHere]_Select Here_\n    [nextTab]_Select Next Tab_\n    [previousTab]_Select Previous Tab_\n    [selectTab]_Select Tab By Number_\n    [themeApply]_Select Theme to Apply_\n    [setMode]_Set the Mode_\n    [toggleLayoutList]_Show or Hide the Layout List_\n    [startPaneCommand]_Show the Pane Command Dialog_\n    [startRenameTab]_Show the Rename Dialog_\n    [startLayoutSave]_Show the Save Layout Dialog_\n    [splitFocused]_Split Current Pane_\n    [splitWindow]_Split Window_\n    [startSelection]_Start Selection_\n    [statusMessage]_Status Message_\n    [toggleHelp]_Toggle Help_\n    [toggleTabs]_Toggle Tabs_\n    [toggleClock]_Toggle the Clock_\n    [toggleThemes]_Toggle the Themes_\n    [toggleZoom]_Toggle Zoom_",
+                    "content": "Refresh\n\nSignature: void App::refresh()\nMethod: refresh\nReturns: void App\nCalls: (none found)\nCalled By:\n    [/ - Help]_/ - Help_\n    [/ - Layouts]_/ - Layouts_\n    [appendLayoutFilter]_Append to Layout List Filter_\n    [renameTabApply]_Apply the Rename_\n    [applyTheme]_Apply Theme_\n    [backspaceLayoutFilter]_Backspace Layout List Filter_\n    [renameTabCancel]_Cancel Rename_\n    [layoutListCancel]_Cancel the Layout List_\n    [layoutSaveCancel]_Cancel the Layout Save_\n    [paneCommandCancel]_Cancel the Pane Command_\n    [themeCancel]_Cancel Theme Dialog_\n    [clearLayoutFilter]_Clear Layout List Filter_\n    [closePane]_Close Current Pane_\n    [closeTab]_Close Current Tab_\n    [helpCloseDetail]_Close Extended Help_\n    [closeClock]_Close the Clock_\n    [closeOverlay]_Close the Overlay_\n    [newTab]_Create a New Tab_\n    [toggleResizeMode]_Deprecated: Toggle Resize Mode_\n    [focusDirection]_Directional Pane Focus_\n    [resizeEqual]_Equal Size All Panes_\n    [Escape - Help]_Escape - Help_\n    [exitVisual]_Exit Visual Mode_\n    [focusNext]_Focus Next Pane_\n    [focusPrevious]_Focus Previous Pane_\n    [Ftxui App]_Ftxui App_\n    [handleMouse]_Handle the Mouse_\n    [handleKey]_HandleKey_\n    [backspaceHelpFilter]_Help Filter: Remove Character_\n    [appendHelpFilter]_Help Filter: Type Character_\n    [Key Bindings Wrap Up]_Key Bindings Wrap Up_\n    [layoutListNext]_Layout List: Move Down_\n    [layoutListPrevious]_Layout List: Move Up_\n    [moveNavigation]_Move Navigation_\n    [moveNavigationEdge]_Move Navigation Edge_\n    [helpMove]_Move the Help Selection_\n    [Multiple Key Timers]_Multiple Key Timers_\n    [helpOpenDetail]_Open Extended Help_\n    [appendPaneCommandChar]_Pane Command: Add Character_\n    [newlinePaneCommand]_Pane Command: Add Newline_\n    [backspacePaneCommand]_Pane Command: Remove Character_\n    [Pane Handling]_Pane Handling_\n    [appendRenameChar]_Rename: Add Character_\n    [backspaceRenameChar]_Rename: Remove Character_\n    [resizeFocused]_Resize Focused Pane_\n    [appendLayoutChar]_Save Layout: Add Character_\n    [backspaceLayoutChar]_Save Layout: Remove Character_\n    [helpScroll]_Scroll Help Dialog_\n    [scroll]_Scroll Pane_\n    [scrollToEdge]_Scroll To Edge_\n    [selectHere]_Select Here_\n    [nextTab]_Select Next Tab_\n    [previousTab]_Select Previous Tab_\n    [selectTab]_Select Tab By Number_\n    [themeApply]_Select Theme to Apply_\n    [setMode]_Set the Mode_\n    [toggleLayoutList]_Show or Hide the Layout List_\n    [startPaneCommand]_Show the Pane Command Dialog_\n    [startRenameTab]_Show the Rename Dialog_\n    [startLayoutSave]_Show the Save Layout Dialog_\n    [splitFocused]_Split Current Pane_\n    [splitWindow]_Split Window_\n    [startSelection]_Start Selection_\n    [statusMessage]_Status Message_\n    [toggleHelp]_Toggle Help_\n    [toggleTabs]_Toggle Tabs_\n    [toggleClock]_Toggle the Clock_\n    [toggleThemes]_Toggle the Themes_\n    [toggleZoom]_Toggle Zoom_",
                     "children": [],
                     "expanded": false
                   },
                   {
-                    "id": "ae6eba18",
+                    "id": "cca7c1c1",
                     "title": "Refresh Loop",
                     "content": "Refresh Loop\n\nSignature: void App::refreshLoop()\nMethod: refreshLoop\nReturns: void App\nCalls:\n    [load]_Load a Named Layout_\n    [load]_Load Configuration_\nCalled By:\n    [Ftxui App]_Ftxui App_",
                     "children": [],
                     "expanded": false
                   },
                   {
-                    "id": "8dfc9bde",
+                    "id": "e77973a6",
                     "title": "Run Command",
-                    "content": "Run Command\n\nSignature: void App::runCommand(const std::string& name, const std::vector<std::string>& args)\nMethod: runCommand\nReturns: void App\nParameters:\n    name const std::string&\n    args const std::vector<std::string>&\nCalls:\n    [execute]_Execute_\n    [resolve]_Resolve Command_\nCalled By:\n    [handleKey]_Handle the Key Combination_\n    [runCommand]_Run Command_",
+                    "content": "Run Command\n\nSignature: void App::runCommand(const std::string& name, const std::vector<std::string>& args)\nMethod: runCommand\nReturns: void App\nParameters:\n    name const std::string&\n    args const std::vector<std::string>&\nCalls:\n    [execute]_Execute_\n    [resolve]_Resolve Command_\nCalled By:\n    [Key Bindings Wrap Up]_Key Bindings Wrap Up_\n    [Multiple Key Timers]_Multiple Key Timers_\n    [runCommand]_Run Command_",
                     "children": [],
                     "expanded": false
                   },
                   {
-                    "id": "f36cc180",
+                    "id": "dea1d29a",
                     "title": "Status Message",
-                    "content": "Status Message\n\nSignature: void App::statusMessage(std::string message)\nMethod: statusMessage\nReturns: void App\nParameters:\n    message std::string\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [layoutSaveApply]_Apply the Layout Save_\n    [paneCommandApply]_Apply the Pane Command_\n    [layoutListApply]_Apply the Selected Layout_\n    [layoutListDelete]_Delete the Selected Layout_\n    [drawStatus]_Draw Status_\n    [execute]_Execute_\n    [Ftxui App]_Ftxui App_\n    [handleKey]_Handle the Key Combination_\n    [helpOpenDetail]_Open Extended Help_\n    [paste]_Paste_\n    [resetLayout]_Reset to the Initial Layout_\n    [themeApply]_Select Theme to Apply_\n    [toggleLayoutList]_Show or Hide the Layout List_\n    [startPaneCommand]_Show the Pane Command Dialog_\n    [startLayoutSave]_Show the Save Layout Dialog_\n    [yank]_Yank_",
+                    "content": "Status Message\n\nSignature: void App::statusMessage(std::string message)\nMethod: statusMessage\nReturns: void App\nParameters:\n    message std::string\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [layoutSaveApply]_Apply the Layout Save_\n    [paneCommandApply]_Apply the Pane Command_\n    [layoutListApply]_Apply the Selected Layout_\n    [layoutListDelete]_Delete the Selected Layout_\n    [drawStatus]_Draw Status_\n    [execute]_Execute_\n    [Ftxui App]_Ftxui App_\n    [Key Bindings Wrap Up]_Key Bindings Wrap Up_\n    [helpOpenDetail]_Open Extended Help_\n    [paste]_Paste_\n    [resetLayout]_Reset to the Initial Layout_\n    [themeApply]_Select Theme to Apply_\n    [toggleLayoutList]_Show or Hide the Layout List_\n    [startPaneCommand]_Show the Pane Command Dialog_\n    [startLayoutSave]_Show the Save Layout Dialog_\n    [yank]_Yank_",
                     "children": [],
                     "expanded": false
                   },
                   {
-                    "id": "98bdb2bb",
+                    "id": "a32dd272",
                     "title": "Status Message String",
-                    "content": "Status Message String\n\nSignature: std::string App::statusMessage() const\nMethod: statusMessage\nReturns: std::string App\nQualifiers: const\nCalls: (none found)\nCalled By:\n    [layoutSaveApply]_Apply the Layout Save_\n    [paneCommandApply]_Apply the Pane Command_\n    [layoutListApply]_Apply the Selected Layout_\n    [layoutListDelete]_Delete the Selected Layout_\n    [drawStatus]_Draw Status_\n    [execute]_Execute_\n    [Ftxui App]_Ftxui App_\n    [handleKey]_Handle the Key Combination_\n    [helpOpenDetail]_Open Extended Help_\n    [paste]_Paste_\n    [resetLayout]_Reset to the Initial Layout_\n    [themeApply]_Select Theme to Apply_\n    [toggleLayoutList]_Show or Hide the Layout List_\n    [startPaneCommand]_Show the Pane Command Dialog_\n    [startLayoutSave]_Show the Save Layout Dialog_\n    [yank]_Yank_",
+                    "content": "Status Message String\n\nSignature: std::string App::statusMessage() const\nMethod: statusMessage\nReturns: std::string App\nQualifiers: const\nCalls: (none found)\nCalled By:\n    [layoutSaveApply]_Apply the Layout Save_\n    [paneCommandApply]_Apply the Pane Command_\n    [layoutListApply]_Apply the Selected Layout_\n    [layoutListDelete]_Delete the Selected Layout_\n    [drawStatus]_Draw Status_\n    [execute]_Execute_\n    [Ftxui App]_Ftxui App_\n    [Key Bindings Wrap Up]_Key Bindings Wrap Up_\n    [helpOpenDetail]_Open Extended Help_\n    [paste]_Paste_\n    [resetLayout]_Reset to the Initial Layout_\n    [themeApply]_Select Theme to Apply_\n    [toggleLayoutList]_Show or Hide the Layout List_\n    [startPaneCommand]_Show the Pane Command Dialog_\n    [startLayoutSave]_Show the Save Layout Dialog_\n    [yank]_Yank_",
                     "children": [],
                     "expanded": false
                   }
@@ -1488,7 +1502,7 @@
                   {
                     "id": "b7b09b1f",
                     "title": "Ftxui On Event",
-                    "content": "Ftxui On Event\n\nSignature: bool App::OnEvent(ftxui::Event event)\nMethod: OnEvent\nReturns: bool App\nParameters:\n    event ftxui::Event\nCalls:\n    [handleKey]_Handle the Key Combination_\n    [handleMouse]_Handle the Mouse_\nCalled By: (none found)",
+                    "content": "Ftxui On Event\n\nSignature: bool App::OnEvent(ftxui::Event event)\nMethod: OnEvent\nReturns: bool App\nParameters:\n    event ftxui::Event\nCalls:\n    [handleMouse]_Handle the Mouse_\n    [handleKey]_HandleKey_\nCalled By: (none found)",
                     "children": [],
                     "expanded": false
                   },
@@ -1500,17 +1514,446 @@
                     "expanded": false
                   },
                   {
-                    "id": "880f8da8",
-                    "title": "Handle the Key Combination",
-                    "content": "Handle the Key Combination\n\nIn NORMAL mode, a single Escape is forwarded to the focused pane.\nA second Escape within 350 ms, or fused <Esc><Esc> input, is treated\nas <C-Esc> so the configured plex binding can leave NORMAL mode.\nBecause forwarding is immediate, a slower double Escape can also be\nseen by the child before PLEX is entered. Overlays, resize mode, and\nthe clock still consume Escape before the forwarding path.\n\nIn NORMAL mode, Ctrl+C is forwarded to the focused pane so it can\ninterrupt the child process. Because some host terminals consume a\nliteral Ctrl+C first, the default config also binds Ctrl+K to the\ninterrupt action, which writes Ctrl+C to the focused pane. In the\nother modes Ctrl+C is left unhandled so FTXUI's SIGINT handling\nexits Nexyth as before.\n\nSignature: bool App::handleKey(const ftxui::Event& event)\nMethod: handleKey\nReturns: bool App\nParameters:\n    event const ftxui::Event&\nCalls:\n    [appendLayoutFilter]_Append to Layout List Filter_\n    [layoutSaveApply]_Apply the Layout Save_\n    [paneCommandApply]_Apply the Pane Command_\n    [renameTabApply]_Apply the Rename_\n    [layoutListApply]_Apply the Selected Layout_\n    [backspaceLayoutFilter]_Backspace Layout List Filter_\n    [renameTabCancel]_Cancel Rename_\n    [layoutListCancel]_Cancel the Layout List_\n    [layoutSaveCancel]_Cancel the Layout Save_\n    [paneCommandCancel]_Cancel the Pane Command_\n    [themeCancel]_Cancel Theme Dialog_\n    [hasPrefix]_Check for a Prefix_\n    [clearLayoutFilter]_Clear Layout List Filter_\n    [clearPending]_Clear Pending_\n    [helpCloseDetail]_Close Extended Help_\n    [closeClock]_Close the Clock_\n    [closeOverlay]_Close the Overlay_\n    [layoutListDelete]_Delete the Selected Layout_\n    [resizeEqual]_Equal Size All Panes_\n    [focusedPane]_Focus Pane_\n    [backspaceHelpFilter]_Help Filter: Remove Character_\n    [appendHelpFilter]_Help Filter: Type Character_\n    [layoutListNext]_Layout List: Move Down_\n    [layoutListPrevious]_Layout List: Move Up_\n    [findBinding]_Look for the Key Binding_\n    [helpMove]_Move the Help Selection_\n    [helpOpenDetail]_Open Extended Help_\n    [appendPaneCommandChar]_Pane Command: Add Character_\n    [newlinePaneCommand]_Pane Command: Add Newline_\n    [backspacePaneCommand]_Pane Command: Remove Character_\n    [refresh]_Refresh_\n    [appendRenameChar]_Rename: Add Character_\n    [backspaceRenameChar]_Rename: Remove Character_\n    [resizeFocused]_Resize Focused Pane_\n    [runCommand]_Run Command_\n    [appendLayoutChar]_Save Layout: Add Character_\n    [backspaceLayoutChar]_Save Layout: Remove Character_\n    [helpScroll]_Scroll Help Dialog_\n    [themeNext]_Select Next Theme_\n    [themePrevious]_Select Previous Theme_\n    [selectTab]_Select Tab By Number_\n    [themeApply]_Select Theme to Apply_\n    [statusMessage]_Status Message_\n    [statusMessage]_Status Message String_\n    [normalizeToken]_Translate the Key Code_\n    [write]_Write_\nCalled By:\n    [OnEvent]_Ftxui On Event_",
+                    "id": "e1114171",
+                    "title": "Handle the Mouse",
+                    "content": "Handle the Mouse\n\nSignature: bool App::handleMouse(ftxui::Event event)\nMethod: handleMouse\nReturns: bool App\nParameters:\n    event ftxui::Event\nCalls:\n    [refresh]_Refresh_\n    [scroll]_Scroll Pane_\n    [setAnchor]_Set Anchor_\n    [setFocus]_Set Focus_\n    [setNavigation]_Set Navigation_\n    [setMode]_Set the Mode_\n    [visibleStart]_Visible Start_\nCalled By:\n    [OnEvent]_Ftxui On Event_",
                     "children": [],
                     "expanded": false
                   },
                   {
-                    "id": "3cafdcca",
-                    "title": "Handle the Mouse",
-                    "content": "Handle the Mouse\n\nSignature: bool App::handleMouse(ftxui::Event event)\nMethod: handleMouse\nReturns: bool App\nParameters:\n    event ftxui::Event\nCalls:\n    [refresh]_Refresh_\n    [scroll]_Scroll Pane_\n    [setAnchor]_Set Anchor_\n    [setFocus]_Set Focus_\n    [setNavigation]_Set Navigation_\n    [setMode]_Set the Mode_\n    [visibleStart]_Visible Start_\nCalled By:\n    [OnEvent]_Ftxui On Event_",
-                    "children": [],
+                    "id": "880f8da8",
+                    "title": "HandleKey",
+                    "content": "HandleKey\n\nIn NORMAL mode, a single Escape is forwarded to the focused pane.\nA second Escape within 350 ms, or fused <Esc><Esc> input, is treated\nas <C-Esc> so the configured plex binding can leave NORMAL mode.\nBecause forwarding is immediate, a slower double Escape can also be\nseen by the child before PLEX is entered. Overlays, resize mode, and\nthe clock still consume Escape before the forwarding path.\n\nIn NORMAL mode, Ctrl+C is forwarded to the focused pane so it can\ninterrupt the child process. Because some host terminals consume a\nliteral Ctrl+C first, the default config also binds Ctrl+K to the\ninterrupt action, which writes Ctrl+C to the focused pane. In the\nother modes Ctrl+C is left unhandled so FTXUI's SIGINT handling\nexits Nexyth as before.\n\nSignature: bool App::handleKey(const ftxui::Event& event)\nMethod: handleKey\nReturns: bool App\nParameters:\n    event const ftxui::Event&\nCalls:\n    [appendLayoutFilter]_Append to Layout List Filter_\n    [layoutSaveApply]_Apply the Layout Save_\n    [paneCommandApply]_Apply the Pane Command_\n    [renameTabApply]_Apply the Rename_\n    [layoutListApply]_Apply the Selected Layout_\n    [backspaceLayoutFilter]_Backspace Layout List Filter_\n    [renameTabCancel]_Cancel Rename_\n    [layoutListCancel]_Cancel the Layout List_\n    [layoutSaveCancel]_Cancel the Layout Save_\n    [paneCommandCancel]_Cancel the Pane Command_\n    [themeCancel]_Cancel Theme Dialog_\n    [hasPrefix]_Check for a Prefix_\n    [clearLayoutFilter]_Clear Layout List Filter_\n    [clearPending]_Clear Pending_\n    [helpCloseDetail]_Close Extended Help_\n    [closeClock]_Close the Clock_\n    [closeOverlay]_Close the Overlay_\n    [layoutListDelete]_Delete the Selected Layout_\n    [resizeEqual]_Equal Size All Panes_\n    [focusedPane]_Focus Pane_\n    [backspaceHelpFilter]_Help Filter: Remove Character_\n    [appendHelpFilter]_Help Filter: Type Character_\n    [layoutListNext]_Layout List: Move Down_\n    [layoutListPrevious]_Layout List: Move Up_\n    [findBinding]_Look for the Key Binding_\n    [helpMove]_Move the Help Selection_\n    [helpOpenDetail]_Open Extended Help_\n    [appendPaneCommandChar]_Pane Command: Add Character_\n    [newlinePaneCommand]_Pane Command: Add Newline_\n    [backspacePaneCommand]_Pane Command: Remove Character_\n    [refresh]_Refresh_\n    [appendRenameChar]_Rename: Add Character_\n    [backspaceRenameChar]_Rename: Remove Character_\n    [resizeFocused]_Resize Focused Pane_\n    [runCommand]_Run Command_\n    [appendLayoutChar]_Save Layout: Add Character_\n    [backspaceLayoutChar]_Save Layout: Remove Character_\n    [helpScroll]_Scroll Help Dialog_\n    [themeNext]_Select Next Theme_\n    [themePrevious]_Select Previous Theme_\n    [selectTab]_Select Tab By Number_\n    [themeApply]_Select Theme to Apply_\n    [statusMessage]_Status Message_\n    [statusMessage]_Status Message String_\n    [normalizeToken]_Translate the Key Code_\n    [write]_Write_\nCalled By:\n    [OnEvent]_Ftxui On Event_",
+                    "children": [
+                      {
+                        "id": "ab5a99e5",
+                        "title": "Escape Escape Key (C-Esc)",
+                        "content": "Escape Escape Key (C-Esc)\n\nif (raw == \"\\x1B\\x1B\") token = \"<C-Esc>\";",
+                        "children": [],
+                        "expanded": false
+                      },
+                      {
+                        "id": "c2018b0b",
+                        "title": "Escape the Clock",
+                        "content": "Escape the Clock\n\nif (raw == \"\\x1B\" && mode_ == Mode::Insert)\n{\n    const auto now = std::chrono::steady_clock::now();\n\n    if (now - last_escape_time_ < std::chrono::milliseconds(350))\n    {\n        token = \"<C-Esc>\";\n        last_escape_time_ = {};\n    }\n    else\n    {\n        last_escape_time_ = now;\n    }\n}",
+                        "children": [],
+                        "expanded": false
+                      },
+                      {
+                        "id": "ba122141",
+                        "title": "Empty Key Check",
+                        "content": "Empty Key Check\n\nif (token.empty()) return false;",
+                        "children": [],
+                        "expanded": false
+                      },
+                      {
+                        "id": "6bbfea3e",
+                        "title": "Ctrl+C INSERT",
+                        "content": "Ctrl+C INSERT\nIf we are in INSERT mode, don't capture Ctrl+c\n\nif (token == \"<C-c>\" && mode_ != Mode::Insert) return false;",
+                        "children": [],
+                        "expanded": false
+                      },
+                      {
+                        "id": "3c78e59e",
+                        "title": "Exit the Clock (q)",
+                        "content": "Exit the Clock (q)\n\nif (clock_active_ && (token == \"q\" || mode_ == Mode::Insert))\n{\n    if (auto pane = workspace_.focusedPane())\n    {\n        if (pane->id() == clock_pane_id_)\n        {\n            closeClock();\n            return true;\n        }\n    }\n}",
+                        "children": [],
+                        "expanded": false
+                      },
+                      {
+                        "id": "64232f81",
+                        "title": "Rename Dialog Keys",
+                        "content": "Rename Dialog Keys",
+                        "children": [
+                          {
+                            "id": "f36cc180",
+                            "title": "Escape - Rename",
+                            "content": "Escape - Rename\n\nif (token == \"<Esc>\")\n{\n    renameTabCancel();\n    return true;\n}",
+                            "children": [],
+                            "expanded": false
+                          },
+                          {
+                            "id": "98bdb2bb",
+                            "title": "Return - Rename",
+                            "content": "Return - Rename\n\nif (token == \"<CR>\")\n{\n    renameTabApply();\n    return true;\n}",
+                            "children": [],
+                            "expanded": false
+                          },
+                          {
+                            "id": "ae6eba18",
+                            "title": "Backspace - Rename",
+                            "content": "Backspace - Rename\n\nif (token == \"<BS>\" || raw == \"\\x7F\")\n{\n    backspaceRenameChar();\n    return true;\n}",
+                            "children": [],
+                            "expanded": false
+                          },
+                          {
+                            "id": "e0050c34",
+                            "title": "Space - Rename",
+                            "content": "Space - Rename\n\nif (raw.size() == 1 && static_cast<unsigned char>(raw[0]) >= 0x20)\n{\n    appendRenameChar(raw[0]);\n    return true;\n}",
+                            "children": [],
+                            "expanded": false
+                          }
+                        ],
+                        "expanded": false
+                      },
+                      {
+                        "id": "bd0c4871",
+                        "title": "Save Layout Dialog Keys",
+                        "content": "Save Layout Dialog Keys",
+                        "children": [
+                          {
+                            "id": "97a496cb",
+                            "title": "Escape - Save Layout",
+                            "content": "Escape - Save Layout\n\nif (token == \"<Esc>\")\n{\n    layoutSaveCancel();\n    return true;\n}",
+                            "children": [],
+                            "expanded": false
+                          },
+                          {
+                            "id": "38cb60a3",
+                            "title": "Return - Save Layout",
+                            "content": "Return - Save Layout\n\nif (token == \"<CR>\")\n{\n    layoutSaveApply();\n    return true;\n}",
+                            "children": [],
+                            "expanded": false
+                          },
+                          {
+                            "id": "ab169938",
+                            "title": "Backspace - Save Layout",
+                            "content": "Backspace - Save Layout\n\nif (token == \"<BS>\" || raw == \"\\x7F\")\n{\n    backspaceLayoutChar();\n    return true;\n}",
+                            "children": [],
+                            "expanded": false
+                          },
+                          {
+                            "id": "2d6e9ec6",
+                            "title": "Space - Save Layout",
+                            "content": "Space - Save Layout\n\nif (raw.size() == 1 && static_cast<unsigned char>(raw[0]) >= 0x20)\n{\n    appendLayoutChar(raw[0]);\n    return true;\n}",
+                            "children": [],
+                            "expanded": false
+                          }
+                        ],
+                        "expanded": false
+                      },
+                      {
+                        "id": "13088909",
+                        "title": "Pane Keys",
+                        "content": "Pane Keys",
+                        "children": [
+                          {
+                            "id": "e7cd0a56",
+                            "title": "Escape - Pane",
+                            "content": "Escape - Pane\n\nif (token == \"<Esc>\")\n{\n    paneCommandCancel();\n    return true;\n}",
+                            "children": [],
+                            "expanded": false
+                          },
+                          {
+                            "id": "08a39cff",
+                            "title": "Ctrl+s - Pane",
+                            "content": "Ctrl+s - Pane\nSave the current pane command.\n\nif (token == \"<C-s>\")\n{\n    paneCommandApply();\n    return true;\n}",
+                            "children": [],
+                            "expanded": false
+                          },
+                          {
+                            "id": "c83356a0",
+                            "title": "Enter - Pane",
+                            "content": "Enter - Pane\n\nif (token == \"<CR>\" || token == \"Enter\")\n{\n    newlinePaneCommand();\n    return true;\n}",
+                            "children": [],
+                            "expanded": false
+                          },
+                          {
+                            "id": "07a66cc7",
+                            "title": "Backspace - Pane",
+                            "content": "Backspace - Pane\n\nif (token == \"<BS>\" || raw == \"\\x7F\")\n{\n    backspacePaneCommand();\n    return true;\n}",
+                            "children": [],
+                            "expanded": false
+                          },
+                          {
+                            "id": "59035686",
+                            "title": "Space - Pane",
+                            "content": "Space - Pane\n\nif (raw.size() == 1 && static_cast<unsigned char>(raw[0]) >= 0x20)\n{\n    appendPaneCommandChar(raw[0]);\n    return true;\n}",
+                            "children": [],
+                            "expanded": false
+                          }
+                        ],
+                        "expanded": false
+                      },
+                      {
+                        "id": "fd2520dc",
+                        "title": "Layouts List Keys",
+                        "content": "Layouts List Keys",
+                        "children": [
+                          {
+                            "id": "06465705",
+                            "title": "Up - Layouts",
+                            "content": "Up - Layouts\n\nif (token == \"<Up>\")\n{\n    layoutListPrevious();\n    return true;\n}",
+                            "children": [],
+                            "expanded": false
+                          },
+                          {
+                            "id": "da06c7a1",
+                            "title": "Down - Layouts",
+                            "content": "Down - Layouts\n\nif (token == \"<Down>\")\n{\n    layoutListNext();\n    return true;\n}",
+                            "children": [],
+                            "expanded": false
+                          },
+                          {
+                            "id": "92413b7e",
+                            "title": "Backspace - Layouts",
+                            "content": "Backspace - Layouts\n\nif (token == \"<BS>\" || raw == \"\\x7F\")\n{\n    backspaceLayoutFilter();\n    return true;\n}",
+                            "children": [],
+                            "expanded": false
+                          },
+                          {
+                            "id": "a99369df",
+                            "title": "Escape - Layouts",
+                            "content": "Escape - Layouts\n\nif (token == \"<Esc>\")\n{\n    if (layout_filtering_) clearLayoutFilter();\n    else layoutListCancel();\n    return true;\n}",
+                            "children": [],
+                            "expanded": false
+                          },
+                          {
+                            "id": "f065ae3a",
+                            "title": "Layouts - Filtered Keys",
+                            "content": "Layouts - Filtered Keys",
+                            "children": [
+                              {
+                                "id": "2ed1fb87",
+                                "title": "Enter - Filtered Layouts",
+                                "content": "Enter - Filtered Layouts\n\nif (token == \"<CR>\" || token == \"Enter\")\n{\n    layoutListApply();\n    return true;\n}",
+                                "children": [],
+                                "expanded": false
+                              },
+                              {
+                                "id": "52d839e1",
+                                "title": "D - Layouts",
+                                "content": "D - Layouts\n\nif (token == \"D\")\n{\n    layoutListDelete();\n    return true;\n}",
+                                "children": [],
+                                "expanded": false
+                              },
+                              {
+                                "id": "1ff933f2",
+                                "title": "Space - Filtered Layouts",
+                                "content": "Space - Filtered Layouts\n\nif (raw.size() == 1 && static_cast<unsigned char>(raw[0]) >= 0x20)\n{\n    appendLayoutFilter(raw[0]);\n    return true;\n}",
+                                "children": [],
+                                "expanded": false
+                              }
+                            ],
+                            "expanded": false
+                          },
+                          {
+                            "id": "ae57cb0d",
+                            "title": "k - Layouts",
+                            "content": "k - Layouts\n\nif (token == \"k\")\n{\n    layoutListPrevious();\n    return true;\n}",
+                            "children": [],
+                            "expanded": false
+                          },
+                          {
+                            "id": "48ce8346",
+                            "title": "j - Layouts",
+                            "content": "j - Layouts\n\nif (token == \"j\")\n{\n    layoutListNext();\n    return true;\n}",
+                            "children": [],
+                            "expanded": false
+                          },
+                          {
+                            "id": "61337f73",
+                            "title": "Enter - Layouts",
+                            "content": "Enter - Layouts\n\nif (token == \"<CR>\" || token == \"Enter\")\n{\n    layoutListApply();\n    return true;\n}",
+                            "children": [],
+                            "expanded": false
+                          },
+                          {
+                            "id": "1075b841",
+                            "title": "D - Layouts",
+                            "content": "D - Layouts\n\nif (token == \"D\")\n{\n    layoutListDelete();\n    return true;\n}",
+                            "children": [],
+                            "expanded": false
+                          },
+                          {
+                            "id": "fffa6c59",
+                            "title": "q - Layouts",
+                            "content": "q - Layouts\n\nif (token == \"q\")\n{\n    layoutListCancel();\n    return true;\n}",
+                            "children": [],
+                            "expanded": false
+                          },
+                          {
+                            "id": "32be0d17",
+                            "title": "/ - Layouts",
+                            "content": "/ - Layouts\n\nif (token == \"/\")\n{\n    layout_filtering_ = true;\n    layout_filter_.clear();\n    layout_index_ = 0;\n    refresh();\n    return true;\n}",
+                            "children": [],
+                            "expanded": false
+                          },
+                          {
+                            "id": "85fc9c3a",
+                            "title": "Space - Layouts",
+                            "content": "Space - Layouts\n\nif (raw.size() == 1 && static_cast<unsigned char>(raw[0]) >= 0x20)\n{\n    appendLayoutFilter(raw[0]);\n    return true;\n}",
+                            "children": [],
+                            "expanded": false
+                          }
+                        ],
+                        "expanded": false
+                      },
+                      {
+                        "id": "c1170ae1",
+                        "title": "Help Keys",
+                        "content": "Help Keys",
+                        "children": [
+                          {
+                            "id": "d02a7024",
+                            "title": "Help Detail Keys",
+                            "content": "Help Detail Keys",
+                            "children": [
+                              {
+                                "id": "f4f7737b",
+                                "title": "Escape - Detailed Help",
+                                "content": "Escape - Detailed Help\n\nif (token == \"<Esc>\" || token == \"<CR>\")\n{\n    helpCloseDetail();\n    return true;\n}",
+                                "children": [],
+                                "expanded": false
+                              },
+                              {
+                                "id": "39ef3d5c",
+                                "title": "Up - Detailed Help",
+                                "content": "Up - Detailed Help\n\nif (token == \"<Up>\" || token == \"<C-u>\")\n{\n    helpScroll(-1);\n    return true;\n}",
+                                "children": [],
+                                "expanded": false
+                              },
+                              {
+                                "id": "a3223ca1",
+                                "title": "Down - Detailed Help",
+                                "content": "Down - Detailed Help\n\nif (token == \"<Down>\" || token == \"<C-d>\")\n{\n    helpScroll(1);\n    return true;\n}",
+                                "children": [],
+                                "expanded": false
+                              }
+                            ],
+                            "expanded": false
+                          },
+                          {
+                            "id": "72c0ffca",
+                            "title": "Up - Help",
+                            "content": "Up - Help\n\nif (token == \"<Up>\")\n{\n    helpMove(-1);\n    return true;\n}",
+                            "children": [],
+                            "expanded": false
+                          },
+                          {
+                            "id": "7851b60e",
+                            "title": "Down - Help",
+                            "content": "Down - Help\n\nif (token == \"<Down>\")\n{\n    helpMove(1);\n    return true;\n}",
+                            "children": [],
+                            "expanded": false
+                          },
+                          {
+                            "id": "e89f8545",
+                            "title": "Control+u - Help",
+                            "content": "Control+u - Help\n\nif (token == \"<C-u>\")\n{\n    helpScroll(-1);\n    return true;\n}",
+                            "children": [],
+                            "expanded": false
+                          },
+                          {
+                            "id": "c1905334",
+                            "title": "Control+d - Help",
+                            "content": "Control+d - Help\n\nif (token == \"<C-d>\")\n{\n    helpScroll(1);\n    return true;\n}",
+                            "children": [],
+                            "expanded": false
+                          },
+                          {
+                            "id": "34c3d902",
+                            "title": "Backspace - Help",
+                            "content": "Backspace - Help\n\nif (token == \"<BS>\" || raw == \"\\x7F\")\n{\n    backspaceHelpFilter();\n    return true;\n}",
+                            "children": [],
+                            "expanded": false
+                          },
+                          {
+                            "id": "9d9e0da6",
+                            "title": "Escape - Help",
+                            "content": "Escape - Help\n\nif (token == \"<Esc>\")\n{\n    if (help_filtering_)\n    {\n        help_filtering_ = false;\n        help_filter_.clear();\n        help_offset_ = 0;\n        help_selected_ = 0;\n        refresh();\n    }\n    else\n    {\n        closeOverlay();\n    }\n    return true;\n}",
+                            "children": [],
+                            "expanded": false
+                          },
+                          {
+                            "id": "60789c43",
+                            "title": "Return - Help",
+                            "content": "Return - Help\n\nif (token == \"<CR>\")\n{\n    helpOpenDetail();\n    return true;\n}",
+                            "children": [],
+                            "expanded": false
+                          },
+                          {
+                            "id": "e9b7a7b6",
+                            "title": "/ - Help",
+                            "content": "/ - Help\n\nif (token == \"/\" && !help_filtering_)\n{\n    help_filtering_ = true;\n    help_filter_.clear();\n    help_offset_ = 0;\n    help_selected_ = 0;\n    refresh();\n    return true;\n}",
+                            "children": [],
+                            "expanded": false
+                          },
+                          {
+                            "id": "beab27f4",
+                            "title": "Space - Help",
+                            "content": "Space - Help\n\nif (raw.size() == 1 && static_cast<unsigned char>(raw[0]) >= 0x20)\n{\n    appendHelpFilter(raw[0]);\n    return true;\n}",
+                            "children": [],
+                            "expanded": false
+                          }
+                        ],
+                        "expanded": false
+                      },
+                      {
+                        "id": "af0557be",
+                        "title": "Escape / q - Tabs",
+                        "content": "Escape / q - Tabs\n\nif (overlay_ == Overlay::Tabs) {\n    if (token == \"<Esc>\" || token == \"q\")\n    {\n        closeOverlay();\n        return true;\n    }\n\n    if (token.size() == 1 && std::isdigit(static_cast<unsigned char>(token[0])))\n    {\n        selectTab(token[0] - '0');\n        closeOverlay();\n        return true;\n    }\n\n    return true;\n}",
+                        "children": [],
+                        "expanded": false
+                      },
+                      {
+                        "id": "e095cc19",
+                        "title": "Themes Keys",
+                        "content": "Themes Keys",
+                        "children": [
+                          {
+                            "id": "d98654b8",
+                            "title": "Escape - Themes",
+                            "content": "Escape - Themes\n\nif (token == \"<Esc>\" || token == \"q\" || (token == \"?\" && !help_filtering_))\n{\n    themeCancel();\n    return true;\n}",
+                            "children": [],
+                            "expanded": false
+                          },
+                          {
+                            "id": "9cecf50c",
+                            "title": "Up - Themes",
+                            "content": "Up - Themes\n\nif (token == \"<Up>\" || token == \"k\")\n{\n    themePrevious();\n    return true;\n}",
+                            "children": [],
+                            "expanded": false
+                          },
+                          {
+                            "id": "e13ef412",
+                            "title": "Down - Themes",
+                            "content": "Down - Themes\n\nif (token == \"<Down>\" || token == \"j\")\n{\n    themeNext();\n    return true;\n}",
+                            "children": [],
+                            "expanded": false
+                          },
+                          {
+                            "id": "8436d555",
+                            "title": "Return - Themes",
+                            "content": "Return - Themes\n\nif (token == \"<CR>\" || token == \"Enter\")\n{\n    themeApply();\n    return true;\n}",
+                            "children": [],
+                            "expanded": false
+                          }
+                        ],
+                        "expanded": false
+                      },
+                      {
+                        "id": "156443d1",
+                        "title": "Multiple Key Timers",
+                        "content": "Multiple Key Timers\n\nconst auto now = std::chrono::steady_clock::now();\n\nif (!pending_.empty() && now - pending_time_ > std::chrono::milliseconds(1200))\n{\n    clearPending();\n}\n\nif (!pending_.empty())\n{\n    const std::string sequence = pending_ + token;\n\n    if (const Binding* sequenceBinding = config_.findBinding(mode_, sequence))\n    {\n        clearPending();\n        runCommand(sequenceBinding->command.action,\n        sequenceBinding->command.args);\n        return true;\n    }\n\n    if (config_.hasPrefix(mode_, sequence))\n    {\n        pending_ = sequence;\n        pending_time_ = now;\n        refresh();\n        return true;\n    }\n\n    clearPending();\n}\n\nconst Binding* binding = config_.findBinding(mode_, token);\n\nif (binding != nullptr)\n{\n    clearPending();\n    runCommand(binding->command.action, binding->command.args);\n    return true;\n}",
+                        "children": [],
+                        "expanded": false
+                      },
+                      {
+                        "id": "8b6761e0",
+                        "title": "Insert Keys",
+                        "content": "Insert Keys\n\nif (mode_ == Mode::Insert)\n{\n    clearPending();\n    if (auto pane = workspace_.focusedPane())\n    {\n        pane->write(token == \"<CR>\" ? \"\\r\" : raw);\n    }\n    return true;\n}",
+                        "children": [],
+                        "expanded": false
+                      },
+                      {
+                        "id": "3f92ea3e",
+                        "title": "Key Bindings Wrap Up",
+                        "content": "Key Bindings Wrap Up\n\nconst std::string sequence = token;\nbinding = config_.findBinding(mode_, sequence);\n\nif (binding != nullptr) {\n    clearPending();\n    runCommand(binding->command.action, binding->command.args);\n    return true;\n}\n\nif (config_.hasPrefix(mode_, sequence))\n{\n    pending_ = sequence;\n    pending_time_ = now;\n    refresh();\n    return true;\n}\n\nclearPending();\nstatusMessage(\"unbound key: \" + sequence);",
+                        "children": [],
+                        "expanded": false
+                      }
+                    ],
                     "expanded": false
                   }
                 ],
@@ -1524,26 +1967,26 @@
                 "expanded": false
               },
               {
-                "id": "b8f1c5e2",
+                "id": "450bffa1",
                 "title": "Focus Handling",
                 "content": "Focus Handling",
                 "children": [
                   {
-                    "id": "61337f73",
+                    "id": "4578c2ca",
                     "title": "Directional Pane Focus",
                     "content": "Directional Pane Focus\n\nSignature: void App::focusDirection(int dx, int dy)\nMethod: focusDirection\nReturns: void App\nParameters:\n    dx int\n    dy int\nCalls:\n    [focusNextPane]_Focus Next Pane_\n    [focusedPane]_Focus Pane_\n    [rectFor]_Rect For_\n    [refresh]_Refresh_\n    [setFocus]_Set Focus_\nCalled By:\n    [The Action Registry]_The Action Registry_",
                     "children": [],
                     "expanded": false
                   },
                   {
-                    "id": "1075b841",
+                    "id": "99f9d8dd",
                     "title": "Focus Next Pane",
                     "content": "Focus Next Pane\n\nSignature: void App::focusNext()\nMethod: focusNext\nReturns: void App\nCalls:\n    [focusNextPane]_Focus Next Pane_\n    [refresh]_Refresh_\nCalled By:\n    [The Action Registry]_The Action Registry_",
                     "children": [],
                     "expanded": false
                   },
                   {
-                    "id": "fffa6c59",
+                    "id": "06ec652e",
                     "title": "Focus Previous Pane",
                     "content": "Focus Previous Pane\n\nSignature: void App::focusPrevious()\nMethod: focusPrevious\nReturns: void App\nCalls:\n    [focusPreviousPane]_Focus Previous Pane_\n    [refresh]_Refresh_\nCalled By:\n    [The Action Registry]_The Action Registry_",
                     "children": [],
@@ -1553,68 +1996,68 @@
                 "expanded": false
               },
               {
-                "id": "a3223ca1",
+                "id": "3429a1d5",
                 "title": "Help Dialog",
                 "content": "Help Dialog",
                 "children": [
                   {
-                    "id": "34c3d902",
+                    "id": "c1dbcbe9",
                     "title": "Close Extended Help",
-                    "content": "Close Extended Help\n\nSignature: void App::helpCloseDetail()\nMethod: helpCloseDetail\nReturns: void App\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [handleKey]_Handle the Key Combination_",
+                    "content": "Close Extended Help\n\nSignature: void App::helpCloseDetail()\nMethod: helpCloseDetail\nReturns: void App\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [Escape - Detailed Help]_Escape - Detailed Help_",
                     "children": [],
                     "expanded": false
                   },
                   {
-                    "id": "72c0ffca",
+                    "id": "e9c1df68",
                     "title": "Close the Overlay",
-                    "content": "Close the Overlay\n\nSignature: void App::closeOverlay()\nMethod: closeOverlay\nReturns: void App\nCalls:\n    [clearPending]_Clear Pending_\n    [refresh]_Refresh_\nCalled By:\n    [handleKey]_Handle the Key Combination_\n    [toggleHelp]_Toggle Help_",
+                    "content": "Close the Overlay\n\nSignature: void App::closeOverlay()\nMethod: closeOverlay\nReturns: void App\nCalls:\n    [clearPending]_Clear Pending_\n    [refresh]_Refresh_\nCalled By:\n    [Escape - Help]_Escape - Help_\n    [Escape / q - Tabs]_Escape / q - Tabs_\n    [toggleHelp]_Toggle Help_",
                     "children": [],
                     "expanded": false
                   },
                   {
-                    "id": "e9b7a7b6",
+                    "id": "2ba2556c",
                     "title": "Help Entries",
                     "content": "Help Entries\n\nSignature: std::vector<HelpEntry> App::helpEntries() const\nMethod: helpEntries\nReturns: std::vector<HelpEntry> App\nQualifiers: const\nCalls:\n    [containsInsensitive]_Case Insensitive Contains_\n    [listBindings]_List the Bindings_\n    [modeName]_Mode Name_\nCalled By:\n    [drawHelp]_Draw Help_\n    [helpMove]_Move the Help Selection_\n    [helpOpenDetail]_Open Extended Help_\n    [helpScroll]_Scroll Help Dialog_",
                     "children": [],
                     "expanded": false
                   },
                   {
-                    "id": "60789c43",
+                    "id": "d3e612cb",
                     "title": "Help Filter: Remove Character",
-                    "content": "Help Filter: Remove Character\n\nSignature: void App::backspaceHelpFilter()\nMethod: backspaceHelpFilter\nReturns: void App\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [handleKey]_Handle the Key Combination_",
+                    "content": "Help Filter: Remove Character\n\nSignature: void App::backspaceHelpFilter()\nMethod: backspaceHelpFilter\nReturns: void App\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [Backspace - Help]_Backspace - Help_",
                     "children": [],
                     "expanded": false
                   },
                   {
-                    "id": "9d9e0da6",
+                    "id": "9f23a2f2",
                     "title": "Help Filter: Type Character",
-                    "content": "Help Filter: Type Character\n\nSignature: void App::appendHelpFilter(char character)\nMethod: appendHelpFilter\nReturns: void App\nParameters:\n    character char\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [handleKey]_Handle the Key Combination_",
+                    "content": "Help Filter: Type Character\n\nSignature: void App::appendHelpFilter(char character)\nMethod: appendHelpFilter\nReturns: void App\nParameters:\n    character char\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [Space - Help]_Space - Help_",
                     "children": [],
                     "expanded": false
                   },
                   {
-                    "id": "e89f8545",
+                    "id": "7d513991",
                     "title": "Move the Help Selection",
-                    "content": "Move the Help Selection\n\nMoves the highlighted binding one row at a time and scrolls the\nlist so the selection stays visible.\n\nSignature: void App::helpMove(int delta)\nMethod: helpMove\nReturns: void App\nParameters:\n    delta int\nCalls:\n    [helpEntries]_Help Entries_\n    [refresh]_Refresh_\nCalled By:\n    [handleKey]_Handle the Key Combination_",
+                    "content": "Move the Help Selection\n\nMoves the highlighted binding one row at a time and scrolls the\nlist so the selection stays visible.\n\nSignature: void App::helpMove(int delta)\nMethod: helpMove\nReturns: void App\nParameters:\n    delta int\nCalls:\n    [helpEntries]_Help Entries_\n    [refresh]_Refresh_\nCalled By:\n    [Down - Help]_Down - Help_\n    [Up - Help]_Up - Help_",
                     "children": [],
                     "expanded": false
                   },
                   {
-                    "id": "c1905334",
+                    "id": "e263b72d",
                     "title": "Open Extended Help",
-                    "content": "Open Extended Help\n\nLooks for <mode>_<key>.txt in the config help directory and shows\nit. Keys that use angle brackets are also tried with the brackets\nstripped (for example <C-b>p becomes C-bp).\n\nSignature: void App::helpOpenDetail()\nMethod: helpOpenDetail\nReturns: void App\nCalls:\n    [helpEntries]_Help Entries_\n    [helpModeToken]_Help Mode Token_\n    [refresh]_Refresh_\n    [sanitizeHelpKey]_Sanitize Help Key_\n    [statusMessage]_Status Message_\n    [statusMessage]_Status Message String_\n    [wrapHelpLines]_Wrap Help Lines_\nCalled By:\n    [handleKey]_Handle the Key Combination_",
+                    "content": "Open Extended Help\n\nLooks for <mode>_<key>.txt in the config help directory and shows\nit. Keys that use angle brackets are also tried with the brackets\nstripped (for example <C-b>p becomes C-bp).\n\nSignature: void App::helpOpenDetail()\nMethod: helpOpenDetail\nReturns: void App\nCalls:\n    [helpEntries]_Help Entries_\n    [helpModeToken]_Help Mode Token_\n    [refresh]_Refresh_\n    [sanitizeHelpKey]_Sanitize Help Key_\n    [statusMessage]_Status Message_\n    [statusMessage]_Status Message String_\n    [wrapHelpLines]_Wrap Help Lines_\nCalled By:\n    [Return - Help]_Return - Help_",
                     "children": [],
                     "expanded": false
                   },
                   {
-                    "id": "7851b60e",
+                    "id": "3cb37b7c",
                     "title": "Scroll Help Dialog",
-                    "content": "Scroll Help Dialog\n\nIn the binding list this pages through entries. When extended help\nis open it pages through the wrapped help text instead.\n\nSignature: void App::helpScroll(int delta)\nMethod: helpScroll\nReturns: void App\nParameters:\n    delta int\nCalls:\n    [helpEntries]_Help Entries_\n    [refresh]_Refresh_\nCalled By:\n    [handleKey]_Handle the Key Combination_",
+                    "content": "Scroll Help Dialog\n\nIn the binding list this pages through entries. When extended help\nis open it pages through the wrapped help text instead.\n\nSignature: void App::helpScroll(int delta)\nMethod: helpScroll\nReturns: void App\nParameters:\n    delta int\nCalls:\n    [helpEntries]_Help Entries_\n    [refresh]_Refresh_\nCalled By:\n    [Control+d - Help]_Control+d - Help_\n    [Control+u - Help]_Control+u - Help_\n    [Down - Detailed Help]_Down - Detailed Help_\n    [Up - Detailed Help]_Up - Detailed Help_",
                     "children": [],
                     "expanded": false
                   },
                   {
-                    "id": "690aca4a",
+                    "id": "52a77984",
                     "title": "Toggle Help",
                     "content": "Toggle Help\n\nSignature: void App::toggleHelp()\nMethod: toggleHelp\nReturns: void App\nCalls:\n    [clearPending]_Clear Pending_\n    [closeOverlay]_Close the Overlay_\n    [refresh]_Refresh_\nCalled By:\n    [The Action Registry]_The Action Registry_",
                     "children": [],
@@ -1624,33 +2067,33 @@
                 "expanded": false
               },
               {
-                "id": "bd0c4871",
+                "id": "0b0f6b4c",
                 "title": "Mode Switching",
                 "content": "Mode Switching",
                 "children": [
                   {
-                    "id": "38cb60a3",
+                    "id": "6b1fda74",
                     "title": "Enter Normal Mode",
                     "content": "Enter Normal Mode\n\nSignature: void App::enterNormal(bool home, bool end)\nMethod: enterNormal\nReturns: void App\nParameters:\n    home bool\n    end  bool\nCalls:\n    [focusedPane]_Focus Pane_\n    [setMode]_Set the Mode_\n    [write]_Write_\nCalled By:\n    [The Action Registry]_The Action Registry_",
                     "children": [],
                     "expanded": false
                   },
                   {
-                    "id": "ab169938",
+                    "id": "14636069",
                     "title": "Enter Visual Mode",
                     "content": "Enter Visual Mode\n\nSignature: void App::enterVisual()\nMethod: enterVisual\nReturns: void App\nCalls:\n    [clearSelection]_Clear Selection_\n    [focusedPane]_Focus Pane_\n    [setMode]_Set the Mode_\nCalled By:\n    [The Action Registry]_The Action Registry_",
                     "children": [],
                     "expanded": false
                   },
                   {
-                    "id": "2d6e9ec6",
+                    "id": "0f42a558",
                     "title": "Exit Visual Mode",
                     "content": "Exit Visual Mode\n\nSignature: void App::exitVisual()\nMethod: exitVisual\nReturns: void App\nCalls:\n    [clearSelection]_Clear Selection_\n    [focusedPane]_Focus Pane_\n    [refresh]_Refresh_\n    [setMode]_Set the Mode_\nCalled By:\n    [The Action Registry]_The Action Registry_",
                     "children": [],
                     "expanded": false
                   },
                   {
-                    "id": "97a496cb",
+                    "id": "d72de8a7",
                     "title": "Set the Mode",
                     "content": "Set the Mode\n\nSignature: void App::setMode(Mode mode)\nMethod: setMode\nReturns: void App\nParameters:\n    mode Mode\nCalls:\n    [clearPending]_Clear Pending_\n    [clearSelection]_Clear Selection_\n    [focusedPane]_Focus Pane_\n    [refresh]_Refresh_\n    [scrollToBottom]_Scroll To Bottom_\nCalled By:\n    [enterNormal]_Enter Normal Mode_\n    [enterVisual]_Enter Visual Mode_\n    [exitVisual]_Exit Visual Mode_\n    [handleMouse]_Handle the Mouse_\n    [The Action Registry]_The Action Registry_\n    [yank]_Yank_",
                     "children": [],
@@ -1660,110 +2103,110 @@
                 "expanded": false
               },
               {
-                "id": "13088909",
+                "id": "970d8826",
                 "title": "Pane Handling",
                 "content": "Pane Handling",
                 "children": [
                   {
-                    "id": "08a39cff",
+                    "id": "e8820d04",
                     "title": "Close Current Pane",
                     "content": "Close Current Pane\n\nSignature: void App::closePane()\nMethod: closePane\nReturns: void App\nCalls:\n    [focusedPane]_Focus Pane_\n    [refresh]_Refresh_\nCalled By:\n    [closePane]_Close Current Pane_\n    [The Action Registry]_The Action Registry_",
                     "children": [],
                     "expanded": false
                   },
                   {
-                    "id": "a99369df",
+                    "id": "f2f1c130",
                     "title": "Close the Clock",
-                    "content": "Close the Clock\n\nSignature: void App::closeClock()\nMethod: closeClock\nReturns: void App\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [handleKey]_Handle the Key Combination_\n    [toggleClock]_Toggle the Clock_",
+                    "content": "Close the Clock\n\nSignature: void App::closeClock()\nMethod: closeClock\nReturns: void App\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [Exit the Clock (q)]_Exit the Clock (q)_\n    [toggleClock]_Toggle the Clock_",
                     "children": [],
                     "expanded": false
                   },
                   {
-                    "id": "da06c7a1",
+                    "id": "1bab66f4",
                     "title": "Deprecated: Toggle Resize Mode",
                     "content": "Deprecated: Toggle Resize Mode\n\nSignature: void App::toggleResizeMode()\nMethod: toggleResizeMode\nReturns: void App\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [The Action Registry]_The Action Registry_",
                     "children": [],
                     "expanded": false
                   },
                   {
-                    "id": "07a66cc7",
+                    "id": "1f290fcd",
                     "title": "Equal Size All Panes",
-                    "content": "Equal Size All Panes\n\nSignature: void App::resizeEqual()\nMethod: resizeEqual\nReturns: void App\nCalls:\n    [forEachSplit]_For Each Split_\n    [refresh]_Refresh_\nCalled By:\n    [handleKey]_Handle the Key Combination_\n    [The Action Registry]_The Action Registry_",
+                    "content": "Equal Size All Panes\n\nSignature: void App::resizeEqual()\nMethod: resizeEqual\nReturns: void App\nCalls:\n    [forEachSplit]_For Each Split_\n    [refresh]_Refresh_\nCalled By:\n    [handleKey]_HandleKey_\n    [The Action Registry]_The Action Registry_",
                     "children": [],
                     "expanded": false
                   },
                   {
-                    "id": "bdad1937",
+                    "id": "5d26bfc1",
                     "title": "Move Navigation",
                     "content": "Move Navigation\n\nSignature: void App::moveNavigation(int dx, int dy)\nMethod: moveNavigation\nReturns: void App\nParameters:\n    dx int\n    dy int\nCalls:\n    [focusedPane]_Focus Pane_\n    [refresh]_Refresh_\nCalled By:\n    [Feed]_Feed_\n    [moveNavigation]_Move Navigation_\n    [The Action Registry]_The Action Registry_",
                     "children": [],
                     "expanded": false
                   },
                   {
-                    "id": "34863b28",
+                    "id": "27dcbfb1",
                     "title": "Move Navigation Edge",
                     "content": "Move Navigation Edge\n\nSignature: void App::moveNavigationEdge(bool top, bool line)\nMethod: moveNavigationEdge\nReturns: void App\nParameters:\n    top  bool\n    line bool\nCalls:\n    [focusedPane]_Focus Pane_\n    [refresh]_Refresh_\n    [setNavigation]_Set Navigation_\n    [visibleStart]_Visible Start_\nCalled By:\n    [The Action Registry]_The Action Registry_",
                     "children": [],
                     "expanded": false
                   },
                   {
-                    "id": "c83356a0",
+                    "id": "594bd3a9",
                     "title": "Resize Focused Pane",
-                    "content": "Resize Focused Pane\n\nSignature: void App::resizeFocused(int dx, int dy, int amount)\nMethod: resizeFocused\nReturns: void App\nParameters:\n    dx     int\n    dy     int\n    amount int\nCalls:\n    [findResizeSplit]_Find Resize Split_\n    [focusedPane]_Focus Pane_\n    [refresh]_Refresh_\nCalled By:\n    [handleKey]_Handle the Key Combination_\n    [The Action Registry]_The Action Registry_",
+                    "content": "Resize Focused Pane\n\nSignature: void App::resizeFocused(int dx, int dy, int amount)\nMethod: resizeFocused\nReturns: void App\nParameters:\n    dx     int\n    dy     int\n    amount int\nCalls:\n    [findResizeSplit]_Find Resize Split_\n    [focusedPane]_Focus Pane_\n    [refresh]_Refresh_\nCalled By:\n    [handleKey]_HandleKey_\n    [The Action Registry]_The Action Registry_",
                     "children": [],
                     "expanded": false
                   },
                   {
-                    "id": "59035686",
+                    "id": "ccda57aa",
                     "title": "Scroll Pane",
                     "content": "Scroll Pane\n\nSignature: void App::scroll(int delta)\nMethod: scroll\nReturns: void App\nParameters:\n    delta int\nCalls:\n    [focusedPane]_Focus Pane_\n    [refresh]_Refresh_\n    [scrollBy]_Scroll By_\nCalled By:\n    [handleMouse]_Handle the Mouse_\n    [The Action Registry]_The Action Registry_",
                     "children": [],
                     "expanded": false
                   },
                   {
-                    "id": "9d48f35b",
+                    "id": "9c1802de",
                     "title": "Scroll To Edge",
                     "content": "Scroll To Edge\n\nSignature: void App::scrollToEdge(bool top)\nMethod: scrollToEdge\nReturns: void App\nParameters:\n    top bool\nCalls:\n    [focusedPane]_Focus Pane_\n    [refresh]_Refresh_\n    [scrollToBottom]_Scroll To Bottom_\n    [scrollToTop]_Scroll To Top_\nCalled By:\n    [The Action Registry]_The Action Registry_",
                     "children": [],
                     "expanded": false
                   },
                   {
-                    "id": "3a9eca2f",
+                    "id": "5e66b82b",
                     "title": "Select Here",
                     "content": "Select Here\n\nSignature: void App::selectHere()\nMethod: selectHere\nReturns: void App\nCalls:\n    [focusedPane]_Focus Pane_\n    [refresh]_Refresh_\n    [setAnchor]_Set Anchor_\nCalled By:\n    [The Action Registry]_The Action Registry_",
                     "children": [],
                     "expanded": false
                   },
                   {
-                    "id": "ae57cb0d",
+                    "id": "f657b7c0",
                     "title": "Send Keys",
                     "content": "Send Keys\n\nSignature: void App::sendKeys(const std::string& data)\nMethod: sendKeys\nReturns: void App\nParameters:\n    data const std::string&\nCalls:\n    [focusedPane]_Focus Pane_\n    [unescapeKeys]_Unescape Keys_\n    [write]_Write_\nCalled By:\n    [paste]_Paste_\n    [The Action Registry]_The Action Registry_",
                     "children": [],
                     "expanded": false
                   },
                   {
-                    "id": "e7cd0a56",
+                    "id": "4a24e449",
                     "title": "Split Current Pane",
                     "content": "Split Current Pane\n\nSignature: void App::splitFocused(bool vertical)\nMethod: splitFocused\nReturns: void App\nParameters:\n    vertical bool\nCalls:\n    [focusedPane]_Focus Pane_\n    [refresh]_Refresh_\nCalled By:\n    [splitFocused]_Split Current Pane_\n    [The Action Registry]_The Action Registry_",
                     "children": [],
                     "expanded": false
                   },
                   {
-                    "id": "f065ae3a",
+                    "id": "eecd5ec1",
                     "title": "Split Window",
                     "content": "Split Window\n\nSignature: void App::splitWindow(bool vertical)\nMethod: splitWindow\nReturns: void App\nParameters:\n    vertical bool\nCalls:\n    [focusedPane]_Focus Pane_\n    [refresh]_Refresh_\nCalled By:\n    [splitWindow]_Split Window_\n    [The Action Registry]_The Action Registry_",
                     "children": [],
                     "expanded": false
                   },
                   {
-                    "id": "92413b7e",
+                    "id": "f139ae63",
                     "title": "Toggle the Clock",
                     "content": "Toggle the Clock\n\nSignature: void App::toggleClock()\nMethod: toggleClock\nReturns: void App\nCalls:\n    [closeClock]_Close the Clock_\n    [focusedPane]_Focus Pane_\n    [refresh]_Refresh_\nCalled By:\n    [The Action Registry]_The Action Registry_",
                     "children": [],
                     "expanded": false
                   },
                   {
-                    "id": "06465705",
+                    "id": "9aab655d",
                     "title": "Toggle Zoom",
                     "content": "Toggle Zoom\n\nSignature: void App::toggleZoom()\nMethod: toggleZoom\nReturns: void App\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [The Action Registry]_The Action Registry_",
                     "children": [],
@@ -1773,33 +2216,33 @@
                 "expanded": false
               },
               {
-                "id": "dfe5f8a9",
+                "id": "f55f046b",
                 "title": "Selection Handling",
                 "content": "Selection Handling",
                 "children": [
                   {
-                    "id": "f2c7725f",
+                    "id": "9f37c03e",
                     "title": "Emit Clipboard",
                     "content": "Emit Clipboard\n\nSignature: void App::emitClipboard(const std::string& text)\nMethod: emitClipboard\nReturns: void App\nParameters:\n    text const std::string&\nCalls:\n    [base64Encode]_Base 64 Encode_\n    [writeSystemClipboard]_Write System Clipboard_\nCalled By:\n    [yank]_Yank_",
                     "children": [],
                     "expanded": false
                   },
                   {
-                    "id": "d02a7024",
+                    "id": "a4002e55",
                     "title": "Paste",
                     "content": "Paste\n\nSignature: void App::paste()\nMethod: paste\nReturns: void App\nCalls:\n    [sendKeys]_Send Keys_\n    [statusMessage]_Status Message_\n    [statusMessage]_Status Message String_\nCalled By:\n    [The Action Registry]_The Action Registry_",
                     "children": [],
                     "expanded": false
                   },
                   {
-                    "id": "85fc9c3a",
+                    "id": "fd40cfd1",
                     "title": "Start Selection",
                     "content": "Start Selection\n\nSignature: void App::startSelection()\nMethod: startSelection\nReturns: void App\nCalls:\n    [focusedPane]_Focus Pane_\n    [refresh]_Refresh_\n    [setAnchor]_Set Anchor_\nCalled By:\n    [The Action Registry]_The Action Registry_",
                     "children": [],
                     "expanded": false
                   },
                   {
-                    "id": "caabb646",
+                    "id": "3e0a6451",
                     "title": "Yank",
                     "content": "Yank\n\nSignature: void App::yank(bool wholeLine)\nMethod: yank\nReturns: void App\nParameters:\n    wholeLine bool\nCalls:\n    [clearSelection]_Clear Selection_\n    [emitClipboard]_Emit Clipboard_\n    [focusedPane]_Focus Pane_\n    [selectedText]_Selected Text_\n    [setMode]_Set the Mode_\n    [statusMessage]_Status Message_\n    [statusMessage]_Status Message String_\nCalled By:\n    [The Action Registry]_The Action Registry_",
                     "children": [],
@@ -1809,45 +2252,45 @@
                 "expanded": false
               },
               {
-                "id": "e95b1af2",
+                "id": "d4a83738",
                 "title": "Tabs Handling",
                 "content": "Tabs Handling",
                 "children": [
                   {
-                    "id": "cdb9934c",
+                    "id": "da3326e2",
                     "title": "Renaming Tabs",
                     "content": "Renaming Tabs",
                     "children": [
                       {
-                        "id": "98ca6ab8",
+                        "id": "70da80c5",
                         "title": "Apply the Rename",
-                        "content": "Apply the Rename\n\nSignature: void App::renameTabApply()\nMethod: renameTabApply\nReturns: void App\nCalls:\n    [refresh]_Refresh_\n    [setTabName]_Set Tab Name_\nCalled By:\n    [handleKey]_Handle the Key Combination_",
+                        "content": "Apply the Rename\n\nSignature: void App::renameTabApply()\nMethod: renameTabApply\nReturns: void App\nCalls:\n    [refresh]_Refresh_\n    [setTabName]_Set Tab Name_\nCalled By:\n    [Return - Rename]_Return - Rename_",
                         "children": [],
                         "expanded": false
                       },
                       {
-                        "id": "16cbfd17",
+                        "id": "dfaf0551",
                         "title": "Cancel Rename",
-                        "content": "Cancel Rename\n\nSignature: void App::renameTabCancel()\nMethod: renameTabCancel\nReturns: void App\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [handleKey]_Handle the Key Combination_",
+                        "content": "Cancel Rename\n\nSignature: void App::renameTabCancel()\nMethod: renameTabCancel\nReturns: void App\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [Escape - Rename]_Escape - Rename_",
                         "children": [],
                         "expanded": false
                       },
                       {
-                        "id": "1216cbf2",
+                        "id": "0483df75",
                         "title": "Rename: Add Character",
-                        "content": "Rename: Add Character\n\nSignature: void App::appendRenameChar(char character)\nMethod: appendRenameChar\nReturns: void App\nParameters:\n    character char\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [handleKey]_Handle the Key Combination_",
+                        "content": "Rename: Add Character\n\nSignature: void App::appendRenameChar(char character)\nMethod: appendRenameChar\nReturns: void App\nParameters:\n    character char\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [Space - Rename]_Space - Rename_",
                         "children": [],
                         "expanded": false
                       },
                       {
-                        "id": "7cec662f",
+                        "id": "e60e5605",
                         "title": "Rename: Remove Character",
-                        "content": "Rename: Remove Character\n\nSignature: void App::backspaceRenameChar()\nMethod: backspaceRenameChar\nReturns: void App\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [handleKey]_Handle the Key Combination_",
+                        "content": "Rename: Remove Character\n\nSignature: void App::backspaceRenameChar()\nMethod: backspaceRenameChar\nReturns: void App\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [Backspace - Rename]_Backspace - Rename_",
                         "children": [],
                         "expanded": false
                       },
                       {
-                        "id": "e095cc19",
+                        "id": "35cc766b",
                         "title": "Show the Rename Dialog",
                         "content": "Show the Rename Dialog\n\nSignature: void App::startRenameTab()\nMethod: startRenameTab\nReturns: void App\nCalls:\n    [clearPending]_Clear Pending_\n    [refresh]_Refresh_\nCalled By:\n    [The Action Registry]_The Action Registry_",
                         "children": [],
@@ -1857,87 +2300,87 @@
                     "expanded": false
                   },
                   {
-                    "id": "ab3de0a3",
+                    "id": "c91b0498",
                     "title": "Saved Layouts",
                     "content": "Saved Layouts",
                     "children": [
                       {
-                        "id": "d02d7886",
+                        "id": "0570c948",
                         "title": "Apply the Layout Save",
-                        "content": "Apply the Layout Save\n\nSignature: void App::layoutSaveApply()\nMethod: layoutSaveApply\nReturns: void App\nCalls:\n    [save]_Save a Named Layout_\n    [snapshot]_Snapshot the Workspace_\n    [statusMessage]_Status Message_\n    [statusMessage]_Status Message String_\n    [trim]_Trim_\nCalled By:\n    [handleKey]_Handle the Key Combination_",
+                        "content": "Apply the Layout Save\n\nSignature: void App::layoutSaveApply()\nMethod: layoutSaveApply\nReturns: void App\nCalls:\n    [save]_Save a Named Layout_\n    [snapshot]_Snapshot the Workspace_\n    [statusMessage]_Status Message_\n    [statusMessage]_Status Message String_\n    [trim]_Trim_\nCalled By:\n    [Return - Save Layout]_Return - Save Layout_",
                         "children": [],
                         "expanded": false
                       },
                       {
-                        "id": "40e30b58",
+                        "id": "5a68b680",
                         "title": "Apply the Selected Layout",
-                        "content": "Apply the Selected Layout\n\nSignature: void App::layoutListApply()\nMethod: layoutListApply\nReturns: void App\nCalls:\n    [layoutListCancel]_Cancel the Layout List_\n    [filteredLayoutNames]_Filtered Layout Names_\n    [load]_Load a Named Layout_\n    [restore]_Restore a Workspace_\n    [snapshot]_Snapshot the Workspace_\n    [statusMessage]_Status Message_\n    [statusMessage]_Status Message String_\nCalled By:\n    [handleKey]_Handle the Key Combination_",
+                        "content": "Apply the Selected Layout\n\nSignature: void App::layoutListApply()\nMethod: layoutListApply\nReturns: void App\nCalls:\n    [layoutListCancel]_Cancel the Layout List_\n    [filteredLayoutNames]_Filtered Layout Names_\n    [load]_Load a Named Layout_\n    [restore]_Restore a Workspace_\n    [snapshot]_Snapshot the Workspace_\n    [statusMessage]_Status Message_\n    [statusMessage]_Status Message String_\nCalled By:\n    [Enter - Filtered Layouts]_Enter - Filtered Layouts_\n    [Enter - Layouts]_Enter - Layouts_",
                         "children": [],
                         "expanded": false
                       },
                       {
-                        "id": "1179d376",
+                        "id": "71347338",
                         "title": "Cancel the Layout List",
-                        "content": "Cancel the Layout List\n\nSignature: void App::layoutListCancel()\nMethod: layoutListCancel\nReturns: void App\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [layoutListApply]_Apply the Selected Layout_\n    [layoutListDelete]_Delete the Selected Layout_\n    [handleKey]_Handle the Key Combination_\n    [toggleLayoutList]_Show or Hide the Layout List_",
+                        "content": "Cancel the Layout List\n\nSignature: void App::layoutListCancel()\nMethod: layoutListCancel\nReturns: void App\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [layoutListApply]_Apply the Selected Layout_\n    [layoutListDelete]_Delete the Selected Layout_\n    [Escape - Layouts]_Escape - Layouts_\n    [q - Layouts]_q - Layouts_\n    [toggleLayoutList]_Show or Hide the Layout List_",
                         "children": [],
                         "expanded": false
                       },
                       {
-                        "id": "0b0f6b4c",
+                        "id": "83176942",
                         "title": "Cancel the Layout Save",
-                        "content": "Cancel the Layout Save\n\nSignature: void App::layoutSaveCancel()\nMethod: layoutSaveCancel\nReturns: void App\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [handleKey]_Handle the Key Combination_",
+                        "content": "Cancel the Layout Save\n\nSignature: void App::layoutSaveCancel()\nMethod: layoutSaveCancel\nReturns: void App\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [Escape - Save Layout]_Escape - Save Layout_",
                         "children": [],
                         "expanded": false
                       },
                       {
-                        "id": "8e5d7d03",
+                        "id": "7369c4a9",
                         "title": "Close Current Tab",
                         "content": "Close Current Tab\n\nSignature: void App::closeTab()\nMethod: closeTab\nReturns: void App\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [closeTab]_Close Current Tab_\n    [The Action Registry]_The Action Registry_",
                         "children": [],
                         "expanded": false
                       },
                       {
-                        "id": "4cb04640",
+                        "id": "9f1f09b4",
                         "title": "Create a New Tab",
                         "content": "Create a New Tab\n\nSignature: void App::newTab()\nMethod: newTab\nReturns: void App\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [newTab]_Create a New Tab_\n    [The Action Registry]_The Action Registry_",
                         "children": [],
                         "expanded": false
                       },
                       {
-                        "id": "970d8826",
+                        "id": "846d1c7b",
                         "title": "Delete the Selected Layout",
-                        "content": "Delete the Selected Layout\n\nSignature: void App::layoutListDelete()\nMethod: layoutListDelete\nReturns: void App\nCalls:\n    [layoutListCancel]_Cancel the Layout List_\n    [remove]_Delete a Named Layout_\n    [filteredLayoutNames]_Filtered Layout Names_\n    [list]_List Saved Layout Names_\n    [statusMessage]_Status Message_\n    [statusMessage]_Status Message String_\nCalled By:\n    [handleKey]_Handle the Key Combination_",
+                        "content": "Delete the Selected Layout\n\nSignature: void App::layoutListDelete()\nMethod: layoutListDelete\nReturns: void App\nCalls:\n    [layoutListCancel]_Cancel the Layout List_\n    [remove]_Delete a Named Layout_\n    [filteredLayoutNames]_Filtered Layout Names_\n    [list]_List Saved Layout Names_\n    [statusMessage]_Status Message_\n    [statusMessage]_Status Message String_\nCalled By:\n    [D - Layouts]_D - Layouts_",
                         "children": [],
                         "expanded": false
                       },
                       {
-                        "id": "0a719a6c",
+                        "id": "c2b36dcc",
                         "title": "Layout List Filter",
                         "content": "Layout List Filter",
                         "children": [
                           {
-                            "id": "594bd3a9",
+                            "id": "e812fffd",
                             "title": "Append to Layout List Filter",
-                            "content": "Append to Layout List Filter\n\nSignature: void App::appendLayoutFilter(char character)\nMethod: appendLayoutFilter\nReturns: void App\nParameters:\n    character char\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [handleKey]_Handle the Key Combination_",
+                            "content": "Append to Layout List Filter\n\nSignature: void App::appendLayoutFilter(char character)\nMethod: appendLayoutFilter\nReturns: void App\nParameters:\n    character char\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [Space - Filtered Layouts]_Space - Filtered Layouts_\n    [Space - Layouts]_Space - Layouts_",
                             "children": [],
                             "expanded": false
                           },
                           {
-                            "id": "1f290fcd",
+                            "id": "e48eb4fb",
                             "title": "Backspace Layout List Filter",
-                            "content": "Backspace Layout List Filter\n\nSignature: void App::backspaceLayoutFilter()\nMethod: backspaceLayoutFilter\nReturns: void App\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [handleKey]_Handle the Key Combination_",
+                            "content": "Backspace Layout List Filter\n\nSignature: void App::backspaceLayoutFilter()\nMethod: backspaceLayoutFilter\nReturns: void App\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [Backspace - Layouts]_Backspace - Layouts_",
                             "children": [],
                             "expanded": false
                           },
                           {
-                            "id": "ccda57aa",
+                            "id": "c71fbb03",
                             "title": "Clear Layout List Filter",
-                            "content": "Clear Layout List Filter\n\nSignature: void App::clearLayoutFilter()\nMethod: clearLayoutFilter\nReturns: void App\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [handleKey]_Handle the Key Combination_",
+                            "content": "Clear Layout List Filter\n\nSignature: void App::clearLayoutFilter()\nMethod: clearLayoutFilter\nReturns: void App\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [Escape - Layouts]_Escape - Layouts_",
                             "children": [],
                             "expanded": false
                           },
                           {
-                            "id": "9c1802de",
+                            "id": "b0febf25",
                             "title": "Filtered Layout Names",
                             "content": "Filtered Layout Names\n\nSignature: std::vector<std::string> App::filteredLayoutNames() const\nMethod: filteredLayoutNames\nReturns: std::vector<std::string> App\nQualifiers: const\nCalls:\n    [containsInsensitive]_Case Insensitive Contains_\nCalled By:\n    [layoutListApply]_Apply the Selected Layout_\n    [layoutListDelete]_Delete the Selected Layout_\n    [drawLayoutListOverlay]_Draw Layout List Overlay_\n    [layoutListNext]_Layout List: Move Down_\n    [layoutListPrevious]_Layout List: Move Up_",
                             "children": [],
@@ -1947,61 +2390,61 @@
                         "expanded": false
                       },
                       {
-                        "id": "4ea1bba7",
+                        "id": "c6f76d97",
                         "title": "Layout List: Move Down",
-                        "content": "Layout List: Move Down\n\nSignature: void App::layoutListNext()\nMethod: layoutListNext\nReturns: void App\nCalls:\n    [filteredLayoutNames]_Filtered Layout Names_\n    [refresh]_Refresh_\nCalled By:\n    [handleKey]_Handle the Key Combination_",
+                        "content": "Layout List: Move Down\n\nSignature: void App::layoutListNext()\nMethod: layoutListNext\nReturns: void App\nCalls:\n    [filteredLayoutNames]_Filtered Layout Names_\n    [refresh]_Refresh_\nCalled By:\n    [Down - Layouts]_Down - Layouts_\n    [j - Layouts]_j - Layouts_",
                         "children": [],
                         "expanded": false
                       },
                       {
-                        "id": "c6258fbe",
+                        "id": "2ed90846",
                         "title": "Layout List: Move Up",
-                        "content": "Layout List: Move Up\n\nSignature: void App::layoutListPrevious()\nMethod: layoutListPrevious\nReturns: void App\nCalls:\n    [filteredLayoutNames]_Filtered Layout Names_\n    [refresh]_Refresh_\nCalled By:\n    [handleKey]_Handle the Key Combination_",
+                        "content": "Layout List: Move Up\n\nSignature: void App::layoutListPrevious()\nMethod: layoutListPrevious\nReturns: void App\nCalls:\n    [filteredLayoutNames]_Filtered Layout Names_\n    [refresh]_Refresh_\nCalled By:\n    [k - Layouts]_k - Layouts_\n    [Up - Layouts]_Up - Layouts_",
                         "children": [],
                         "expanded": false
                       },
                       {
-                        "id": "3f92ea3e",
+                        "id": "e8ccc678",
                         "title": "Pane Startup Command",
                         "content": "Pane Startup Command",
                         "children": [
                           {
-                            "id": "e77973a6",
+                            "id": "1410a745",
                             "title": "Apply the Pane Command",
-                            "content": "Apply the Pane Command\n\nSignature: void App::paneCommandApply()\nMethod: paneCommandApply\nReturns: void App\nCalls:\n    [focusedPane]_Focus Pane_\n    [statusMessage]_Status Message_\n    [statusMessage]_Status Message String_\nCalled By:\n    [handleKey]_Handle the Key Combination_",
+                            "content": "Apply the Pane Command\n\nSignature: void App::paneCommandApply()\nMethod: paneCommandApply\nReturns: void App\nCalls:\n    [focusedPane]_Focus Pane_\n    [statusMessage]_Status Message_\n    [statusMessage]_Status Message String_\nCalled By:\n    [Ctrl+s - Pane]_Ctrl+s - Pane_",
                             "children": [],
                             "expanded": false
                           },
                           {
-                            "id": "6f4d9093",
+                            "id": "c1e9d541",
                             "title": "Cancel the Pane Command",
-                            "content": "Cancel the Pane Command\n\nSignature: void App::paneCommandCancel()\nMethod: paneCommandCancel\nReturns: void App\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [handleKey]_Handle the Key Combination_",
+                            "content": "Cancel the Pane Command\n\nSignature: void App::paneCommandCancel()\nMethod: paneCommandCancel\nReturns: void App\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [Escape - Pane]_Escape - Pane_",
                             "children": [],
                             "expanded": false
                           },
                           {
-                            "id": "e1114171",
+                            "id": "130eb757",
                             "title": "Pane Command: Add Character",
-                            "content": "Pane Command: Add Character\n\nSignature: void App::appendPaneCommandChar(char character)\nMethod: appendPaneCommandChar\nReturns: void App\nParameters:\n    character char\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [handleKey]_Handle the Key Combination_",
+                            "content": "Pane Command: Add Character\n\nSignature: void App::appendPaneCommandChar(char character)\nMethod: appendPaneCommandChar\nReturns: void App\nParameters:\n    character char\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [Space - Pane]_Space - Pane_",
                             "children": [],
                             "expanded": false
                           },
                           {
-                            "id": "6501cec3",
+                            "id": "39dcf3f3",
                             "title": "Pane Command: Add Newline",
-                            "content": "Pane Command: Add Newline\n\nSignature: void App::newlinePaneCommand()\nMethod: newlinePaneCommand\nReturns: void App\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [handleKey]_Handle the Key Combination_",
+                            "content": "Pane Command: Add Newline\n\nSignature: void App::newlinePaneCommand()\nMethod: newlinePaneCommand\nReturns: void App\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [Enter - Pane]_Enter - Pane_",
                             "children": [],
                             "expanded": false
                           },
                           {
-                            "id": "96d3e98e",
+                            "id": "f9cece4d",
                             "title": "Pane Command: Remove Character",
-                            "content": "Pane Command: Remove Character\n\nSignature: void App::backspacePaneCommand()\nMethod: backspacePaneCommand\nReturns: void App\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [handleKey]_Handle the Key Combination_",
+                            "content": "Pane Command: Remove Character\n\nSignature: void App::backspacePaneCommand()\nMethod: backspacePaneCommand\nReturns: void App\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [Backspace - Pane]_Backspace - Pane_",
                             "children": [],
                             "expanded": false
                           },
                           {
-                            "id": "b46d5bf3",
+                            "id": "40f8bc19",
                             "title": "Show the Pane Command Dialog",
                             "content": "Show the Pane Command Dialog\n\nSignature: void App::startPaneCommand()\nMethod: startPaneCommand\nReturns: void App\nCalls:\n    [clearPending]_Clear Pending_\n    [focusedPane]_Focus Pane_\n    [refresh]_Refresh_\n    [statusMessage]_Status Message_\n    [statusMessage]_Status Message String_\nCalled By:\n    [The Action Registry]_The Action Registry_",
                             "children": [],
@@ -2011,56 +2454,56 @@
                         "expanded": false
                       },
                       {
-                        "id": "8b6761e0",
+                        "id": "ac390518",
                         "title": "Reset to the Initial Layout",
                         "content": "Reset to the Initial Layout\n\nSignature: void App::resetLayout()\nMethod: resetLayout\nReturns: void App\nCalls:\n    [clearPending]_Clear Pending_\n    [focusedPane]_Focus Pane_\n    [reset]_Reset_\n    [reset]_Reset to the Initial Workspace_\n    [statusMessage]_Status Message_\n    [statusMessage]_Status Message String_\nCalled By:\n    [The Action Registry]_The Action Registry_",
                         "children": [],
                         "expanded": false
                       },
                       {
-                        "id": "e6d484ee",
+                        "id": "83c297b9",
                         "title": "Save Layout: Add Character",
-                        "content": "Save Layout: Add Character\n\nSignature: void App::appendLayoutChar(char character)\nMethod: appendLayoutChar\nReturns: void App\nParameters:\n    character char\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [handleKey]_Handle the Key Combination_",
+                        "content": "Save Layout: Add Character\n\nSignature: void App::appendLayoutChar(char character)\nMethod: appendLayoutChar\nReturns: void App\nParameters:\n    character char\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [Space - Save Layout]_Space - Save Layout_",
                         "children": [],
                         "expanded": false
                       },
                       {
-                        "id": "03b918f0",
+                        "id": "cb1a9aa0",
                         "title": "Save Layout: Remove Character",
-                        "content": "Save Layout: Remove Character\n\nSignature: void App::backspaceLayoutChar()\nMethod: backspaceLayoutChar\nReturns: void App\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [handleKey]_Handle the Key Combination_",
+                        "content": "Save Layout: Remove Character\n\nSignature: void App::backspaceLayoutChar()\nMethod: backspaceLayoutChar\nReturns: void App\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [Backspace - Save Layout]_Backspace - Save Layout_",
                         "children": [],
                         "expanded": false
                       },
                       {
-                        "id": "ec6a1edf",
+                        "id": "1c9d5fd9",
                         "title": "Select Next Tab",
                         "content": "Select Next Tab\n\nSignature: void App::nextTab()\nMethod: nextTab\nReturns: void App\nCalls:\n    [refresh]_Refresh_\n    [selectTab]_Select Tab By Number_\nCalled By:\n    [The Action Registry]_The Action Registry_",
                         "children": [],
                         "expanded": false
                       },
                       {
-                        "id": "deaaa041",
+                        "id": "a6b8ef27",
                         "title": "Select Previous Tab",
                         "content": "Select Previous Tab\n\nSignature: void App::previousTab()\nMethod: previousTab\nReturns: void App\nCalls:\n    [refresh]_Refresh_\n    [selectTab]_Select Tab By Number_\nCalled By:\n    [The Action Registry]_The Action Registry_",
                         "children": [],
                         "expanded": false
                       },
                       {
-                        "id": "30a9acd9",
+                        "id": "5185d659",
                         "title": "Select Tab By Number",
-                        "content": "Select Tab By Number\n\nSignature: void App::selectTab(int oneBased)\nMethod: selectTab\nReturns: void App\nParameters:\n    oneBased int\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [handleKey]_Handle the Key Combination_\n    [nextTab]_Select Next Tab_\n    [previousTab]_Select Previous Tab_\n    [selectTab]_Select Tab By Number_\n    [The Action Registry]_The Action Registry_",
+                        "content": "Select Tab By Number\n\nSignature: void App::selectTab(int oneBased)\nMethod: selectTab\nReturns: void App\nParameters:\n    oneBased int\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [Escape / q - Tabs]_Escape / q - Tabs_\n    [nextTab]_Select Next Tab_\n    [previousTab]_Select Previous Tab_\n    [selectTab]_Select Tab By Number_\n    [The Action Registry]_The Action Registry_",
                         "children": [],
                         "expanded": false
                       },
                       {
-                        "id": "bb551ed1",
+                        "id": "2abeb088",
                         "title": "Show or Hide the Layout List",
                         "content": "Show or Hide the Layout List\n\nSignature: void App::toggleLayoutList()\nMethod: toggleLayoutList\nReturns: void App\nCalls:\n    [layoutListCancel]_Cancel the Layout List_\n    [clearPending]_Clear Pending_\n    [list]_List Saved Layout Names_\n    [refresh]_Refresh_\n    [statusMessage]_Status Message_\n    [statusMessage]_Status Message String_\nCalled By:\n    [The Action Registry]_The Action Registry_",
                         "children": [],
                         "expanded": false
                       },
                       {
-                        "id": "516379f7",
+                        "id": "47c9271b",
                         "title": "Show the Save Layout Dialog",
                         "content": "Show the Save Layout Dialog\n\nSignature: void App::startLayoutSave()\nMethod: startLayoutSave\nReturns: void App\nCalls:\n    [clearPending]_Clear Pending_\n    [list]_List Saved Layout Names_\n    [refresh]_Refresh_\n    [statusMessage]_Status Message_\n    [statusMessage]_Status Message String_\nCalled By:\n    [The Action Registry]_The Action Registry_",
                         "children": [],
@@ -2070,47 +2513,47 @@
                     "expanded": false
                   },
                   {
-                    "id": "27dcbfb1",
+                    "id": "e5e6c7cb",
                     "title": "Theme Handling",
                     "content": "Theme Handling",
                     "children": [
                       {
-                        "id": "311a9048",
+                        "id": "07d605a6",
                         "title": "Apply Theme",
                         "content": "Apply Theme\n\nSignature: void App::applyTheme(const Theme& theme)\nMethod: applyTheme\nReturns: void App\nParameters:\n    theme const Theme&\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [themeNext]_Select Next Theme_\n    [themePrevious]_Select Previous Theme_\n    [themeApply]_Select Theme to Apply_",
                         "children": [],
                         "expanded": false
                       },
                       {
-                        "id": "0e103f6a",
+                        "id": "af914eaa",
                         "title": "Cancel Theme Dialog",
-                        "content": "Cancel Theme Dialog\n\nSignature: void App::themeCancel()\nMethod: themeCancel\nReturns: void App\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [handleKey]_Handle the Key Combination_\n    [toggleThemes]_Toggle the Themes_",
+                        "content": "Cancel Theme Dialog\n\nSignature: void App::themeCancel()\nMethod: themeCancel\nReturns: void App\nCalls:\n    [refresh]_Refresh_\nCalled By:\n    [Escape - Themes]_Escape - Themes_\n    [toggleThemes]_Toggle the Themes_",
                         "children": [],
                         "expanded": false
                       },
                       {
-                        "id": "6db7d8c6",
+                        "id": "272a97d2",
                         "title": "Select Next Theme",
-                        "content": "Select Next Theme\n\nSignature: void App::themeNext()\nMethod: themeNext\nReturns: void App\nCalls:\n    [applyTheme]_Apply Theme_\nCalled By:\n    [handleKey]_Handle the Key Combination_",
+                        "content": "Select Next Theme\n\nSignature: void App::themeNext()\nMethod: themeNext\nReturns: void App\nCalls:\n    [applyTheme]_Apply Theme_\nCalled By:\n    [Down - Themes]_Down - Themes_",
                         "children": [],
                         "expanded": false
                       },
                       {
-                        "id": "0f2fc9de",
+                        "id": "89c36987",
                         "title": "Select Previous Theme",
-                        "content": "Select Previous Theme\n\nSignature: void App::themePrevious()\nMethod: themePrevious\nReturns: void App\nCalls:\n    [applyTheme]_Apply Theme_\nCalled By:\n    [handleKey]_Handle the Key Combination_",
+                        "content": "Select Previous Theme\n\nSignature: void App::themePrevious()\nMethod: themePrevious\nReturns: void App\nCalls:\n    [applyTheme]_Apply Theme_\nCalled By:\n    [Up - Themes]_Up - Themes_",
                         "children": [],
                         "expanded": false
                       },
                       {
-                        "id": "450bffa1",
+                        "id": "549ba83e",
                         "title": "Select Theme to Apply",
-                        "content": "Select Theme to Apply\n\nSignature: void App::themeApply()\nMethod: themeApply\nReturns: void App\nCalls:\n    [applyTheme]_Apply Theme_\n    [refresh]_Refresh_\n    [saveColorSettings]_Save the Color Settings_\n    [statusMessage]_Status Message_\n    [statusMessage]_Status Message String_\nCalled By:\n    [handleKey]_Handle the Key Combination_",
+                        "content": "Select Theme to Apply\n\nSignature: void App::themeApply()\nMethod: themeApply\nReturns: void App\nCalls:\n    [applyTheme]_Apply Theme_\n    [refresh]_Refresh_\n    [saveColorSettings]_Save the Color Settings_\n    [statusMessage]_Status Message_\n    [statusMessage]_Status Message String_\nCalled By:\n    [Return - Themes]_Return - Themes_",
                         "children": [],
                         "expanded": false
                       },
                       {
-                        "id": "54219e7e",
+                        "id": "1d496ebc",
                         "title": "Toggle the Themes",
                         "content": "Toggle the Themes\n\nSignature: void App::toggleThemes()\nMethod: toggleThemes\nReturns: void App\nCalls:\n    [themeCancel]_Cancel Theme Dialog_\n    [clearPending]_Clear Pending_\n    [refresh]_Refresh_\nCalled By:\n    [The Action Registry]_The Action Registry_",
                         "children": [],
@@ -2120,7 +2563,7 @@
                     "expanded": false
                   },
                   {
-                    "id": "40fe40f0",
+                    "id": "b4ff6f74",
                     "title": "Toggle Tabs",
                     "content": "Toggle Tabs\n\nSignature: void App::toggleTabs()\nMethod: toggleTabs\nReturns: void App\nCalls:\n    [clearPending]_Clear Pending_\n    [refresh]_Refresh_\nCalled By:\n    [The Action Registry]_The Action Registry_",
                     "children": [],
@@ -2528,7 +2971,7 @@
               {
                 "id": "30a9a079",
                 "title": "Write",
-                "content": "Write\n\nSignature: void Pane::write(const std::string& data)\nMethod: write\nReturns: void Pane\nParameters:\n    data const std::string&\nCalls: (none found)\nCalled By:\n    [enterNormal]_Enter Normal Mode_\n    [fireStartupCommand]_Fire the Startup Command_\n    [handleKey]_Handle the Key Combination_\n    [~Pty]_Pty Destructor_\n    [runClipboardCommand]_Run Clipboard Command_\n    [sendKeys]_Send Keys_\n    [write]_Write_\n\n--------------------------------------------------------------------------------\n\nvoid Pane::write(const std::string& data)\n{\n    pty_.write(data);\n}",
+                "content": "Write\n\nSignature: void Pane::write(const std::string& data)\nMethod: write\nReturns: void Pane\nParameters:\n    data const std::string&\nCalls: (none found)\nCalled By:\n    [enterNormal]_Enter Normal Mode_\n    [fireStartupCommand]_Fire the Startup Command_\n    [Insert Keys]_Insert Keys_\n    [~Pty]_Pty Destructor_\n    [runClipboardCommand]_Run Clipboard Command_\n    [sendKeys]_Send Keys_\n    [write]_Write_\n\n--------------------------------------------------------------------------------\n\nvoid Pane::write(const std::string& data)\n{\n    pty_.write(data);\n}",
                 "children": [],
                 "expanded": false
               }
@@ -2608,7 +3051,7 @@
               {
                 "id": "580dec50",
                 "title": "Focus Pane",
-                "content": "Focus Pane\n\nSignature: std::shared_ptr<Pane> Workspace::focusedPane() const\nMethod: focusedPane\nReturns: std::shared_ptr<Pane> Workspace\nQualifiers: const\nCalls:\n    [findPane]_Find Pane_\nCalled By:\n    [paneCommandApply]_Apply the Pane Command_\n    [closePane]_Close Current Pane_\n    [computeLayout]_Compute Layout_\n    [focusDirection]_Directional Pane Focus_\n    [drawPane]_Draw Pane_\n    [drawPaneCommandOverlay]_Draw Pane Command Overlay_\n    [drawStatus]_Draw Status_\n    [enterNormal]_Enter Normal Mode_\n    [enterVisual]_Enter Visual Mode_\n    [exitVisual]_Exit Visual Mode_\n    [handleKey]_Handle the Key Combination_\n    [moveNavigation]_Move Navigation_\n    [moveNavigationEdge]_Move Navigation Edge_\n    [newTab]_New Tab_\n    [Pane Handling]_Pane Handling_\n    [draw]_Renderer Draw_\n    [resetLayout]_Reset to the Initial Layout_\n    [resizeFocused]_Resize Focused Pane_\n    [scroll]_Scroll Pane_\n    [scrollToEdge]_Scroll To Edge_\n    [selectHere]_Select Here_\n    [sendKeys]_Send Keys_\n    [setMode]_Set the Mode_\n    [startPaneCommand]_Show the Pane Command Dialog_\n    [splitFocused]_Split Current Pane_\n    [splitWindow]_Split Window_\n    [startSelection]_Start Selection_\n    [tabLabel]_Tab Label_\n    [toggleClock]_Toggle the Clock_\n    [yank]_Yank_",
+                "content": "Focus Pane\n\nSignature: std::shared_ptr<Pane> Workspace::focusedPane() const\nMethod: focusedPane\nReturns: std::shared_ptr<Pane> Workspace\nQualifiers: const\nCalls:\n    [findPane]_Find Pane_\nCalled By:\n    [paneCommandApply]_Apply the Pane Command_\n    [closePane]_Close Current Pane_\n    [computeLayout]_Compute Layout_\n    [focusDirection]_Directional Pane Focus_\n    [drawPane]_Draw Pane_\n    [drawPaneCommandOverlay]_Draw Pane Command Overlay_\n    [drawStatus]_Draw Status_\n    [enterNormal]_Enter Normal Mode_\n    [enterVisual]_Enter Visual Mode_\n    [Exit the Clock (q)]_Exit the Clock (q)_\n    [exitVisual]_Exit Visual Mode_\n    [Insert Keys]_Insert Keys_\n    [moveNavigation]_Move Navigation_\n    [moveNavigationEdge]_Move Navigation Edge_\n    [newTab]_New Tab_\n    [Pane Handling]_Pane Handling_\n    [draw]_Renderer Draw_\n    [resetLayout]_Reset to the Initial Layout_\n    [resizeFocused]_Resize Focused Pane_\n    [scroll]_Scroll Pane_\n    [scrollToEdge]_Scroll To Edge_\n    [selectHere]_Select Here_\n    [sendKeys]_Send Keys_\n    [setMode]_Set the Mode_\n    [startPaneCommand]_Show the Pane Command Dialog_\n    [splitFocused]_Split Current Pane_\n    [splitWindow]_Split Window_\n    [startSelection]_Start Selection_\n    [tabLabel]_Tab Label_\n    [toggleClock]_Toggle the Clock_\n    [yank]_Yank_",
                 "children": [],
                 "expanded": false
               },
@@ -3695,6 +4138,13 @@
         "expanded": false
       }
     ],
+    "expanded": false
+  },
+  {
+    "id": "ff12a1ba",
+    "title": "About",
+    "content": "About\n\nNexyth was created by Baiguai.",
+    "children": [],
     "expanded": false
   }
 ];
