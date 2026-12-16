@@ -1424,6 +1424,10 @@
                     { key: "u", mode: "VISUAL", description: "Convert to lowercase" },
                     { key: "*", mode: "VISUAL LINE", description: "Add bullet prefix to selected lines" },
                     { key: "#", mode: "VISUAL LINE", description: "Number selected lines" },
+                    { key: ">", mode: "VISUAL", description: "Indent selected lines" },
+                    { key: "<", mode: "VISUAL", description: "Outdent selected lines" },
+                    { key: ">", mode: "VISUAL LINE", description: "Indent selected lines" },
+                    { key: "<", mode: "VISUAL LINE", description: "Outdent selected lines" },
                     { key: "Control+#", mode: "VISUAL", description: "Order numbered list" },
                     { key: "Control+;", mode: "VISUAL", description: "Create/Update table" },
                     { key: "Escape", mode: "VISUAL BLOCK", description: "Exit to NORMAL mode" },
@@ -3414,6 +3418,14 @@
                                 return true;
                             }
                             break;
+                        case '>':
+                            applyVisualLineIndent(false);
+                            keyPerformed();
+                            return true;
+                        case '<':
+                            applyVisualLineIndent(true);
+                            keyPerformed();
+                            return true;
                         case 'd': // Delete selection
                             doVisualDelete(e);
                             return true;
@@ -6040,6 +6052,47 @@
                 editorArea.selectionEnd = start + convertedText.length;
                 syncFile();
                 exitVisualMode();
+            }
+
+            function applyVisualLineIndent(outdent) {
+                let start = Math.min(visual_start, visual_end);
+                let end = Math.max(visual_start, visual_end);
+
+                const text = editorArea.value;
+                start = text.lastIndexOf('\n', start - 1) + 1;
+                const lineEndPos = text.indexOf('\n', end);
+                end = lineEndPos === -1 ? text.length : lineEndPos;
+
+                const lines = text.slice(start, end).split('\n');
+                const indentUnit = "    ";
+                const repeat = Math.max(1, mode_repeat || 1);
+
+                const transformed = lines.map(line => {
+                    if (outdent) {
+                        let result = line;
+                        for (let i = 0; i < repeat; i++) {
+                            if (result.startsWith(indentUnit)) {
+                                result = result.slice(indentUnit.length);
+                            } else if (result.startsWith('\t')) {
+                                result = result.slice(1);
+                            } else {
+                                result = result.replace(/^ {1,4}/, '');
+                            }
+                        }
+                        return result;
+                    }
+                    return indentUnit.repeat(repeat) + line;
+                });
+
+                const result = transformed.join('\n');
+                recordUndoState();
+                editorArea.setRangeText(result, start, end, 'start');
+                editorArea.selectionStart = start;
+                editorArea.selectionEnd = start + result.length;
+                visual_start = start;
+                visual_end = Math.max(start, start + result.length - 1);
+                syncFile();
+                updateVisualSelection();
             }
 
             function applyVisualLinePrefix(type) {

@@ -5,6 +5,7 @@
 #include <cctype>
 #include <cmath>
 #include <csignal>
+#include <cstdio>
 #include <cstdlib>
 #include <cstring>
 #include <filesystem>
@@ -136,6 +137,79 @@ namespace nexyth
                 }
 
                 return result;
+            }
+            //!
+
+            /*!
+                Help Key File Token
+
+                Produces a portable file-name token for a key. Single punctuation
+                characters are translated to names so help files use only letters,
+                digits, '_' and '-'.
+
+                !_method
+            */
+            std::string helpKeyFileToken(const std::string& key)
+            {
+                const std::string clean = sanitizeHelpKey(key);
+
+                if (clean.size() == 1)
+                {
+                    const char c = clean[0];
+                    switch (c)
+                    {
+                        case '%': return "percent";
+                        case '?': return "question";
+                        case '|': return "pipe";
+                        case '\\': return "backslash";
+                        case '/': return "slash";
+                        case '=': return "equals";
+                        case '-': return "-";
+                        case '_': return "_";
+                        case '$': return "dollar";
+                        case '*': return "star";
+                        case '#': return "hash";
+                        case '+': return "plus";
+                        case '!': return "exclam";
+                        case '@': return "at";
+                        case '^': return "caret";
+                        case '&': return "amp";
+                        case '.': return "dot";
+                        case ',': return "comma";
+                        case ';': return "semicolon";
+                        case ':': return "colon";
+                        case '~': return "tilde";
+                        case '`': return "backtick";
+                        case '\'': return "squote";
+                        case '"': return "dquote";
+                        case '(': return "lparen";
+                        case ')': return "rparen";
+                        case '[': return "lbracket";
+                        case ']': return "rbracket";
+                        case '{': return "lbrace";
+                        case '}': return "rbrace";
+                        default: break;
+                    }
+                }
+
+                std::string result;
+                result.reserve(clean.size());
+                for (unsigned char c : clean)
+                {
+                    const bool ok = (c >= 'a' && c <= 'z') ||
+                                    (c >= 'A' && c <= 'Z') ||
+                                    (c >= '0' && c <= '9') ||
+                                    c == '_' || c == '-';
+                    if (ok) result += static_cast<char>(c);
+                    else
+                    {
+                        static const char* hex = "0123456789ABCDEF";
+                        result += 'x';
+                        result += hex[(c >> 4) & 0xF];
+                        result += hex[c & 0xF];
+                    }
+                }
+                return result.empty() ? "key" : result;
             }
             //!
 
@@ -2266,16 +2340,22 @@ namespace nexyth
             };
 
             const std::string token = helpModeToken(entry.mode);
+            const std::string keyToken = helpKeyFileToken(entry.key);
             std::vector<std::string> names = {
-                token + "_" + entry.key + ".txt",
-                token + "_" + sanitizeHelpKey(entry.key) + ".txt"
+                token + "_" + keyToken + ".txt",
+                token + "_" + sanitizeHelpKey(entry.key) + ".txt",
+                token + "_" + entry.key + ".txt"
             };
 
             const std::string& leader = config_.settings.leader;
             if (!leader.empty() && entry.key.rfind(leader, 0) == 0)
             {
                 const std::string rest = entry.key.substr(leader.size());
-                const std::string cleanRest = sanitizeHelpKey(rest.empty() ? "leader" : rest);
+                const std::string sourceRest = rest.empty() ? "leader" : rest;
+                const std::string cmdToken = helpKeyFileToken(sourceRest);
+                const std::string cleanRest = sanitizeHelpKey(sourceRest);
+                names.push_back(token + "_CMD_" + cmdToken + ".txt");
+                names.push_back("CMD_" + cmdToken + ".txt");
                 names.push_back(token + "_CMD_" + cleanRest + ".txt");
                 names.push_back("CMD_" + cleanRest + ".txt");
             }
