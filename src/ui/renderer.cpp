@@ -784,13 +784,15 @@ namespace nexyth
         fillRect(canvas, box, " ", fill);
         drawBox(canvas, box, fill);
 
-        std::string header = " " + app_.helpDetailTitle() + "   (Escape back)";
+        std::string header = " " + app_.helpDetailTitle() + "   (Up/Down scroll, Escape back)";
         writeText(canvas, box.x + 1, box.y,
         header.substr(0, static_cast<std::size_t>(box.width - 2)), heading);
 
         const int rows = std::max(0, box.height - 3);
         const auto& lines = app_.helpDetailLines();
-        const std::size_t offset = app_.helpOffset() * static_cast<std::size_t>(rows);
+        const int maxOffset = std::max(0, static_cast<int>(lines.size()) - rows);
+        const std::size_t offset = static_cast<std::size_t>(
+            std::clamp(static_cast<int>(app_.helpOffset()), 0, maxOffset));
 
         for (int row = 0; row < rows; ++row)
         {
@@ -799,6 +801,17 @@ namespace nexyth
             const std::string text = lines[index].substr(0,
             static_cast<std::size_t>(std::max(0, box.width - 2)));
             writeText(canvas, box.x + 1, box.y + 2 + row, text, fill);
+        }
+
+        if (!lines.empty())
+        {
+            const int total = static_cast<int>(lines.size());
+            const int from = static_cast<int>(offset) + 1;
+            const int to = std::min(total, static_cast<int>(offset) + rows);
+            const std::string pos = " " + std::to_string(from) + "-" + std::to_string(to) + "/" + std::to_string(total) + " ";
+            const int x = box.x + std::max(1, box.width - static_cast<int>(pos.size()) - 1);
+            writeText(canvas, x, box.y + box.height - 1,
+                pos.substr(0, static_cast<std::size_t>(std::max(0, box.x + box.width - 1 - x))), heading);
         }
     }
     //!

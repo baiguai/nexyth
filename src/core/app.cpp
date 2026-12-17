@@ -2244,7 +2244,7 @@ namespace nexyth
             Scroll Help Dialog
 
             In the binding list this pages through entries. When extended help
-            is open it pages through the wrapped help text instead.
+            is open it scrolls by line.
 
             !_method
         */
@@ -2255,10 +2255,8 @@ namespace nexyth
 
             if (help_detail_)
             {
-                const int perPage = std::max(1, rows);
-                const int lines = static_cast<int>(help_detail_lines_.size());
-                const int pages = std::max(0, (lines + perPage - 1) / perPage - 1);
-                const int next = std::clamp(static_cast<int>(help_offset_) + delta, 0, pages);
+                const int maxOffset = std::max(0, static_cast<int>(help_detail_lines_.size()) - rows);
+                const int next = std::clamp(static_cast<int>(help_offset_) + delta, 0, maxOffset);
                 help_offset_ = static_cast<std::size_t>(next);
                 refresh();
                 return;
