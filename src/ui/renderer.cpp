@@ -1011,21 +1011,40 @@ namespace nexyth
         drawBox(canvas, box, fill);
         writeText(canvas, box.x + 1, box.y, " nexyth save layout (Enter save, Esc cancel)", heading);
 
-        const auto& names = app_.layoutNames();
+        const auto& names = app_.filteredLayoutSaveNames();
         const std::string typed = trim(app_.layoutBuffer());
-        const auto match = std::find(names.begin(), names.end(), typed);
-        const bool overwrite = !typed.empty() && match != names.end();
-        const std::size_t matchIndex = overwrite ? static_cast<std::size_t>(std::distance(names.begin(), match)) : names.size();
+        const bool hasSelection = app_.layoutSaveSelected() && !names.empty();
+        std::size_t matchIndex = names.size();
+
+        if (hasSelection)
+        {
+            matchIndex = std::min(app_.layoutIndex(), names.size() - 1);
+        }
+        else if (!typed.empty())
+        {
+            const auto match = std::find(names.begin(), names.end(), typed);
+            if (match != names.end())
+            {
+                matchIndex = static_cast<std::size_t>(std::distance(names.begin(), match));
+            }
+        }
+
+        const bool overwrite = matchIndex != names.size();
 
         const std::string value = "> " + app_.layoutBuffer();
         writeText(canvas, box.x + 1, box.y + 2, value.substr(0, static_cast<std::size_t>(box.width - 2)), fill);
 
-        const std::string status = overwrite ? "! overwrites existing layout: " + typed
-        : names.empty() ? "  no saved layouts yet" : "  new layout";
+        const std::string status = overwrite ? "! overwrites existing layout: " + names[matchIndex]
+        : app_.layoutNames().empty() ? "  no saved layouts yet" : "  new layout";
         const Canvas::Stylizer normalStyle = fill;
         const Canvas::Stylizer warnStyle = heading;
         writeText(canvas, box.x + 1, box.y + 3, status.substr(0, static_cast<std::size_t>(box.width - 2)), overwrite ? warnStyle : normalStyle);
         writeText(canvas, box.x + 1, box.y + 4, " saved layouts:", fill);
+
+        if (names.empty() && !app_.layoutNames().empty())
+        {
+            writeText(canvas, box.x + 1, box.y + 5, "  no matching layouts", fill);
+        }
 
         const int visible = std::max(0, box.height - 7);
         std::size_t start = 0;
@@ -1050,7 +1069,7 @@ namespace nexyth
             i == matchIndex ? warnStyle : normalStyle);
         }
 
-        writeText(canvas, box.x + 1, box.y + box.height - 2, " type a name; Backspace edits; processes restart on restore", fill);
+        writeText(canvas, box.x + 1, box.y + box.height - 2, " type to filter; Up/Down select; Enter save", fill);
     }
     //!
 

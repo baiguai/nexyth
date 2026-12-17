@@ -717,6 +717,30 @@ namespace nexyth
             if (overlay_ == Overlay::LayoutSave)
             {
                 /*>
+                    Up - Save Layout
+                */
+                //>>
+                    if (token == "<Up>")
+                    {
+                        layoutSavePrevious();
+                        return true;
+                    }
+                //<<
+                //!
+
+                /*>
+                    Down - Save Layout
+                */
+                //>>
+                    if (token == "<Down>")
+                    {
+                        layoutSaveNext();
+                        return true;
+                    }
+                //<<
+                //!
+
+                /*>
                     Escape - Save Layout
                 */
                 //>>
@@ -2750,6 +2774,7 @@ namespace nexyth
                 overlay_ = Overlay::LayoutSave;
                 layout_buffer_.clear();
                 layout_index_ = 0;
+                layout_save_selected_ = false;
                 clearPending();
 
                 if (!error.empty()) statusMessage("layout list failed: " + error);
@@ -2765,6 +2790,8 @@ namespace nexyth
             void App::appendLayoutChar(char character)
             {
                 if (layout_buffer_.size() < 120) layout_buffer_ += character;
+                layout_save_selected_ = false;
+                layout_index_ = 0;
                 refresh();
             }
             //!
@@ -2777,6 +2804,56 @@ namespace nexyth
             void App::backspaceLayoutChar()
             {
                 if (!layout_buffer_.empty()) layout_buffer_.pop_back();
+                layout_save_selected_ = false;
+                layout_index_ = 0;
+                refresh();
+            }
+            //!
+
+            /*!
+                Save Layout: Select Next Layout
+
+                !_method
+            */
+            void App::layoutSaveNext()
+            {
+                const auto names = filteredLayoutSaveNames();
+                if (names.empty()) return;
+
+                if (!layout_save_selected_)
+                {
+                    layout_save_selected_ = true;
+                    layout_index_ = 0;
+                }
+                else
+                {
+                    layout_index_ = (layout_index_ + 1) % names.size();
+                }
+
+                refresh();
+            }
+            //!
+
+            /*!
+                Save Layout: Select Previous Layout
+
+                !_method
+            */
+            void App::layoutSavePrevious()
+            {
+                const auto names = filteredLayoutSaveNames();
+                if (names.empty()) return;
+
+                if (!layout_save_selected_)
+                {
+                    layout_save_selected_ = true;
+                    layout_index_ = names.size() - 1;
+                }
+                else
+                {
+                    layout_index_ = (layout_index_ + names.size() - 1) % names.size();
+                }
+
                 refresh();
             }
             //!
@@ -2788,7 +2865,20 @@ namespace nexyth
             */
             void App::layoutSaveApply()
             {
-                const std::string name = trim(layout_buffer_);
+                std::string name;
+
+                if (layout_save_selected_)
+                {
+                    const auto names = filteredLayoutSaveNames();
+
+                    if (!names.empty())
+                    {
+                        if (layout_index_ >= names.size()) layout_index_ = 0;
+                        name = names[layout_index_];
+                    }
+                }
+
+                if (name.empty()) name = trim(layout_buffer_);
 
                 if (name.empty())
                 {
@@ -2809,6 +2899,8 @@ namespace nexyth
 
                 overlay_ = Overlay::None;
                 layout_buffer_.clear();
+                layout_index_ = 0;
+                layout_save_selected_ = false;
                 statusMessage("layout saved: " + name + " (processes restart on restore)");
             }
             //!
@@ -2822,6 +2914,8 @@ namespace nexyth
             {
                 overlay_ = Overlay::None;
                 layout_buffer_.clear();
+                layout_index_ = 0;
+                layout_save_selected_ = false;
                 refresh();
             }
             //!
@@ -3054,6 +3148,25 @@ namespace nexyth
                 for (const auto& name : layout_names_)
                 {
                     if (containsInsensitive(name, layout_filter_)) result.push_back(name);
+                }
+                return result;
+            }
+            //!
+
+            /*!
+                Filtered Layout Save Names
+
+                !_method
+            */
+            std::vector<std::string> App::filteredLayoutSaveNames() const
+            {
+                const std::string query = trim(layout_buffer_);
+                if (query.empty()) return layout_names_;
+
+                std::vector<std::string> result;
+                for (const auto& name : layout_names_)
+                {
+                    if (containsInsensitive(name, query)) result.push_back(name);
                 }
                 return result;
             }
