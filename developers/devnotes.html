@@ -2740,54 +2740,69 @@
             "content": "",
             "children": [
               {
-                "id": "072bab79",
+                "id": "2fb5acce",
+                "title": "Introduction to the Layout Store",
+                "content": "Introduction to the Layout Store\n\nThe Layout Store code file handles the saving and loading of layouts.\n\nSee: _Layout Config_\n\n\n\n\n#layout",
+                "children": [
+                  {
+                    "id": "9773a525",
+                    "title": "Layout Config",
+                    "content": "Layout Config\n\nLayouts are stored in the following format:\n\n\nlayout nexyth\nactive 0\ntab code 0\nnode split v 0.7\n  node leaf /bin/bash /home/baiguai/documents/development/cpp/nexyth/nexyth nvim\n  node split s 0.7\n    node leaf /bin/bash /home/baiguai/documents/development/cpp/nexyth/nexyth -\n    node leaf /bin/bash /home/baiguai/documents/development/cpp/nexyth/nexyth %5Bclock%5D\ntab files 0\nnode leaf /bin/bash /home/baiguai/documents/development/cpp/nexyth/nexyth yz\nend\n\n\n\n\n\n#layout",
+                    "children": [],
+                    "expanded": false
+                  }
+                ],
+                "expanded": false
+              },
+              {
+                "id": "dd969ca4",
                 "title": "Helper Methods",
                 "content": "Helper Methods",
                 "children": [
                   {
-                    "id": "2ebca25b",
+                    "id": "f233e7ac",
                     "title": "Decode a Text Field",
                     "content": "Decode a Text Field\n\nSignature: std::string decodeField(std::string_view value)\nMethod: decodeField\nReturns: std::string\nParameters:\n    value std::string_view\nCalls: (none found)\nCalled By:\n    [readAll]_Read All Saved Layouts_",
                     "children": [],
                     "expanded": false
                   },
                   {
-                    "id": "d456b415",
+                    "id": "2ebca25b",
                     "title": "Encode a Text Field",
                     "content": "Encode a Text Field\n\nPercent-encodes everything except a small set of readable\ncharacters so names, commands and paths cannot break the format.\n\nSignature: std::string encodeField(std::string_view value)\nMethod: encodeField\nReturns: std::string\nParameters:\n    value std::string_view\nCalls: (none found)\nCalled By:\n    [optionalField]_Encode an Optional Text Field_\n    [writeAll]_Write All Saved Layouts_\n    [writeNode]_Write One Node_",
                     "children": [],
                     "expanded": false
                   },
                   {
-                    "id": "f233e7ac",
+                    "id": "8e9c86f7",
                     "title": "Encode an Optional Text Field",
                     "content": "Encode an Optional Text Field\n\nSignature: std::string optionalField(std::string_view value)\nMethod: optionalField\nReturns: std::string\nParameters:\n    value std::string_view\nCalls:\n    [encodeField]_Encode a Text Field_\nCalled By:\n    [writeAll]_Write All Saved Layouts_\n    [writeNode]_Write One Node_",
                     "children": [],
                     "expanded": false
                   },
                   {
-                    "id": "c1265e1a",
+                    "id": "d456b415",
                     "title": "Layout File Path",
                     "content": "Layout File Path\n\nSignature: std::string filePath()\nMethod: filePath\nReturns: std::string\nCalls:\n    [directory]_Layout Store Directory_\nCalled By:\n    [readAll]_Read All Saved Layouts_\n    [writeAll]_Write All Saved Layouts_",
                     "children": [],
                     "expanded": false
                   },
                   {
-                    "id": "2340e0ea",
+                    "id": "405251eb",
                     "title": "Parse a Ratio Field",
                     "content": "Parse a Ratio Field\n\nSignature: double toRatio(const std::string& text)\nMethod: toRatio\nReturns: double\nParameters:\n    text const std::string&\nCalls: (none found)\nCalled By:\n    [readAll]_Read All Saved Layouts_",
                     "children": [],
                     "expanded": false
                   },
                   {
-                    "id": "8e9c86f7",
+                    "id": "2340e0ea",
                     "title": "Parse an Integer Field",
                     "content": "Parse an Integer Field\n\nSignature: int toInt(const std::string& text, int fallback = 0)\nMethod: toInt\nReturns: int\nParameters:\n    text     const std::string&\n    fallback int\nCalls: (none found)\nCalled By:\n    [readAll]_Read All Saved Layouts_",
                     "children": [],
                     "expanded": false
                   },
                   {
-                    "id": "405251eb",
+                    "id": "599260b0",
                     "title": "Write One Node",
                     "content": "Write One Node\n\nSignature: void writeNode(std::ostream& stream, const LayoutNodePtr& node, int depth)\nMethod: writeNode\nReturns: void\nParameters:\n    stream std::ostream&\n    node   const LayoutNodePtr&\n    depth  int\nCalls:\n    [encodeField]_Encode a Text Field_\n    [optionalField]_Encode an Optional Text Field_\nCalled By:\n    [writeAll]_Write All Saved Layouts_\n    [writeNode]_Write One Node_",
                     "children": [],
@@ -2797,49 +2812,49 @@
                 "expanded": false
               },
               {
-                "id": "65effcdb",
+                "id": "e4747ab3",
                 "title": "Delete a Named Layout",
                 "content": "Delete a Named Layout\n\nSignature: bool LayoutStore::remove(const std::string& name, std::string& error)\nMethod: remove\nReturns: bool LayoutStore\nParameters:\n    name  const std::string&\n    error std::string&\nCalls:\n    [readAll]_Read All Saved Layouts_\n    [writeAll]_Write All Saved Layouts_\nCalled By:\n    [layoutListDelete]_Delete the Selected Layout_",
                 "children": [],
                 "expanded": false
               },
               {
-                "id": "384a1518",
+                "id": "292ccb7a",
                 "title": "Layout Store Directory",
                 "content": "Layout Store Directory\n\nUses the same data directories as default.conf and themes.conf.\n\nSignature: std::string LayoutStore::directory()\nMethod: directory\nReturns: std::string LayoutStore\nCalls:\n    [defaultPath]_Path to the Default Config_\nCalled By:\n    [filePath]_Layout File Path_\n    [writeAll]_Write All Saved Layouts_",
                 "children": [],
                 "expanded": false
               },
               {
-                "id": "699daeb3",
+                "id": "fd8447d9",
                 "title": "List Saved Layout Names",
                 "content": "List Saved Layout Names\n\nSignature: std::vector<std::string> LayoutStore::list(std::string& error)\nMethod: list\nReturns: std::vector<std::string> LayoutStore\nParameters:\n    error std::string&\nCalls:\n    [readAll]_Read All Saved Layouts_\nCalled By:\n    [layoutListDelete]_Delete the Selected Layout_\n    [toggleLayoutList]_Show or Hide the Layout List_\n    [startLayoutSave]_Show the Save Layout Dialog_",
                 "children": [],
                 "expanded": false
               },
               {
-                "id": "7eefb11f",
+                "id": "65effcdb",
                 "title": "Load a Named Layout",
                 "content": "Load a Named Layout\n\nSignature: bool LayoutStore::load(const std::string& name, LayoutSnapshot& snapshot, std::string& error)\nMethod: load\nReturns: bool LayoutStore\nParameters:\n    name     const std::string&\n    snapshot LayoutSnapshot&\n    error    std::string&\nCalls:\n    [readAll]_Read All Saved Layouts_\nCalled By:\n    [layoutListApply]_Apply the Selected Layout_\n    [refreshLoop]_Refresh Loop_",
                 "children": [],
                 "expanded": false
               },
               {
-                "id": "292ccb7a",
+                "id": "f1e421ef",
                 "title": "Read All Saved Layouts",
                 "content": "Read All Saved Layouts\n\nSignature: std::vector<LayoutSnapshot> LayoutStore::readAll(std::string& error)\nMethod: readAll\nReturns: std::vector<LayoutSnapshot> LayoutStore\nParameters:\n    error std::string&\nCalls:\n    [decodeField]_Decode a Text Field_\n    [filePath]_Layout File Path_\n    [toRatio]_Parse a Ratio Field_\n    [toInt]_Parse an Integer Field_\n    [resize]_Resize_\n    [resize]_Resize_\n    [tab]_Tab_\nCalled By:\n    [remove]_Delete a Named Layout_\n    [list]_List Saved Layout Names_\n    [load]_Load a Named Layout_\n    [save]_Save a Named Layout_",
                 "children": [],
                 "expanded": false
               },
               {
-                "id": "fd8447d9",
+                "id": "7eefb11f",
                 "title": "Save a Named Layout",
                 "content": "Save a Named Layout\n\nSignature: bool LayoutStore::save(const LayoutSnapshot& snapshot, std::string& error)\nMethod: save\nReturns: bool LayoutStore\nParameters:\n    snapshot const LayoutSnapshot&\n    error    std::string&\nCalls:\n    [readAll]_Read All Saved Layouts_\n    [snapshot]_Snapshot the Workspace_\n    [writeAll]_Write All Saved Layouts_\nCalled By:\n    [layoutSaveApply]_Apply the Layout Save_",
                 "children": [],
                 "expanded": false
               },
               {
-                "id": "f1e421ef",
+                "id": "699daeb3",
                 "title": "Write All Saved Layouts",
                 "content": "Write All Saved Layouts\n\nSignature: bool LayoutStore::writeAll(const std::vector<LayoutSnapshot>& layouts, std::string& error)\nMethod: writeAll\nReturns: bool LayoutStore\nParameters:\n    layouts const std::vector<LayoutSnapshot>&\n    error   std::string&\nCalls:\n    [encodeField]_Encode a Text Field_\n    [optionalField]_Encode an Optional Text Field_\n    [filePath]_Layout File Path_\n    [directory]_Layout Store Directory_\n    [writeNode]_Write One Node_\nCalled By:\n    [remove]_Delete a Named Layout_\n    [save]_Save a Named Layout_",
                 "children": [],
