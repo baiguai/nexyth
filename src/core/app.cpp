@@ -151,6 +151,12 @@ namespace nexyth
             */
             std::string helpKeyFileToken(const std::string& key)
             {
+                if (key.size() == 1)
+                {
+                    if (key[0] == '<') return "less";
+                    if (key[0] == '>') return "greater";
+                }
+
                 const std::string clean = sanitizeHelpKey(key);
 
                 if (clean.size() == 1)
@@ -176,8 +182,6 @@ namespace nexyth
                         case '&': return "amp";
                         case '.': return "dot";
                         case ',': return "comma";
-                        case '<': return "less";
-                        case '>': return "greater";
                         case ';': return "semicolon";
                         case ':': return "colon";
                         case '~': return "tilde";
