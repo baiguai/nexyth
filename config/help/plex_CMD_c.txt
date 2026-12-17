@@ -16,3 +16,5 @@ NOTES
 - This is a leader binding: press the leader key (<C-b> by default) then `c`.
 - The leader key is configurable via `set leader ...` in default.conf.
 - Close/dismiss it with the usual overlay dismissal key (Esc / toggle as shown).
+- For a persistent clock panel in a layout, set a pane's startup command (with
+  `p`) to `[clock]` and restore the saved layout.

@@ -14,6 +14,43 @@
 
 namespace nexyth
 {
+    /*[./Introduction to the Layout Store]
+        The Layout Store code file handles the saving and loading of layouts.
+
+        See: _Layout Config_
+
+
+
+
+        #layout
+    */
+    //!
+
+    /*[./Introduction to the Layout Store/Layout Config]
+        Layouts are stored in the following format:
+
+
+        layout nexyth
+        active 0
+        tab code 0
+        node split v 0.7
+          node leaf /bin/bash /home/baiguai/documents/development/cpp/nexyth/nexyth nvim
+          node split s 0.7
+            node leaf /bin/bash /home/baiguai/documents/development/cpp/nexyth/nexyth -
+            node leaf /bin/bash /home/baiguai/documents/development/cpp/nexyth/nexyth %5Bclock%5D
+        tab files 0
+        node leaf /bin/bash /home/baiguai/documents/development/cpp/nexyth/nexyth yz
+        end
+
+
+
+
+
+        #layout
+    */
+    //!
+
+
     /*>
         Helper Methods
     */

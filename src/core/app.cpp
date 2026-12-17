@@ -151,6 +151,12 @@ namespace nexyth
             */
             std::string helpKeyFileToken(const std::string& key)
             {
+                if (key.size() == 1)
+                {
+                    if (key[0] == '<') return "less";
+                    if (key[0] == '>') return "greater";
+                }
+
                 const std::string clean = sanitizeHelpKey(key);
 
                 if (clean.size() == 1)
@@ -539,6 +545,7 @@ namespace nexyth
             const auto size = ftxui::Terminal::Size();
             const int width = std::max(10, size.dimx);
             const int height = std::max(4, size.dimy);
+            clock_pane_visible_.store(workspace_.hasClockPane(), std::memory_order_relaxed);
             renderer_.computeLayout(width, height);
 
             return std::make_shared<CursorNode>(
@@ -715,6 +722,30 @@ namespace nexyth
             */
             if (overlay_ == Overlay::LayoutSave)
             {
+                /*>
+                    Up - Save Layout
+                */
+                //>>
+                    if (token == "<Up>")
+                    {
+                        layoutSavePrevious();
+                        return true;
+                    }
+                //<<
+                //!
+
+                /*>
+                    Down - Save Layout
+                */
+                //>>
+                    if (token == "<Down>")
+                    {
+                        layoutSaveNext();
+                        return true;
+                    }
+                //<<
+                //!
+
                 /*>
                     Escape - Save Layout
                 */
@@ -1557,7 +1588,9 @@ namespace nexyth
                 std::this_thread::sleep_for(kFrameInterval);
                 const auto now = std::chrono::steady_clock::now();
 
-                if (clock_active_.load(std::memory_order_relaxed) && now - last_clock_tick >= std::chrono::seconds(1))
+                if ((clock_active_.load(std::memory_order_relaxed) ||
+                     clock_pane_visible_.load(std::memory_order_relaxed)) &&
+                    now - last_clock_tick >= std::chrono::seconds(1))
                 {
                     refresh_pending_.store(true, std::memory_order_relaxed);
                     last_clock_tick = now;
@@ -2021,24 +2054,22 @@ namespace nexyth
         Focus Handling
     */
         /*!
-            Directional Pane Focus
+            Pane Id In Direction
+
+            Finds the nearest pane in the requested direction using the same
+            geometry as directional focus. Returns -1 if there is no such pane.
 
             !_method
         */
-        void App::focusDirection(int dx, int dy)
+        int App::paneIdInDirection(int dx, int dy) const
         {
             auto pane = workspace_.focusedPane();
 
-            if (!pane) return;
+            if (!pane) return -1;
 
             const auto currentRect = renderer_.rectFor(pane->id());
 
-            if (!currentRect)
-            {
-                workspace_.focusNextPane();
-                refresh();
-                return;
-            }
+            if (!currentRect) return -1;
 
             const int cx = currentRect->x + currentRect->width / 2;
             const int cy = currentRect->y + currentRect->height / 2;
@@ -2062,8 +2093,59 @@ namespace nexyth
                     bestId = entry.pane->id();
                 }
             }
+
+            return bestId;
+        }
+        //!
+
+        /*!
+            Directional Pane Focus
+
+            !_method
+        */
+        void App::focusDirection(int dx, int dy)
+        {
+            auto pane = workspace_.focusedPane();
+
+            if (!pane) return;
+
+            if (!renderer_.rectFor(pane->id()))
+            {
+                workspace_.focusNextPane();
+                refresh();
+                return;
+            }
+
+            const int bestId = paneIdInDirection(dx, dy);
             if (bestId >= 0) workspace_.setFocus(bestId);
 
+            refresh();
+        }
+        //!
+
+        /*!
+            Directional Pane Swap
+
+            Swaps the focused pane with the nearest pane in the requested
+            direction. Focus stays on the moved pane so a direction can be
+            pressed repeatedly to keep moving it.
+
+            !_method
+        */
+        void App::swapDirection(int dx, int dy)
+        {
+            auto pane = workspace_.focusedPane();
+
+            if (!pane) return;
+
+            const int neighborId = paneIdInDirection(dx, dy);
+
+            if (neighborId < 0) return;
+
+            workspace_.swapPanes(pane->id(), neighborId);
+
+            const auto size = ftxui::Terminal::Size();
+            renderer_.computeLayout(std::max(10, size.dimx), std::max(4, size.dimy));
             refresh();
         }
         //!
@@ -2241,7 +2323,7 @@ namespace nexyth
             Scroll Help Dialog
 
             In the binding list this pages through entries. When extended help
-            is open it pages through the wrapped help text instead.
+            is open it scrolls by line.
 
             !_method
         */
@@ -2252,10 +2334,8 @@ namespace nexyth
 
             if (help_detail_)
             {
-                const int perPage = std::max(1, rows);
-                const int lines = static_cast<int>(help_detail_lines_.size());
-                const int pages = std::max(0, (lines + perPage - 1) / perPage - 1);
-                const int next = std::clamp(static_cast<int>(help_offset_) + delta, 0, pages);
+                const int maxOffset = std::max(0, static_cast<int>(help_detail_lines_.size()) - rows);
+                const int next = std::clamp(static_cast<int>(help_offset_) + delta, 0, maxOffset);
                 help_offset_ = static_cast<std::size_t>(next);
                 refresh();
                 return;
@@ -2749,6 +2829,7 @@ namespace nexyth
                 overlay_ = Overlay::LayoutSave;
                 layout_buffer_.clear();
                 layout_index_ = 0;
+                layout_save_selected_ = false;
                 clearPending();
 
                 if (!error.empty()) statusMessage("layout list failed: " + error);
@@ -2764,6 +2845,8 @@ namespace nexyth
             void App::appendLayoutChar(char character)
             {
                 if (layout_buffer_.size() < 120) layout_buffer_ += character;
+                layout_save_selected_ = false;
+                layout_index_ = 0;
                 refresh();
             }
             //!
@@ -2776,6 +2859,56 @@ namespace nexyth
             void App::backspaceLayoutChar()
             {
                 if (!layout_buffer_.empty()) layout_buffer_.pop_back();
+                layout_save_selected_ = false;
+                layout_index_ = 0;
+                refresh();
+            }
+            //!
+
+            /*!
+                Save Layout: Select Next Layout
+
+                !_method
+            */
+            void App::layoutSaveNext()
+            {
+                const auto names = filteredLayoutSaveNames();
+                if (names.empty()) return;
+
+                if (!layout_save_selected_)
+                {
+                    layout_save_selected_ = true;
+                    layout_index_ = 0;
+                }
+                else
+                {
+                    layout_index_ = (layout_index_ + 1) % names.size();
+                }
+
+                refresh();
+            }
+            //!
+
+            /*!
+                Save Layout: Select Previous Layout
+
+                !_method
+            */
+            void App::layoutSavePrevious()
+            {
+                const auto names = filteredLayoutSaveNames();
+                if (names.empty()) return;
+
+                if (!layout_save_selected_)
+                {
+                    layout_save_selected_ = true;
+                    layout_index_ = names.size() - 1;
+                }
+                else
+                {
+                    layout_index_ = (layout_index_ + names.size() - 1) % names.size();
+                }
+
                 refresh();
             }
             //!
@@ -2787,7 +2920,20 @@ namespace nexyth
             */
             void App::layoutSaveApply()
             {
-                const std::string name = trim(layout_buffer_);
+                std::string name;
+
+                if (layout_save_selected_)
+                {
+                    const auto names = filteredLayoutSaveNames();
+
+                    if (!names.empty())
+                    {
+                        if (layout_index_ >= names.size()) layout_index_ = 0;
+                        name = names[layout_index_];
+                    }
+                }
+
+                if (name.empty()) name = trim(layout_buffer_);
 
                 if (name.empty())
                 {
@@ -2808,6 +2954,8 @@ namespace nexyth
 
                 overlay_ = Overlay::None;
                 layout_buffer_.clear();
+                layout_index_ = 0;
+                layout_save_selected_ = false;
                 statusMessage("layout saved: " + name + " (processes restart on restore)");
             }
             //!
@@ -2821,6 +2969,8 @@ namespace nexyth
             {
                 overlay_ = Overlay::None;
                 layout_buffer_.clear();
+                layout_index_ = 0;
+                layout_save_selected_ = false;
                 refresh();
             }
             //!
@@ -3053,6 +3203,25 @@ namespace nexyth
                 for (const auto& name : layout_names_)
                 {
                     if (containsInsensitive(name, layout_filter_)) result.push_back(name);
+                }
+                return result;
+            }
+            //!
+
+            /*!
+                Filtered Layout Save Names
+
+                !_method
+            */
+            std::vector<std::string> App::filteredLayoutSaveNames() const
+            {
+                const std::string query = trim(layout_buffer_);
+                if (query.empty()) return layout_names_;
+
+                std::vector<std::string> result;
+                for (const auto& name : layout_names_)
+                {
+                    if (containsInsensitive(name, query)) result.push_back(name);
                 }
                 return result;
             }

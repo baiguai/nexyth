@@ -308,7 +308,7 @@ namespace nexyth
             }
         }
 
-        if (pane && app_.mode() == Mode::Insert)
+        if (pane && !pane->isClock() && app_.mode() == Mode::Insert)
         {
             std::lock_guard<std::mutex> lock(pane->mutex());
             const Buffer& buffer = pane->buffer();
@@ -438,9 +438,17 @@ namespace nexyth
             }
         }
 
-        if (app_.clockActive())
+        for (const auto& entry : paneRects_)
         {
-            drawClock(canvas, foreground, background);
+            if (!entry.pane) continue;
+
+            const bool persistent = entry.pane->isClock();
+            const bool overlay = app_.clockActive() && entry.pane->id() == app_.clockPaneId();
+
+            if (persistent || overlay)
+            {
+                drawClock(canvas, entry.inner, foreground, background, overlay && !persistent);
+            }
         }
 
         if (settings.tabbar) drawTabs(canvas, width, 0, foreground, background);
@@ -776,13 +784,15 @@ namespace nexyth
         fillRect(canvas, box, " ", fill);
         drawBox(canvas, box, fill);
 
-        std::string header = " " + app_.helpDetailTitle() + "   (Escape back)";
+        std::string header = " " + app_.helpDetailTitle() + "   (Up/Down scroll, Escape back)";
         writeText(canvas, box.x + 1, box.y,
         header.substr(0, static_cast<std::size_t>(box.width - 2)), heading);
 
         const int rows = std::max(0, box.height - 3);
         const auto& lines = app_.helpDetailLines();
-        const std::size_t offset = app_.helpOffset() * static_cast<std::size_t>(rows);
+        const int maxOffset = std::max(0, static_cast<int>(lines.size()) - rows);
+        const std::size_t offset = static_cast<std::size_t>(
+            std::clamp(static_cast<int>(app_.helpOffset()), 0, maxOffset));
 
         for (int row = 0; row < rows; ++row)
         {
@@ -792,6 +802,17 @@ namespace nexyth
             static_cast<std::size_t>(std::max(0, box.width - 2)));
             writeText(canvas, box.x + 1, box.y + 2 + row, text, fill);
         }
+
+        if (!lines.empty())
+        {
+            const int total = static_cast<int>(lines.size());
+            const int from = static_cast<int>(offset) + 1;
+            const int to = std::min(total, static_cast<int>(offset) + rows);
+            const std::string pos = " " + std::to_string(from) + "-" + std::to_string(to) + "/" + std::to_string(total) + " ";
+            const int x = box.x + std::max(1, box.width - static_cast<int>(pos.size()) - 1);
+            writeText(canvas, x, box.y + box.height - 1,
+                pos.substr(0, static_cast<std::size_t>(std::max(0, box.x + box.width - 1 - x))), heading);
+        }
     }
     //!
 
@@ -800,10 +821,9 @@ namespace nexyth
 
         !_method
     */
-    void Renderer::drawClock(ftxui::Canvas& canvas, ftxui::Color foreground, ftxui::Color background)
+    void Renderer::drawClock(ftxui::Canvas& canvas, Rect rect, ftxui::Color foreground, ftxui::Color background, bool closeHint)
     {
-        const auto rect = rectFor(app_.clockPaneId());
-        if (!rect || rect->width < 10 || rect->height < 5) return;
+        if (rect.width < 10 || rect.height < 5) return;
 
         const auto style = [foreground, background](ftxui::Cell& pixel)
         {
@@ -812,7 +832,7 @@ namespace nexyth
             pixel.bold = true;
         };
 
-        fillRect(canvas, *rect, " ", style);
+        fillRect(canvas, rect, " ", style);
 
         const std::time_t now = std::time(nullptr);
         const std::tm* local = std::localtime(&now);
@@ -823,11 +843,11 @@ namespace nexyth
         std::strftime(timeBuffer, sizeof(timeBuffer), "%H:%M", local);
         std::strftime(dateBuffer, sizeof(dateBuffer), "%a %Y-%m-%d", local);
 
-        if (rect->width >= 34 && rect->height >= 9)
+        if (rect.width >= 34 && rect.height >= 9)
         {
             const int clockWidth = 4 * kClockGlyphAdvance + kClockGlyphWidth;
-            const int x = rect->x + std::max(0, (rect->width - clockWidth) / 2);
-            const int y = rect->y + std::max(0, (rect->height - 8) / 2);
+            const int x = rect.x + std::max(0, (rect.width - clockWidth) / 2);
+            const int y = rect.y + std::max(0, (rect.height - 8) / 2);
             int cursorX = x;
 
             for (int index : {0, 1})
@@ -848,18 +868,19 @@ namespace nexyth
             }
 
             const std::string date = dateBuffer;
-            const int dateX = rect->x + std::max(0, (rect->width - static_cast<int>(date.size())) / 2);
+            const int dateX = rect.x + std::max(0, (rect.width - static_cast<int>(date.size())) / 2);
             writeText(canvas, dateX, y + 6, date, style);
-            // writeText(canvas, rect->x + 1, rect->y + rect->height - 1, "q close",
-            //          style);
         }
         else
         {
             const std::string text = timeBuffer;
-            const int x = rect->x + std::max(0, (rect->width - static_cast<int>(text.size())) / 2);
-            const int y = rect->y + rect->height / 2;
+            const int x = rect.x + std::max(0, (rect.width - static_cast<int>(text.size())) / 2);
+            const int y = rect.y + rect.height / 2;
             writeText(canvas, x, y, text, style);
-            writeText(canvas, rect->x + 1, rect->y + rect->height - 1, "q close", style);
+            if (closeHint)
+            {
+                writeText(canvas, rect.x + 1, rect.y + rect.height - 1, "q close", style);
+            }
         }
     }
     //!
@@ -990,21 +1011,40 @@ namespace nexyth
         drawBox(canvas, box, fill);
         writeText(canvas, box.x + 1, box.y, " nexyth save layout (Enter save, Esc cancel)", heading);
 
-        const auto& names = app_.layoutNames();
+        const auto& names = app_.filteredLayoutSaveNames();
         const std::string typed = trim(app_.layoutBuffer());
-        const auto match = std::find(names.begin(), names.end(), typed);
-        const bool overwrite = !typed.empty() && match != names.end();
-        const std::size_t matchIndex = overwrite ? static_cast<std::size_t>(std::distance(names.begin(), match)) : names.size();
+        const bool hasSelection = app_.layoutSaveSelected() && !names.empty();
+        std::size_t matchIndex = names.size();
+
+        if (hasSelection)
+        {
+            matchIndex = std::min(app_.layoutIndex(), names.size() - 1);
+        }
+        else if (!typed.empty())
+        {
+            const auto match = std::find(names.begin(), names.end(), typed);
+            if (match != names.end())
+            {
+                matchIndex = static_cast<std::size_t>(std::distance(names.begin(), match));
+            }
+        }
+
+        const bool overwrite = matchIndex != names.size();
 
         const std::string value = "> " + app_.layoutBuffer();
         writeText(canvas, box.x + 1, box.y + 2, value.substr(0, static_cast<std::size_t>(box.width - 2)), fill);
 
-        const std::string status = overwrite ? "! overwrites existing layout: " + typed
-        : names.empty() ? "  no saved layouts yet" : "  new layout";
+        const std::string status = overwrite ? "! overwrites existing layout: " + names[matchIndex]
+        : app_.layoutNames().empty() ? "  no saved layouts yet" : "  new layout";
         const Canvas::Stylizer normalStyle = fill;
         const Canvas::Stylizer warnStyle = heading;
         writeText(canvas, box.x + 1, box.y + 3, status.substr(0, static_cast<std::size_t>(box.width - 2)), overwrite ? warnStyle : normalStyle);
         writeText(canvas, box.x + 1, box.y + 4, " saved layouts:", fill);
+
+        if (names.empty() && !app_.layoutNames().empty())
+        {
+            writeText(canvas, box.x + 1, box.y + 5, "  no matching layouts", fill);
+        }
 
         const int visible = std::max(0, box.height - 7);
         std::size_t start = 0;
@@ -1029,7 +1069,7 @@ namespace nexyth
             i == matchIndex ? warnStyle : normalStyle);
         }
 
-        writeText(canvas, box.x + 1, box.y + box.height - 2, " type a name; Backspace edits; processes restart on restore", fill);
+        writeText(canvas, box.x + 1, box.y + box.height - 2, " type to filter; Up/Down select; Enter save", fill);
     }
     //!
 

@@ -37,7 +37,8 @@ namespace nexyth
             std::string command() const { return command_; }
             std::string startupCommand() const { return startup_command_; }
             void setStartupCommand(std::string command) { startup_command_ = std::move(command); }
-            std::string cwd() const { return pty_.workingDirectory(); }
+            bool isClock() const { return clock_; }
+            std::string cwd() const { return clock_ ? cwd_ : pty_.workingDirectory(); }
             std::string title() const;
             void setTitle(std::string title);
             bool alive() const;
@@ -67,6 +68,7 @@ namespace nexyth
             std::string title_;
             std::atomic<bool> running_{true};
             std::atomic<bool> alive_{true};
+            bool clock_ = false;
             std::atomic<bool> startup_pending_{false};
             std::chrono::steady_clock::time_point started_;
             //<<

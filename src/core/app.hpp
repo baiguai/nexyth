@@ -91,7 +91,9 @@ namespace nexyth
             std::size_t layoutIndex() const { return layout_index_; }
             std::string layoutFilter() const { return layout_filter_; }
             bool layoutFiltering() const { return layout_filtering_; }
+            bool layoutSaveSelected() const { return layout_save_selected_; }
             std::vector<std::string> filteredLayoutNames() const;
+            std::vector<std::string> filteredLayoutSaveNames() const;
             std::vector<HelpEntry> helpEntries() const;
 
             void refresh();
@@ -128,6 +130,8 @@ namespace nexyth
             void paneCommandCancel();
             void appendLayoutChar(char character);
             void backspaceLayoutChar();
+            void layoutSaveNext();
+            void layoutSavePrevious();
             void layoutSaveApply();
             void layoutSaveCancel();
             void toggleLayoutList();
@@ -151,6 +155,7 @@ namespace nexyth
             void closeClock();
 
             void focusDirection(int dx, int dy);
+            void swapDirection(int dx, int dy);
             void focusNext();
             void focusPrevious();
             void splitFocused(bool vertical);
@@ -182,6 +187,7 @@ namespace nexyth
         private:
             //>>
             void refreshLoop();
+            int paneIdInDirection(int dx, int dy) const;
             bool handleKey(const ftxui::Event& event);
             bool handleMouse(ftxui::Event event);
             void clearPending();
@@ -198,6 +204,7 @@ namespace nexyth
             bool resize_mode_ = false;
             bool selecting_ = false;
             std::atomic<bool> clock_active_{false};
+            std::atomic<bool> clock_pane_visible_{false};
             int clock_pane_id_ = -1;
             std::string pending_;
             std::string message_;
@@ -210,6 +217,7 @@ namespace nexyth
             std::size_t layout_index_ = 0;
             std::string layout_filter_;
             bool layout_filtering_ = false;
+            bool layout_save_selected_ = false;
             std::string clipboard_;
             std::size_t help_offset_ = 0;
             std::size_t help_selected_ = 0;

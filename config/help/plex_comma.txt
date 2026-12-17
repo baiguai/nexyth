@@ -1,0 +1,20 @@
+Swap pane up
+============
+Key: ,
+Mode: PLEX (normal mode)
+Action: swap-up
+
+Swaps the focused pane with the nearest pane above it.
+
+WHAT IT DOES
+- Exchanges the two panes in the current tab's split layout, keeping the
+  existing split sizes.
+- Focus stays on the pane you were in, which now occupies the upper slot.
+  Pressing `,` again moves it further up.
+
+WHEN TO USE
+- Reorder split panes without restarting the processes in them.
+
+NOTES
+- Uses the same neighbor as `focus-up`.
+- If there is no pane above, nothing changes.

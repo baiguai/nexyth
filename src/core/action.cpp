@@ -81,6 +81,10 @@ namespace nexyth
         add(*this, "focus-down", [](App& app, const auto&) { app.focusDirection(0, 1); });
         add(*this, "focus-next", [](App& app, const auto&) { app.focusNext(); });
         add(*this, "focus-previous", [](App& app, const auto&) { app.focusPrevious(); });
+        add(*this, "swap-left", [](App& app, const auto&) { app.swapDirection(-1, 0); });
+        add(*this, "swap-right", [](App& app, const auto&) { app.swapDirection(1, 0); });
+        add(*this, "swap-up", [](App& app, const auto&) { app.swapDirection(0, -1); });
+        add(*this, "swap-down", [](App& app, const auto&) { app.swapDirection(0, 1); });
 
         add(*this, "split-horizontal", [](App& app, const auto&) { app.splitWindow(false); });
         add(*this, "split-vertical", [](App& app, const auto&) { app.splitWindow(true); });
