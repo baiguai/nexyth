@@ -176,6 +176,8 @@ namespace nexyth
                         case '&': return "amp";
                         case '.': return "dot";
                         case ',': return "comma";
+                        case '<': return "less";
+                        case '>': return "greater";
                         case ';': return "semicolon";
                         case ':': return "colon";
                         case '~': return "tilde";
@@ -2048,24 +2050,22 @@ namespace nexyth
         Focus Handling
     */
         /*!
-            Directional Pane Focus
+            Pane Id In Direction
+
+            Finds the nearest pane in the requested direction using the same
+            geometry as directional focus. Returns -1 if there is no such pane.
 
             !_method
         */
-        void App::focusDirection(int dx, int dy)
+        int App::paneIdInDirection(int dx, int dy) const
         {
             auto pane = workspace_.focusedPane();
 
-            if (!pane) return;
+            if (!pane) return -1;
 
             const auto currentRect = renderer_.rectFor(pane->id());
 
-            if (!currentRect)
-            {
-                workspace_.focusNextPane();
-                refresh();
-                return;
-            }
+            if (!currentRect) return -1;
 
             const int cx = currentRect->x + currentRect->width / 2;
             const int cy = currentRect->y + currentRect->height / 2;
@@ -2089,8 +2089,59 @@ namespace nexyth
                     bestId = entry.pane->id();
                 }
             }
+
+            return bestId;
+        }
+        //!
+
+        /*!
+            Directional Pane Focus
+
+            !_method
+        */
+        void App::focusDirection(int dx, int dy)
+        {
+            auto pane = workspace_.focusedPane();
+
+            if (!pane) return;
+
+            if (!renderer_.rectFor(pane->id()))
+            {
+                workspace_.focusNextPane();
+                refresh();
+                return;
+            }
+
+            const int bestId = paneIdInDirection(dx, dy);
             if (bestId >= 0) workspace_.setFocus(bestId);
 
+            refresh();
+        }
+        //!
+
+        /*!
+            Directional Pane Swap
+
+            Swaps the focused pane with the nearest pane in the requested
+            direction. Focus stays on the moved pane so a direction can be
+            pressed repeatedly to keep moving it.
+
+            !_method
+        */
+        void App::swapDirection(int dx, int dy)
+        {
+            auto pane = workspace_.focusedPane();
+
+            if (!pane) return;
+
+            const int neighborId = paneIdInDirection(dx, dy);
+
+            if (neighborId < 0) return;
+
+            workspace_.swapPanes(pane->id(), neighborId);
+
+            const auto size = ftxui::Terminal::Size();
+            renderer_.computeLayout(std::max(10, size.dimx), std::max(4, size.dimy));
             refresh();
         }
         //!

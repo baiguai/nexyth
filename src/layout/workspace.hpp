@@ -46,6 +46,7 @@ namespace nexyth
             std::shared_ptr<Pane> focusedPane() const;
             bool hasClockPane() const;
             void setFocus(int paneId);
+            void swapPanes(int firstId, int secondId);
             void focusNextPane();
             void focusPreviousPane();
             void collectPanes(const NodePtr& node, std::vector<int>& out) const;

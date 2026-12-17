@@ -1,6 +1,7 @@
 #include "workspace.hpp"
 
 #include <algorithm>
+#include <utility>
 
 namespace nexyth
 {
@@ -183,6 +184,30 @@ namespace nexyth
     {
         if (active_ < 0 || active_ >= static_cast<int>(tabs_.size())) return;
         if (findPane(tabs_[active_].root, paneId)) tabs_[active_].focusId = paneId;
+    }
+    //!
+
+    /*!
+        Swap Panes
+
+        Exchanges the panes held by the two leaf nodes, leaving the split tree,
+        ratios and focus id untouched so the focused pane moves to the other
+        pane's slot.
+
+        !_method
+    */
+    void Workspace::swapPanes(int firstId, int secondId)
+    {
+        if (firstId == secondId) return;
+        if (active_ < 0 || active_ >= static_cast<int>(tabs_.size())) return;
+
+        Tab& tab = tabs_[active_];
+        const auto first = findPane(tab.root, firstId);
+        const auto second = findPane(tab.root, secondId);
+
+        if (!first || !second || !first->pane || !second->pane) return;
+
+        std::swap(first->pane, second->pane);
     }
     //!
 

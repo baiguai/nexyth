@@ -155,6 +155,7 @@ namespace nexyth
             void closeClock();
 
             void focusDirection(int dx, int dy);
+            void swapDirection(int dx, int dy);
             void focusNext();
             void focusPrevious();
             void splitFocused(bool vertical);
@@ -186,6 +187,7 @@ namespace nexyth
         private:
             //>>
             void refreshLoop();
+            int paneIdInDirection(int dx, int dy) const;
             bool handleKey(const ftxui::Event& event);
             bool handleMouse(ftxui::Event event);
             void clearPending();
