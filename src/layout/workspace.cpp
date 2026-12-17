@@ -106,6 +106,31 @@ namespace nexyth
     //!
 
     /*!
+        Check for a Clock Pane
+
+        !_method
+    */
+    bool Workspace::hasClockPane() const
+    {
+        if (active_ < 0 || active_ >= static_cast<int>(tabs_.size())) return false;
+        return nodeHasClockPane(tabs_[active_].root);
+    }
+    //!
+
+    /*!
+        Check a Node for a Clock Pane
+
+        !_method
+    */
+    bool Workspace::nodeHasClockPane(const NodePtr& node) const
+    {
+        if (!node) return false;
+        if (node->type == Node::Type::Leaf) return node->pane && node->pane->isClock();
+        return nodeHasClockPane(node->first) || nodeHasClockPane(node->second);
+    }
+    //!
+
+    /*!
         Collect Panes
 
         !_method

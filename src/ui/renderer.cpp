@@ -308,7 +308,7 @@ namespace nexyth
             }
         }
 
-        if (pane && app_.mode() == Mode::Insert)
+        if (pane && !pane->isClock() && app_.mode() == Mode::Insert)
         {
             std::lock_guard<std::mutex> lock(pane->mutex());
             const Buffer& buffer = pane->buffer();
@@ -438,9 +438,17 @@ namespace nexyth
             }
         }
 
-        if (app_.clockActive())
+        for (const auto& entry : paneRects_)
         {
-            drawClock(canvas, foreground, background);
+            if (!entry.pane) continue;
+
+            const bool persistent = entry.pane->isClock();
+            const bool overlay = app_.clockActive() && entry.pane->id() == app_.clockPaneId();
+
+            if (persistent || overlay)
+            {
+                drawClock(canvas, entry.inner, foreground, background, overlay && !persistent);
+            }
         }
 
         if (settings.tabbar) drawTabs(canvas, width, 0, foreground, background);
@@ -800,10 +808,9 @@ namespace nexyth
 
         !_method
     */
-    void Renderer::drawClock(ftxui::Canvas& canvas, ftxui::Color foreground, ftxui::Color background)
+    void Renderer::drawClock(ftxui::Canvas& canvas, Rect rect, ftxui::Color foreground, ftxui::Color background, bool closeHint)
     {
-        const auto rect = rectFor(app_.clockPaneId());
-        if (!rect || rect->width < 10 || rect->height < 5) return;
+        if (rect.width < 10 || rect.height < 5) return;
 
         const auto style = [foreground, background](ftxui::Cell& pixel)
         {
@@ -812,7 +819,7 @@ namespace nexyth
             pixel.bold = true;
         };
 
-        fillRect(canvas, *rect, " ", style);
+        fillRect(canvas, rect, " ", style);
 
         const std::time_t now = std::time(nullptr);
         const std::tm* local = std::localtime(&now);
@@ -823,11 +830,11 @@ namespace nexyth
         std::strftime(timeBuffer, sizeof(timeBuffer), "%H:%M", local);
         std::strftime(dateBuffer, sizeof(dateBuffer), "%a %Y-%m-%d", local);
 
-        if (rect->width >= 34 && rect->height >= 9)
+        if (rect.width >= 34 && rect.height >= 9)
         {
             const int clockWidth = 4 * kClockGlyphAdvance + kClockGlyphWidth;
-            const int x = rect->x + std::max(0, (rect->width - clockWidth) / 2);
-            const int y = rect->y + std::max(0, (rect->height - 8) / 2);
+            const int x = rect.x + std::max(0, (rect.width - clockWidth) / 2);
+            const int y = rect.y + std::max(0, (rect.height - 8) / 2);
             int cursorX = x;
 
             for (int index : {0, 1})
@@ -848,18 +855,19 @@ namespace nexyth
             }
 
             const std::string date = dateBuffer;
-            const int dateX = rect->x + std::max(0, (rect->width - static_cast<int>(date.size())) / 2);
+            const int dateX = rect.x + std::max(0, (rect.width - static_cast<int>(date.size())) / 2);
             writeText(canvas, dateX, y + 6, date, style);
-            // writeText(canvas, rect->x + 1, rect->y + rect->height - 1, "q close",
-            //          style);
         }
         else
         {
             const std::string text = timeBuffer;
-            const int x = rect->x + std::max(0, (rect->width - static_cast<int>(text.size())) / 2);
-            const int y = rect->y + rect->height / 2;
+            const int x = rect.x + std::max(0, (rect.width - static_cast<int>(text.size())) / 2);
+            const int y = rect.y + rect.height / 2;
             writeText(canvas, x, y, text, style);
-            writeText(canvas, rect->x + 1, rect->y + rect->height - 1, "q close", style);
+            if (closeHint)
+            {
+                writeText(canvas, rect.x + 1, rect.y + rect.height - 1, "q close", style);
+            }
         }
     }
     //!

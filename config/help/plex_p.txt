@@ -10,6 +10,8 @@ WHAT IT DOES
 - Opens an editor to define a command for the focused pane.
 - The command is stored with saved layouts and executed in the pane when the
   layout recreates it.
+- Set the command to `[clock]` to turn the recreated pane into a Nexyth clock
+  panel instead of starting a shell.
 
 EDITOR CONTROLS
 - Enter: add a line
@@ -19,6 +21,12 @@ EDITOR CONTROLS
 WHEN TO USE
 - Make a layout self-starting (e.g. run a dev server, tail logs, open an ssh
   session) when restored.
+
+SPECIAL COMMANDS
+[clock]
+Sets the current pane as a persistent clock.
+(to undo this, clear the pane command and re-save the layout)
+
 
 NOTES
 - Commands are per-pane and tied to layout restoration.

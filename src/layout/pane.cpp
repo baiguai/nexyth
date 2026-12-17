@@ -2,15 +2,28 @@
 
 #include <chrono>
 
+#include "../utils.hpp"
+
 namespace nexyth
 {
+    namespace
+    {
+        bool isClockCommand(const std::string& value)
+        {
+            return lower(trim(value)) == "[clock]";
+        }
+    }
+
     /*!
         Pane Constructor
 
         !_ctor
     */
     Pane::Pane(int id, std::string command, int columns, int rows, int scrollback, std::function<void(int)> onData, std::string cwd, std::string startupCommand)
-        : id_(id), command_(std::move(command)), startup_command_(std::move(startupCommand)), cwd_(std::move(cwd)), buffer_(columns, rows, scrollback), onData_(std::move(onData)) {}
+        : id_(id), command_(std::move(command)), startup_command_(std::move(startupCommand)), cwd_(std::move(cwd)), buffer_(columns, rows, scrollback), onData_(std::move(onData))
+    {
+        clock_ = isClockCommand(command_) || isClockCommand(startup_command_);
+    }
     //!
 
     /*!
@@ -40,6 +53,12 @@ namespace nexyth
     void Pane::start()
     {
         if (reader_.joinable()) return;
+
+        if (clock_)
+        {
+            setTitle("clock");
+            return;
+        }
 
         if (!pty_.spawn(command_, buffer_.columns(), buffer_.rows(), cwd_))
         {
@@ -118,7 +137,7 @@ namespace nexyth
     */
     bool Pane::alive() const
     {
-        return alive_ && pty_.hasProcess();
+        return clock_ || (alive_ && pty_.hasProcess());
     }
     //!
 

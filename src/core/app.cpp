@@ -539,6 +539,7 @@ namespace nexyth
             const auto size = ftxui::Terminal::Size();
             const int width = std::max(10, size.dimx);
             const int height = std::max(4, size.dimy);
+            clock_pane_visible_.store(workspace_.hasClockPane(), std::memory_order_relaxed);
             renderer_.computeLayout(width, height);
 
             return std::make_shared<CursorNode>(
@@ -1557,7 +1558,9 @@ namespace nexyth
                 std::this_thread::sleep_for(kFrameInterval);
                 const auto now = std::chrono::steady_clock::now();
 
-                if (clock_active_.load(std::memory_order_relaxed) && now - last_clock_tick >= std::chrono::seconds(1))
+                if ((clock_active_.load(std::memory_order_relaxed) ||
+                     clock_pane_visible_.load(std::memory_order_relaxed)) &&
+                    now - last_clock_tick >= std::chrono::seconds(1))
                 {
                     refresh_pending_.store(true, std::memory_order_relaxed);
                     last_clock_tick = now;

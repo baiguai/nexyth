@@ -1516,7 +1516,7 @@
                   {
                     "id": "b7b09b1f",
                     "title": "Ftxui Render",
-                    "content": "Ftxui Render\n\nftxui::Element App::OnRender()\n{\n    const auto size = ftxui::Terminal::Size();\n    const int width = std::max(10, size.dimx);\n    const int height = std::max(4, size.dimy);\n    renderer_.computeLayout(width, height);\n\n    return std::make_shared<CursorNode>(\n    ftxui::canvas(width, height, [this, width, height](ftxui::Canvas& c)\n    {\n        renderer_.draw(c, width, height);\n    }) | ftxui::flex,\n    renderer_.terminalCursorScreenPosition());\n}",
+                    "content": "Ftxui Render\n\nftxui::Element App::OnRender()\n{\n    const auto size = ftxui::Terminal::Size();\n    const int width = std::max(10, size.dimx);\n    const int height = std::max(4, size.dimy);\n    clock_pane_visible_.store(workspace_.hasClockPane(), std::memory_order_relaxed);\n    renderer_.computeLayout(width, height);\n\n    return std::make_shared<CursorNode>(\n    ftxui::canvas(width, height, [this, width, height](ftxui::Canvas& c)\n    {\n        renderer_.draw(c, width, height);\n    }) | ftxui::flex,\n    renderer_.terminalCursorScreenPosition());\n}",
                     "children": [],
                     "expanded": false
                   },
@@ -2595,7 +2595,7 @@
                   {
                     "id": "b46c8be0",
                     "title": "Private Members",
-                    "content": "Private Members\n\nvoid refreshLoop();\nbool handleKey(const ftxui::Event& event);\nbool handleMouse(ftxui::Event event);\nvoid clearPending();\nvoid emitClipboard(const std::string& text);\nvoid applyTheme(const Theme& theme);\n\nftxui::ScreenInteractive* screen_ = nullptr;\nConfig config_;\nWorkspace workspace_;\nRenderer renderer_;\nMode mode_ = Mode::Normal;\nOverlay overlay_ = Overlay::None;\nbool zoom_ = false;\nbool resize_mode_ = false;\nbool selecting_ = false;\nstd::atomic<bool> clock_active_{false};\nint clock_pane_id_ = -1;\nstd::string pending_;\nstd::string message_;\nstd::string help_filter_;\nbool help_filtering_ = false;\nstd::string rename_buffer_;\nstd::string layout_buffer_;\nstd::string pane_command_buffer_;\nstd::vector<std::string> layout_names_;\nstd::size_t layout_index_ = 0;\nstd::string layout_filter_;\nbool layout_filtering_ = false;\nstd::string clipboard_;\nstd::size_t help_offset_ = 0;\nstd::size_t help_selected_ = 0;\nbool help_detail_ = false;\nstd::string help_detail_title_;\nstd::vector<std::string> help_detail_lines_;\nstd::size_t theme_index_ = 0;\nstd::chrono::steady_clock::time_point pending_time_;\nstd::chrono::steady_clock::time_point message_time_;\nstd::chrono::steady_clock::time_point last_escape_time_;\nstd::atomic<bool> refresh_pending_{false};\nstd::atomic<bool> refresh_running_{true};\nstd::thread refresh_thread_;\nmutable std::mutex message_mutex_;",
+                    "content": "Private Members\n\nvoid refreshLoop();\nbool handleKey(const ftxui::Event& event);\nbool handleMouse(ftxui::Event event);\nvoid clearPending();\nvoid emitClipboard(const std::string& text);\nvoid applyTheme(const Theme& theme);\n\nftxui::ScreenInteractive* screen_ = nullptr;\nConfig config_;\nWorkspace workspace_;\nRenderer renderer_;\nMode mode_ = Mode::Normal;\nOverlay overlay_ = Overlay::None;\nbool zoom_ = false;\nbool resize_mode_ = false;\nbool selecting_ = false;\nstd::atomic<bool> clock_active_{false};\nstd::atomic<bool> clock_pane_visible_{false};\nint clock_pane_id_ = -1;\nstd::string pending_;\nstd::string message_;\nstd::string help_filter_;\nbool help_filtering_ = false;\nstd::string rename_buffer_;\nstd::string layout_buffer_;\nstd::string pane_command_buffer_;\nstd::vector<std::string> layout_names_;\nstd::size_t layout_index_ = 0;\nstd::string layout_filter_;\nbool layout_filtering_ = false;\nstd::string clipboard_;\nstd::size_t help_offset_ = 0;\nstd::size_t help_selected_ = 0;\nbool help_detail_ = false;\nstd::string help_detail_title_;\nstd::vector<std::string> help_detail_lines_;\nstd::size_t theme_index_ = 0;\nstd::chrono::steady_clock::time_point pending_time_;\nstd::chrono::steady_clock::time_point message_time_;\nstd::chrono::steady_clock::time_point last_escape_time_;\nstd::atomic<bool> refresh_pending_{false};\nstd::atomic<bool> refresh_running_{true};\nstd::thread refresh_thread_;\nmutable std::mutex message_mutex_;",
                     "children": [],
                     "expanded": false
                   },
@@ -2971,7 +2971,7 @@
               {
                 "id": "6c05ed6a",
                 "title": "Start",
-                "content": "Start\n\nSignature: void Pane::start()\nMethod: start\nReturns: void Pane\nCalls:\n    [readLoop]_Read Loop_\n    [setTitle]_Set Title_\nCalled By:\n    [computeLayout]_Compute Layout_\n    [drawLayoutListOverlay]_Draw Layout List Overlay_\n    [drawLayoutSaveOverlay]_Draw Layout Save Overlay_\n    [drawPaneCommandOverlay]_Draw Pane Command Overlay_\n    [drawThemesOverlay]_Draw Themes Overlay_\n    [fireStartupCommand]_Fire the Startup Command_\n    [makePane]_Make Pane_\n    [Pane Handling]_Pane Handling_\n    [parseParameters]_Parse Parameters_\n    [putText]_Put Text_\n    [resize]_Resize_\n    [scrollBy]_Scroll By_\n    [setNavigation]_Set Navigation_\n    [splitLines]_Split Text Into Lines_\n\n--------------------------------------------------------------------------------\n\nvoid Pane::start()\n{\n    if (reader_.joinable()) return;\n\n    if (!pty_.spawn(command_, buffer_.columns(), buffer_.rows(), cwd_))\n    {\n        alive_ = false;\n        setTitle(\"[failed]\");\n        return;\n    }\n\n    started_ = std::chrono::steady_clock::now();\n    startup_pending_ = !startup_command_.empty();\n    reader_ = std::thread([this] { readLoop(); });\n}",
+                "content": "Start\n\nSignature: void Pane::start()\nMethod: start\nReturns: void Pane\nCalls:\n    [readLoop]_Read Loop_\n    [setTitle]_Set Title_\nCalled By:\n    [computeLayout]_Compute Layout_\n    [drawLayoutListOverlay]_Draw Layout List Overlay_\n    [drawLayoutSaveOverlay]_Draw Layout Save Overlay_\n    [drawPaneCommandOverlay]_Draw Pane Command Overlay_\n    [drawThemesOverlay]_Draw Themes Overlay_\n    [fireStartupCommand]_Fire the Startup Command_\n    [makePane]_Make Pane_\n    [Pane Handling]_Pane Handling_\n    [parseParameters]_Parse Parameters_\n    [putText]_Put Text_\n    [resize]_Resize_\n    [scrollBy]_Scroll By_\n    [setNavigation]_Set Navigation_\n    [splitLines]_Split Text Into Lines_\n\n--------------------------------------------------------------------------------\n\nvoid Pane::start()\n{\n    if (reader_.joinable()) return;\n\n    if (clock_)\n    {\n        setTitle(\"clock\");\n        return;\n    }\n\n    if (!pty_.spawn(command_, buffer_.columns(), buffer_.rows(), cwd_))\n    {\n        alive_ = false;\n        setTitle(\"[failed]\");\n        return;\n    }\n\n    started_ = std::chrono::steady_clock::now();\n    startup_pending_ = !startup_command_.empty();\n    reader_ = std::thread([this] { readLoop(); });\n}",
                 "children": [],
                 "expanded": false
               },
@@ -2998,14 +2998,14 @@
                   {
                     "id": "3f50e55a",
                     "title": "Private Members",
-                    "content": "Private Members\n\nvoid readLoop();\nvoid fireStartupCommand();\n\nint id_ = 0;\nstd::string command_;\nstd::string startup_command_;\nstd::string cwd_;\nBuffer buffer_;\nstd::function<void(int)> onData_;\nPty pty_;\nstd::thread reader_;\nstd::mutex mutex_;\nmutable std::mutex title_mutex_;\nstd::string title_;\nstd::atomic<bool> running_{true};\nstd::atomic<bool> alive_{true};\nstd::atomic<bool> startup_pending_{false};\nstd::chrono::steady_clock::time_point started_;",
+                    "content": "Private Members\n\nvoid readLoop();\nvoid fireStartupCommand();\n\nint id_ = 0;\nstd::string command_;\nstd::string startup_command_;\nstd::string cwd_;\nBuffer buffer_;\nstd::function<void(int)> onData_;\nPty pty_;\nstd::thread reader_;\nstd::mutex mutex_;\nmutable std::mutex title_mutex_;\nstd::string title_;\nstd::atomic<bool> running_{true};\nstd::atomic<bool> alive_{true};\nbool clock_ = false;\nstd::atomic<bool> startup_pending_{false};\nstd::chrono::steady_clock::time_point started_;",
                     "children": [],
                     "expanded": false
                   },
                   {
                     "id": "45443f55",
                     "title": "Public Members",
-                    "content": "Public Members\n\nPane(int id, std::string command, int columns, int rows, int scrollback,\nstd::function<void(int)> onData, std::string cwd = \"\",\nstd::string startupCommand = \"\");\n~Pane();\nPane(const Pane&) = delete;\nPane& operator=(const Pane&) = delete;\n\nvoid start();\nvoid write(const std::string& data);\nvoid resize(int columns, int rows);\nint id() const { return id_; }\nstd::string command() const { return command_; }\nstd::string startupCommand() const { return startup_command_; }\nvoid setStartupCommand(std::string command) { startup_command_ = std::move(command); }\nstd::string cwd() const { return pty_.workingDirectory(); }\nstd::string title() const;\nvoid setTitle(std::string title);\nbool alive() const;\nBuffer& buffer() { return buffer_; }\nstd::mutex& mutex() { return mutex_; }",
+                    "content": "Public Members\n\nPane(int id, std::string command, int columns, int rows, int scrollback,\nstd::function<void(int)> onData, std::string cwd = \"\",\nstd::string startupCommand = \"\");\n~Pane();\nPane(const Pane&) = delete;\nPane& operator=(const Pane&) = delete;\n\nvoid start();\nvoid write(const std::string& data);\nvoid resize(int columns, int rows);\nint id() const { return id_; }\nstd::string command() const { return command_; }\nstd::string startupCommand() const { return startup_command_; }\nvoid setStartupCommand(std::string command) { startup_command_ = std::move(command); }\nbool isClock() const { return clock_; }\nstd::string cwd() const { return clock_ ? cwd_ : pty_.workingDirectory(); }\nstd::string title() const;\nvoid setTitle(std::string title);\nbool alive() const;\nBuffer& buffer() { return buffer_; }\nstd::mutex& mutex() { return mutex_; }",
                     "children": [],
                     "expanded": false
                   }
@@ -3021,21 +3021,35 @@
             "content": "",
             "children": [
               {
-                "id": "5a53db49",
+                "id": "fa014a97",
+                "title": "Check a Node for a Clock Pane",
+                "content": "Check a Node for a Clock Pane\n\nSignature: bool Workspace::nodeHasClockPane(const NodePtr& node) const\nMethod: nodeHasClockPane\nReturns: bool Workspace\nQualifiers: const\nParameters:\n    node const NodePtr&\nCalls: (none found)\nCalled By:\n    [nodeHasClockPane]_Check a Node for a Clock Pane_\n    [hasClockPane]_Check for a Clock Pane_",
+                "children": [],
+                "expanded": false
+              },
+              {
+                "id": "218a595d",
+                "title": "Check for a Clock Pane",
+                "content": "Check for a Clock Pane\n\nSignature: bool Workspace::hasClockPane() const\nMethod: hasClockPane\nReturns: bool Workspace\nQualifiers: const\nCalls:\n    [nodeHasClockPane]_Check a Node for a Clock Pane_\nCalled By:\n    [Ftxui Render]_Ftxui Render_",
+                "children": [],
+                "expanded": false
+              },
+              {
+                "id": "618c14ea",
                 "title": "Close Pane",
                 "content": "Close Pane\n\nSignature: void Workspace::closePane(int columns, int rows)\nMethod: closePane\nReturns: void Workspace\nParameters:\n    columns int\n    rows    int\nCalls:\n    [collectPanes]_Collect Panes_\n    [findPane]_Find Pane_\n    [findParent]_Find Parent_\n    [makePane]_Make Pane_\n    [replaceNode]_Replace Node_\nCalled By:\n    [The Action Registry]_The Action Registry_",
                 "children": [],
                 "expanded": false
               },
               {
-                "id": "e73cc7e2",
+                "id": "fc4b20b4",
                 "title": "Close Tab",
                 "content": "Close Tab\n\nSignature: void Workspace::closeTab()\nMethod: closeTab\nReturns: void Workspace\nCalls:\n    [normalizeFocus]_Normalize Focus_\nCalled By:\n    [The Action Registry]_The Action Registry_",
                 "children": [],
                 "expanded": false
               },
               {
-                "id": "218a595d",
+                "id": "7308bf43",
                 "title": "Collect Panes",
                 "content": "Collect Panes\n\nSignature: void Workspace::collectPanes(const NodePtr& node, std::vector<int>& out) const\nMethod: collectPanes\nReturns: void Workspace\nQualifiers: const\nParameters:\n    node const NodePtr&\n    out  std::vector<int>&\nCalls: (none found)\nCalled By:\n    [closePane]_Close Pane_\n    [collectPanes]_Collect Panes_\n    [focusNextPane]_Focus Next Pane_\n    [focusPreviousPane]_Focus Previous Pane_\n    [normalizeFocus]_Normalize Focus_\n    [restore]_Restore a Workspace_\n    [snapshot]_Snapshot the Workspace_",
                 "children": [],
@@ -3049,7 +3063,7 @@
                 "expanded": false
               },
               {
-                "id": "94547c88",
+                "id": "8eb83d04",
                 "title": "Focus Next Pane",
                 "content": "Focus Next Pane\n\nSignature: void Workspace::focusNextPane()\nMethod: focusNextPane\nReturns: void Workspace\nCalls:\n    [collectPanes]_Collect Panes_\nCalled By:\n    [focusDirection]_Directional Pane Focus_\n    [focusNext]_Focus Next Pane_",
                 "children": [],
@@ -3063,7 +3077,7 @@
                 "expanded": false
               },
               {
-                "id": "b7cf100d",
+                "id": "c995508b",
                 "title": "Focus Previous Pane",
                 "content": "Focus Previous Pane\n\nSignature: void Workspace::focusPreviousPane()\nMethod: focusPreviousPane\nReturns: void Workspace\nCalls:\n    [collectPanes]_Collect Panes_\nCalled By:\n    [focusPrevious]_Focus Previous Pane_",
                 "children": [],
@@ -3077,49 +3091,49 @@
                 "expanded": false
               },
               {
-                "id": "c995508b",
+                "id": "8590af20",
                 "title": "New Tab",
                 "content": "New Tab\n\nSignature: void Workspace::newTab(int columns, int rows)\nMethod: newTab\nReturns: void Workspace\nParameters:\n    columns int\n    rows    int\nCalls:\n    [focusedPane]_Focus Pane_\n    [makePane]_Make Pane_\n    [makePaneNode]_Make Pane Node_\n    [tab]_Tab_\nCalled By:\n    [The Action Registry]_The Action Registry_",
                 "children": [],
                 "expanded": false
               },
               {
-                "id": "fa014a97",
+                "id": "94547c88",
                 "title": "Normalize Focus",
                 "content": "Normalize Focus\n\nSignature: void Workspace::normalizeFocus(Tab& tab)\nMethod: normalizeFocus\nReturns: void Workspace\nParameters:\n    tab Tab&\nCalls:\n    [collectPanes]_Collect Panes_\nCalled By:\n    [closeTab]_Close Tab_\n    [selectTab]_Select Tab_",
                 "children": [],
                 "expanded": false
               },
               {
-                "id": "52a42e0f",
+                "id": "c17e7e70",
                 "title": "Reset to the Initial Workspace",
                 "content": "Reset to the Initial Workspace\n\nRecreates a single fresh tab and pane, discarding every current tab,\nsplit and pane, exactly as when the application first starts.\n\nSignature: void Workspace::reset(int columns, int rows)\nMethod: reset\nReturns: void Workspace\nParameters:\n    columns int\n    rows    int\nCalls:\n    [createInitial]_Create Initial_\nCalled By:\n    [computeLayout]_Compute Layout_\n    [Feed]_Feed_\n    [resetLayout]_Reset to the Initial Layout_",
                 "children": [],
                 "expanded": false
               },
               {
-                "id": "6e5f56a6",
+                "id": "605caec2",
                 "title": "Restore a Workspace",
                 "content": "Restore a Workspace\n\nExisting panes are stopped and recreated from the snapshot. Live\nprocesses, terminal scrollback and application state are not saved.\n\nSignature: void Workspace::restore(const LayoutSnapshot& snapshot, int width, int height)\nMethod: restore\nReturns: void Workspace\nParameters:\n    snapshot const LayoutSnapshot&\n    width    int\n    height   int\nCalls:\n    [collectPanes]_Collect Panes_\n    [makePane]_Make Pane_\n    [makePaneNode]_Make Pane Node_\n    [restoreNode]_Restore One Node_\n    [tab]_Tab_\nCalled By:\n    [layoutListApply]_Apply the Selected Layout_",
                 "children": [],
                 "expanded": false
               },
               {
-                "id": "618c14ea",
+                "id": "6e5f56a6",
                 "title": "Restore One Node",
                 "content": "Restore One Node\n\nSignature: NodePtr Workspace::restoreNode(const LayoutNodePtr& node, int width, int height)\nMethod: restoreNode\nReturns: NodePtr Workspace\nParameters:\n    node   const LayoutNodePtr&\n    width  int\n    height int\nCalls:\n    [makePane]_Make Pane_\n    [makePaneNode]_Make Pane Node_\n    [makeSplitNode]_Make Split Node_\nCalled By:\n    [restore]_Restore a Workspace_\n    [restoreNode]_Restore One Node_",
                 "children": [],
                 "expanded": false
               },
               {
-                "id": "8eb83d04",
+                "id": "e73cc7e2",
                 "title": "Select Tab",
                 "content": "Select Tab\n\nSignature: void Workspace::selectTab(int oneBased)\nMethod: selectTab\nReturns: void Workspace\nParameters:\n    oneBased int\nCalls:\n    [normalizeFocus]_Normalize Focus_\nCalled By:\n    [The Action Registry]_The Action Registry_",
                 "children": [],
                 "expanded": false
               },
               {
-                "id": "7308bf43",
+                "id": "b7cf100d",
                 "title": "Set Focus",
                 "content": "Set Focus\n\nSignature: void Workspace::setFocus(int paneId)\nMethod: setFocus\nReturns: void Workspace\nParameters:\n    paneId int\nCalls:\n    [findPane]_Find Pane_\nCalled By:\n    [focusDirection]_Directional Pane Focus_\n    [handleMouse]_Handle the Mouse_",
                 "children": [],
@@ -3133,28 +3147,28 @@
                 "expanded": false
               },
               {
-                "id": "73ac119e",
+                "id": "622cb09f",
                 "title": "Snapshot One Node",
                 "content": "Snapshot One Node\n\nSignature: LayoutNodePtr Workspace::snapshotNode(const NodePtr& node) const\nMethod: snapshotNode\nReturns: LayoutNodePtr Workspace\nQualifiers: const\nParameters:\n    node const NodePtr&\nCalls: (none found)\nCalled By:\n    [snapshotNode]_Snapshot One Node_\n    [snapshot]_Snapshot the Workspace_",
                 "children": [],
                 "expanded": false
               },
               {
-                "id": "622cb09f",
+                "id": "52a42e0f",
                 "title": "Snapshot the Workspace",
                 "content": "Snapshot the Workspace\n\nCaptures tabs, split geometry, tab names, focused panes and each\npane's launch command and best-effort working directory.\n\nSignature: LayoutSnapshot Workspace::snapshot() const\nMethod: snapshot\nReturns: LayoutSnapshot Workspace\nQualifiers: const\nCalls:\n    [collectPanes]_Collect Panes_\n    [snapshotNode]_Snapshot One Node_\nCalled By:\n    [layoutSaveApply]_Apply the Layout Save_\n    [layoutListApply]_Apply the Selected Layout_\n    [load]_Load a Named Layout_\n    [restore]_Restore a Workspace_\n    [save]_Save a Named Layout_",
                 "children": [],
                 "expanded": false
               },
               {
-                "id": "8590af20",
+                "id": "5a53db49",
                 "title": "Split Focused",
                 "content": "Split Focused\n\nSignature: void Workspace::splitFocused(bool vertical, int columns, int rows)\nMethod: splitFocused\nReturns: void Workspace\nParameters:\n    vertical bool\n    columns  int\n    rows     int\nCalls:\n    [findPane]_Find Pane_\n    [makePane]_Make Pane_\n    [makePaneNode]_Make Pane Node_\n    [makeSplitNode]_Make Split Node_\n    [replacePane]_Replace Pane_\nCalled By:\n    [The Action Registry]_The Action Registry_",
                 "children": [],
                 "expanded": false
               },
               {
-                "id": "fc4b20b4",
+                "id": "73ac119e",
                 "title": "Split Window",
                 "content": "Split Window\n\nSignature: void Workspace::splitWindow(bool vertical, int columns, int rows)\nMethod: splitWindow\nReturns: void Workspace\nParameters:\n    vertical bool\n    columns  int\n    rows     int\nCalls:\n    [findPane]_Find Pane_\n    [makePane]_Make Pane_\n    [makePaneNode]_Make Pane Node_\n    [makeSplitNode]_Make Split Node_\nCalled By:\n    [The Action Registry]_The Action Registry_",
                 "children": [],
@@ -3197,14 +3211,14 @@
                   {
                     "id": "5b582b06",
                     "title": "Private Members",
-                    "content": "Private Members\n\nstd::shared_ptr<Pane> makePane(int columns, int rows,\nconst std::string& command = {}, const std::string& cwd = {},\nconst std::string& startupCommand = {});\nLayoutNodePtr snapshotNode(const NodePtr& node) const;\nNodePtr restoreNode(const LayoutNodePtr& node, int width, int height);\nvoid normalizeFocus(Tab& tab);\n\nstd::string shell_;\nint scrollback_ = 20000;\nstd::function<void(int)> onData_;\nstd::vector<Tab> tabs_;\nint active_ = 0;\nint next_id_ = 1;",
+                    "content": "Private Members\n\nstd::shared_ptr<Pane> makePane(int columns, int rows,\nconst std::string& command = {}, const std::string& cwd = {},\nconst std::string& startupCommand = {});\nLayoutNodePtr snapshotNode(const NodePtr& node) const;\nNodePtr restoreNode(const LayoutNodePtr& node, int width, int height);\nbool nodeHasClockPane(const NodePtr& node) const;\nvoid normalizeFocus(Tab& tab);\n\nstd::string shell_;\nint scrollback_ = 20000;\nstd::function<void(int)> onData_;\nstd::vector<Tab> tabs_;\nint active_ = 0;\nint next_id_ = 1;",
                     "children": [],
                     "expanded": false
                   },
                   {
                     "id": "da39970f",
                     "title": "Public Members",
-                    "content": "Public Members\n\nWorkspace(std::string shell, int scrollback, std::function<void(int)> onData);\n\nvoid createInitial(int columns, int rows);\nstd::vector<Tab>& tabs() { return tabs_; }\nconst std::vector<Tab>& tabs() const { return tabs_; }\nTab& active() { return tabs_[active_]; }\nint activeIndex() const { return active_; }\nint tabCount() const { return static_cast<int>(tabs_.size()); }\nstd::string tabLabel(int index) const;\nvoid setTabName(std::string name);\n\nstd::shared_ptr<Pane> focusedPane() const;\nvoid setFocus(int paneId);\nvoid focusNextPane();\nvoid focusPreviousPane();\nvoid collectPanes(const NodePtr& node, std::vector<int>& out) const;\n\nvoid selectTab(int oneBased);\nvoid newTab(int columns, int rows);\nvoid closeTab();\n\nvoid splitFocused(bool vertical, int columns, int rows);\nvoid splitWindow(bool vertical, int columns, int rows);\nvoid closePane(int columns, int rows);\n\nLayoutSnapshot snapshot() const;\nvoid restore(const LayoutSnapshot& snapshot, int width, int height);\nvoid reset(int columns, int rows);",
+                    "content": "Public Members\n\nWorkspace(std::string shell, int scrollback, std::function<void(int)> onData);\n\nvoid createInitial(int columns, int rows);\nstd::vector<Tab>& tabs() { return tabs_; }\nconst std::vector<Tab>& tabs() const { return tabs_; }\nTab& active() { return tabs_[active_]; }\nint activeIndex() const { return active_; }\nint tabCount() const { return static_cast<int>(tabs_.size()); }\nstd::string tabLabel(int index) const;\nvoid setTabName(std::string name);\n\nstd::shared_ptr<Pane> focusedPane() const;\nbool hasClockPane() const;\nvoid setFocus(int paneId);\nvoid focusNextPane();\nvoid focusPreviousPane();\nvoid collectPanes(const NodePtr& node, std::vector<int>& out) const;\n\nvoid selectTab(int oneBased);\nvoid newTab(int columns, int rows);\nvoid closeTab();\n\nvoid splitFocused(bool vertical, int columns, int rows);\nvoid splitWindow(bool vertical, int columns, int rows);\nvoid closePane(int columns, int rows);\n\nLayoutSnapshot snapshot() const;\nvoid restore(const LayoutSnapshot& snapshot, int width, int height);\nvoid reset(int columns, int rows);",
                     "children": [],
                     "expanded": false
                   }
@@ -3891,7 +3905,7 @@
               {
                 "id": "67d7c474",
                 "title": "Draw Clock",
-                "content": "Draw Clock\n\nSignature: void Renderer::drawClock(ftxui::Canvas& canvas, ftxui::Color foreground, ftxui::Color background)\nMethod: drawClock\nReturns: void Renderer\nParameters:\n    canvas     ftxui::Canvas&\n    foreground ftxui::Color\n    background ftxui::Color\nCalls:\n    [drawClockGlyph]_Draw the Clock_\n    [fillRect]_Fill Rect_\n    [rectFor]_Rect For_\n    [writeText]_Write Text_\nCalled By:\n    [draw]_Renderer Draw_",
+                "content": "Draw Clock\n\nSignature: void Renderer::drawClock(ftxui::Canvas& canvas, Rect rect, ftxui::Color foreground, ftxui::Color background, bool closeHint)\nMethod: drawClock\nReturns: void Renderer\nParameters:\n    canvas     ftxui::Canvas&\n    rect       Rect\n    foreground ftxui::Color\n    background ftxui::Color\n    closeHint  bool\nCalls:\n    [drawClockGlyph]_Draw the Clock_\n    [fillRect]_Fill Rect_\n    [writeText]_Write Text_\nCalled By:\n    [draw]_Renderer Draw_",
                 "children": [],
                 "expanded": false
               },
@@ -3982,7 +3996,7 @@
               {
                 "id": "cbf305bc",
                 "title": "Rect For",
-                "content": "Rect For\n\nSignature: std::optional<Rect> Renderer::rectFor(int paneId) const\nMethod: rectFor\nReturns: std::optional<Rect> Renderer\nQualifiers: const\nParameters:\n    paneId int\nCalls: (none found)\nCalled By:\n    [focusDirection]_Directional Pane Focus_\n    [drawClock]_Draw Clock_",
+                "content": "Rect For\n\nSignature: std::optional<Rect> Renderer::rectFor(int paneId) const\nMethod: rectFor\nReturns: std::optional<Rect> Renderer\nQualifiers: const\nParameters:\n    paneId int\nCalls: (none found)\nCalled By:\n    [focusDirection]_Directional Pane Focus_",
                 "children": [],
                 "expanded": false
               },
@@ -4044,7 +4058,7 @@
                   {
                     "id": "245619b7",
                     "title": "Private Members",
-                    "content": "Private Members\n\nvoid buildLayout(const NodePtr& node, Rect area);\nvoid drawPane(ftxui::Canvas& canvas, const PaneRect& entry,\nftxui::Color foreground, ftxui::Color background);\nvoid drawTabs(ftxui::Canvas& canvas, int width, int y,\nftxui::Color foreground, ftxui::Color background);\nvoid drawStatus(ftxui::Canvas& canvas, int width, int y,\nftxui::Color foreground, ftxui::Color background);\nvoid drawHelp(ftxui::Canvas& canvas, int width, int height,\nftxui::Color foreground, ftxui::Color background);\nvoid drawHelpDetail(ftxui::Canvas& canvas, int width, int height,\nftxui::Color foreground, ftxui::Color background);\nvoid drawClock(ftxui::Canvas& canvas,\nftxui::Color foreground, ftxui::Color background);\nvoid drawTabsOverlay(ftxui::Canvas& canvas, int width, int height,\nftxui::Color foreground, ftxui::Color background);\nvoid drawThemesOverlay(ftxui::Canvas& canvas, int width, int height,\nftxui::Color foreground, ftxui::Color background);\nvoid drawRenameOverlay(ftxui::Canvas& canvas, int width, int height,\nftxui::Color foreground, ftxui::Color background);\nvoid drawLayoutSaveOverlay(ftxui::Canvas& canvas, int width, int height,\nftxui::Color foreground, ftxui::Color background);\nvoid drawLayoutListOverlay(ftxui::Canvas& canvas, int width, int height,\nftxui::Color foreground, ftxui::Color background);\nvoid drawPaneCommandOverlay(ftxui::Canvas& canvas, int width, int height,\nftxui::Color foreground, ftxui::Color background);\nvoid drawResizeIndicator(ftxui::Canvas& canvas, int width, int height,\nftxui::Color foreground, ftxui::Color background);\n\nApp& app_;\nstd::vector<PaneRect> paneRects_;\nstd::map<int, std::pair<int, int>> last_sizes_;\nstd::optional<Pos> cursor_position_;",
+                    "content": "Private Members\n\nvoid buildLayout(const NodePtr& node, Rect area);\nvoid drawPane(ftxui::Canvas& canvas, const PaneRect& entry,\nftxui::Color foreground, ftxui::Color background);\nvoid drawTabs(ftxui::Canvas& canvas, int width, int y,\nftxui::Color foreground, ftxui::Color background);\nvoid drawStatus(ftxui::Canvas& canvas, int width, int y,\nftxui::Color foreground, ftxui::Color background);\nvoid drawHelp(ftxui::Canvas& canvas, int width, int height,\nftxui::Color foreground, ftxui::Color background);\nvoid drawHelpDetail(ftxui::Canvas& canvas, int width, int height,\nftxui::Color foreground, ftxui::Color background);\nvoid drawClock(ftxui::Canvas& canvas, Rect rect,\nftxui::Color foreground, ftxui::Color background, bool closeHint);\nvoid drawTabsOverlay(ftxui::Canvas& canvas, int width, int height,\nftxui::Color foreground, ftxui::Color background);\nvoid drawThemesOverlay(ftxui::Canvas& canvas, int width, int height,\nftxui::Color foreground, ftxui::Color background);\nvoid drawRenameOverlay(ftxui::Canvas& canvas, int width, int height,\nftxui::Color foreground, ftxui::Color background);\nvoid drawLayoutSaveOverlay(ftxui::Canvas& canvas, int width, int height,\nftxui::Color foreground, ftxui::Color background);\nvoid drawLayoutListOverlay(ftxui::Canvas& canvas, int width, int height,\nftxui::Color foreground, ftxui::Color background);\nvoid drawPaneCommandOverlay(ftxui::Canvas& canvas, int width, int height,\nftxui::Color foreground, ftxui::Color background);\nvoid drawResizeIndicator(ftxui::Canvas& canvas, int width, int height,\nftxui::Color foreground, ftxui::Color background);\n\nApp& app_;\nstd::vector<PaneRect> paneRects_;\nstd::map<int, std::pair<int, int>> last_sizes_;\nstd::optional<Pos> cursor_position_;",
                     "children": [],
                     "expanded": false
                   },
@@ -4101,7 +4115,7 @@
           {
             "id": "afda686a",
             "title": "Lower",
-            "content": "Lower\n\nSignature: std::string lower(std::string value)\nMethod: lower\nReturns: std::string\nParameters:\n    value std::string\nCalls: (none found)\nCalled By:\n    [applySetting]_Apply Setting_\n    [containsInsensitive]_Case Insensitive Contains_\n    [load]_Load Configuration_\n    [Parse Bool]_Parse Bool_\n    [parseColor]_Parse Color_\n    [saveColorSettings]_Save the Color Settings_",
+            "content": "Lower\n\nSignature: std::string lower(std::string value)\nMethod: lower\nReturns: std::string\nParameters:\n    value std::string\nCalls: (none found)\nCalled By:\n    [applySetting]_Apply Setting_\n    [containsInsensitive]_Case Insensitive Contains_\n    [load]_Load Configuration_\n    [pane.cpp:13]_pane.cpp_\n    [Parse Bool]_Parse Bool_\n    [parseColor]_Parse Color_\n    [saveColorSettings]_Save the Color Settings_",
             "children": [],
             "expanded": false
           },
@@ -4115,7 +4129,7 @@
           {
             "id": "5df6aee9",
             "title": "Trim",
-            "content": "Trim\n\nSignature: std::string trim(std::string_view value)\nMethod: trim\nReturns: std::string\nParameters:\n    value std::string_view\nCalls: (none found)\nCalled By:\n    [applySetting]_Apply Setting_\n    [layoutSaveApply]_Apply the Layout Save_\n    [drawLayoutSaveOverlay]_Draw Layout Save Overlay_\n    [Parse Bool]_Parse Bool_\n    [parseColor]_Parse Color_",
+            "content": "Trim\n\nSignature: std::string trim(std::string_view value)\nMethod: trim\nReturns: std::string\nParameters:\n    value std::string_view\nCalls: (none found)\nCalled By:\n    [applySetting]_Apply Setting_\n    [layoutSaveApply]_Apply the Layout Save_\n    [drawLayoutSaveOverlay]_Draw Layout Save Overlay_\n    [pane.cpp:13]_pane.cpp_\n    [Parse Bool]_Parse Bool_\n    [parseColor]_Parse Color_",
             "children": [],
             "expanded": false
           },

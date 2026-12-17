@@ -198,6 +198,7 @@ namespace nexyth
             bool resize_mode_ = false;
             bool selecting_ = false;
             std::atomic<bool> clock_active_{false};
+            std::atomic<bool> clock_pane_visible_{false};
             int clock_pane_id_ = -1;
             std::string pending_;
             std::string message_;

@@ -44,6 +44,7 @@ namespace nexyth
             void setTabName(std::string name);
 
             std::shared_ptr<Pane> focusedPane() const;
+            bool hasClockPane() const;
             void setFocus(int paneId);
             void focusNextPane();
             void focusPreviousPane();
@@ -73,6 +74,7 @@ namespace nexyth
             const std::string& startupCommand = {});
             LayoutNodePtr snapshotNode(const NodePtr& node) const;
             NodePtr restoreNode(const LayoutNodePtr& node, int width, int height);
+            bool nodeHasClockPane(const NodePtr& node) const;
             void normalizeFocus(Tab& tab);
 
             std::string shell_;
