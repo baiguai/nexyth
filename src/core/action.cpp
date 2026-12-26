@@ -124,6 +124,7 @@ namespace nexyth
         add(*this, "move-down", [](App& app, const auto&) { app.moveNavigation(0, 1); });
         add(*this, "move-word-forward", [](App& app, const auto&) { app.moveNavigationWord(1); });
         add(*this, "move-word-backward", [](App& app, const auto&) { app.moveNavigationWord(-1); });
+        add(*this, "move-word-end", [](App& app, const auto&) { app.moveNavigationWordEnd(); });
         add(*this, "move-line-start", [](App& app, const auto&) { app.moveNavigationEdge(true, true); });
         add(*this, "move-line-end", [](App& app, const auto&) { app.moveNavigationEdge(false, true); });
         add(*this, "move-top", [](App& app, const auto&) { app.moveNavigationEdge(true, false); });
@@ -132,6 +133,7 @@ namespace nexyth
         add(*this, "yank", [](App& app, const auto&) { app.yank(false); });
         add(*this, "yank-line", [](App& app, const auto&) { app.yank(true); });
         add(*this, "paste", [](App& app, const auto&) { app.paste(); });
+        add(*this, "open-external-editor", [](App& app, const auto&) { app.openPaneInEditor(); });
         add(*this, "send-keys", [](App& app, const auto& args) { app.sendKeys(join(args)); });
         add(*this, "interrupt", [](App& app, const auto&) { app.sendKeys(std::string(1, '\x03')); });
     }

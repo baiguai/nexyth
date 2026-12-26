@@ -1,0 +1,16 @@
+Move to word end
+================
+Key: e
+Mode: VISUAL mode
+Action: move-word-end
+
+Moves the cursor to the end of the current/next word.
+
+WHAT IT DOES
+- Advances the visual cursor to the end of a word, like Vim's `e`.
+
+WHEN TO USE
+- Extend selection to word endings while in VISUAL mode.
+
+NOTES
+- Pair with `w` (word forward) and `b` (word backward).

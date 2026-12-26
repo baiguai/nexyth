@@ -173,10 +173,12 @@ namespace nexyth
             void scrollToEdge(bool top);
             void moveNavigation(int dx, int dy);
             void moveNavigationWord(int direction);
+            void moveNavigationWordEnd();
             void moveNavigationEdge(bool top, bool line);
             void selectHere();
             void yank(bool wholeLine);
             void paste();
+            void openPaneInEditor();
             void sendKeys(const std::string& data);
             //<<
         //!

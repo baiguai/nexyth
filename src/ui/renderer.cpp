@@ -663,7 +663,8 @@ namespace nexyth
             pixel.bold = true;
         };
 
-        const std::string mode = " " + std::string(modeName(app_.mode())) + (app_.selecting() ? " SELECT " : " ");
+        const bool showSelect = app_.selecting() && app_.mode() != Mode::Visual;
+        const std::string mode = " " + std::string(modeName(app_.mode())) + (showSelect ? " SELECT " : " ");
         writeText(canvas, 0, y, mode, modeStyle);
 
         std::ostringstream text;

@@ -1701,13 +1701,11 @@ namespace nexyth
             if (selecting_)
             {
                 selecting_ = false;
-
                 if (auto pane = workspace_.focusedPane())
                 {
                     std::lock_guard<std::mutex> lock(pane->mutex());
                     pane->buffer().clearSelection();
                 }
-
                 refresh();
                 return;
             }
@@ -1934,59 +1932,172 @@ namespace nexyth
         }
         //!
 
+        namespace
+        {
+            enum class CharClass { Space, Word, Punct };
+
+            CharClass charClass(const std::string& text)
+            {
+                if (text.empty()) return CharClass::Space;
+                const unsigned char c = static_cast<unsigned char>(text[0]);
+                if (c <= ' ' || text == " ") return CharClass::Space;
+                if (std::isalnum(c) != 0 || c == '_') return CharClass::Word;
+                return CharClass::Punct;
+            }
+
+            const Cell& cellAt(const Buffer& buffer, int x, int y)
+            {
+                static const Cell blank;
+                if (y < 0 || y >= static_cast<int>(buffer.lines().size())) return blank;
+                const auto& line = buffer.lines()[static_cast<std::size_t>(y)];
+                if (x < 0 || x >= static_cast<int>(line.size())) return blank;
+                return line[static_cast<std::size_t>(x)];
+            }
+
+            int lineLastUsed(const Buffer& buffer, int y)
+            {
+                if (y < 0 || y >= static_cast<int>(buffer.lines().size())) return 0;
+                const auto& line = buffer.lines()[static_cast<std::size_t>(y)];
+                int last = 0;
+                for (int x = 0; x < static_cast<int>(line.size()); ++x)
+                {
+                    const auto& cell = line[static_cast<std::size_t>(x)];
+                    if (!cell.text.empty() && cell.text != " ") last = x;
+                }
+                return last;
+            }
+
+            void stepForward(const Buffer& buffer, int& x, int& y, int /*start*/, int end)
+            {
+                if (y > end) return;
+                const int last = std::max(lineLastUsed(buffer, y), buffer.columns() - 1);
+                if (x < last)
+                {
+                    ++x;
+                    return;
+                }
+                if (y < end)
+                {
+                    ++y;
+                    x = 0;
+                }
+            }
+
+            void stepBackward(const Buffer& buffer, int& x, int& y, int start, int end)
+            {
+                (void)end;
+                if (y < start) return;
+                if (x > 0)
+                {
+                    --x;
+                    return;
+                }
+                if (y > start)
+                {
+                    --y;
+                    x = std::max(lineLastUsed(buffer, y), 0);
+                }
+            }
+
+            bool atEnd(const Buffer& buffer, int x, int y, int /*start*/, int end)
+            {
+                if (y > end) return true;
+                if (y < end) return false;
+                return x >= std::max(lineLastUsed(buffer, y), buffer.columns() - 1);
+            }
+
+            bool atStart(int x, int y, int start)
+            {
+                return y < start || (y == start && x <= 0);
+            }
+        }
+
         void App::moveNavigationWord(int direction) {
             auto pane = workspace_.focusedPane();
             if (!pane) return;
             std::lock_guard<std::mutex> lock(pane->mutex());
             Buffer& buffer = pane->buffer();
             const int start = buffer.visibleStart();
-            const int end =
-            std::min(static_cast<int>(buffer.lines().size()) - 1,
-            start + buffer.rows() - 1);
-            int y = buffer.navigation().y;
-            int x = buffer.navigation().x;
-            const auto isWord = [](char c) {
-            return std::isalnum(static_cast<unsigned char>(c)) != 0 || c == '_';
-            };
-            if (direction > 0) {
-            while (y <= end && y < static_cast<int>(buffer.lines().size())) {
-            const auto& line = buffer.lines()[static_cast<std::size_t>(y)];
-            while (x + 1 < buffer.columns() &&
-            static_cast<std::size_t>(x) < line.size() &&
-            line[static_cast<std::size_t>(x)].text.empty()) {
-            ++x;
+            const int end = std::min(static_cast<int>(buffer.lines().size()) - 1, start + buffer.rows() - 1);
+            int y = std::clamp(buffer.navigation().y, start, std::max(start, end));
+            int x = std::clamp(buffer.navigation().x, 0, std::max(0, buffer.columns() - 1));
+
+            if (direction > 0)
+            {
+                const CharClass initial = charClass(cellAt(buffer, x, y).text);
+                if (initial != CharClass::Space)
+                {
+                    while (!atEnd(buffer, x, y, start, end) && charClass(cellAt(buffer, x, y).text) == initial)
+                        stepForward(buffer, x, y, start, end);
+                }
+                while (!atEnd(buffer, x, y, start, end) && charClass(cellAt(buffer, x, y).text) == CharClass::Space)
+                    stepForward(buffer, x, y, start, end);
             }
-            ++x;
-            if (x < buffer.columns() && static_cast<std::size_t>(x) < line.size() &&
-            !line[static_cast<std::size_t>(x)].text.empty() &&
-            isWord(line[static_cast<std::size_t>(x)].text[0])) {
-            break;
+            else
+            {
+                if (atStart(x, y, start))
+                {
+                    refresh();
+                    return;
+                }
+                stepBackward(buffer, x, y, start, end);
+                while (!atStart(x, y, start) && charClass(cellAt(buffer, x, y).text) == CharClass::Space)
+                    stepBackward(buffer, x, y, start, end);
+                const CharClass target = charClass(cellAt(buffer, x, y).text);
+                if (target != CharClass::Space)
+                {
+                    while (true)
+                    {
+                        if (x == 0)
+                        {
+                            if (y <= start) break;
+                            const int prevY = y - 1;
+                            const int prevX = std::max(lineLastUsed(buffer, prevY), 0);
+                            if (charClass(cellAt(buffer, prevX, prevY).text) != target) break;
+                            y = prevY;
+                            x = prevX;
+                            continue;
+                        }
+                        if (charClass(cellAt(buffer, x - 1, y).text) != target) break;
+                        --x;
+                    }
+                }
             }
-            if (x >= buffer.columns()) {
-            x = 0;
-            ++y;
-            } else {
-            break;
+
+            buffer.setNavigation({std::clamp(x, 0, buffer.columns() - 1), std::clamp(y, start, std::max(start, end))});
+            refresh();
+        }
+
+        void App::moveNavigationWordEnd() {
+            auto pane = workspace_.focusedPane();
+            if (!pane) return;
+            std::lock_guard<std::mutex> lock(pane->mutex());
+            Buffer& buffer = pane->buffer();
+            const int start = buffer.visibleStart();
+            const int end = std::min(static_cast<int>(buffer.lines().size()) - 1, start + buffer.rows() - 1);
+            int y = std::clamp(buffer.navigation().y, start, std::max(start, end));
+            int x = std::clamp(buffer.navigation().x, 0, std::max(0, buffer.columns() - 1));
+
+            if (!atEnd(buffer, x, y, start, end)) stepForward(buffer, x, y, start, end);
+            while (!atEnd(buffer, x, y, start, end) && charClass(cellAt(buffer, x, y).text) == CharClass::Space)
+                stepForward(buffer, x, y, start, end);
+
+            const CharClass target = charClass(cellAt(buffer, x, y).text);
+            if (target != CharClass::Space)
+            {
+                while (!atEnd(buffer, x, y, start, end))
+                {
+                    int nx = x;
+                    int ny = y;
+                    stepForward(buffer, nx, ny, start, end);
+                    if (nx == x && ny == y) break;
+                    if (charClass(cellAt(buffer, nx, ny).text) != target) break;
+                    x = nx;
+                    y = ny;
+                }
             }
-            }
-            } else {
-            while (y >= start && y < static_cast<int>(buffer.lines().size())) {
-            const auto& line = buffer.lines()[static_cast<std::size_t>(y)];
-            --x;
-            if (x < 0) {
-            x = buffer.columns() - 1;
-            --y;
-            continue;
-            }
-            if (static_cast<std::size_t>(x) < line.size() &&
-            !line[static_cast<std::size_t>(x)].text.empty() &&
-            isWord(line[static_cast<std::size_t>(x)].text[0])) {
-            break;
-            }
-            }
-            }
-            buffer.setNavigation({std::clamp(x, 0, buffer.columns() - 1),
-            std::clamp(y, start, std::max(start, end))});
+
+            buffer.setNavigation({std::clamp(x, 0, buffer.columns() - 1), std::clamp(y, start, std::max(start, end))});
             refresh();
         }
 
@@ -2185,7 +2296,19 @@ namespace nexyth
         */
         void App::startSelection()
         {
-            if (mode_ != Mode::Visual || selecting_) return;
+            if (mode_ != Mode::Visual) return;
+
+            if (selecting_)
+            {
+                selecting_ = false;
+                if (auto pane = workspace_.focusedPane())
+                {
+                    std::lock_guard<std::mutex> lock(pane->mutex());
+                    pane->buffer().clearSelection();
+                }
+                refresh();
+                return;
+            }
 
             if (auto pane = workspace_.focusedPane())
             {
@@ -2231,6 +2354,71 @@ namespace nexyth
             selecting_ = false;
             setMode(Mode::Normal);
             statusMessage("yanked " + std::to_string(clipboard_.size()) + " bytes");
+        }
+        //!
+
+        /*!
+            Open Pane In Editor
+
+            !_method
+        */
+        void App::openPaneInEditor()
+        {
+            auto pane = workspace_.focusedPane();
+            if (!pane) return;
+
+            std::string content;
+            {
+                std::lock_guard<std::mutex> lock(pane->mutex());
+                const auto& lines = pane->buffer().lines();
+                for (std::size_t i = 0; i < lines.size(); ++i)
+                {
+                    std::string line;
+                    for (const auto& cell : lines[i]) line += cell.text;
+                    while (!line.empty() && (line.back() == ' ' || line.back() == '\0')) line.pop_back();
+                    content += line;
+                    if (i + 1 < lines.size()) content += '\n';
+                }
+            }
+            while (!content.empty() && content.back() == '\n') content.pop_back();
+
+            const auto temp = std::filesystem::temp_directory_path() / "nexyth-pane.txt";
+            {
+                std::ofstream out(temp, std::ios::binary | std::ios::trunc);
+                if (!out)
+                {
+                    statusMessage("failed to write pane buffer");
+                    return;
+                }
+                out << content;
+            }
+
+            std::string editor;
+#ifdef _WIN32
+            editor = "notepad";
+#else
+            if (const char* v = std::getenv("VISUAL"); v && *v) editor = v;
+            else if (const char* e = std::getenv("EDITOR"); e && *e) editor = e;
+            else editor = "vi";
+#endif
+            const std::string path = temp.string();
+            std::string command = editor + " \"" + path + "\"";
+
+            if (screen_)
+            {
+                screen_->WithRestoredIO([&]() {
+                    const int rc = std::system(command.c_str());
+                    (void)rc;
+                });
+            }
+            else
+            {
+                const int rc = std::system(command.c_str());
+                (void)rc;
+            }
+
+            refresh();
+            statusMessage("opened pane in " + editor);
         }
         //!
 
