@@ -1294,6 +1294,8 @@
                     { key: "gg", mode: "NORMAL", description: "Go to the start of the note" },
                     { key: "#gg", mode: "NORMAL", description: "Go to the specified line (where # is a number)" },
                     { key: "G", mode: "NORMAL", description: "Go to the end of the note" },
+                    { key: ">", mode: "NORMAL", description: "Go to the next blank line" },
+                    { key: "<", mode: "NORMAL", description: "Go to the previous blank line" },
                     { key: "V", mode: "NORMAL", description: "Enter line select mode" },
                     { key: "v", mode: "NORMAL", description: "Enter standard select mode" },
                     { key: "x", mode: "NORMAL", description: "Delete the character under the cursor" },
@@ -1379,6 +1381,8 @@
                     { key: "$", mode: "NORMAL", description: "Move to end of line" },
                     { key: "gg", mode: "NORMAL", description: "Move to top of file" },
                     { key: "G", mode: "NORMAL", description: "Move to bottom of file" },
+                    { key: ">", mode: "NORMAL", description: "Move to next blank line" },
+                    { key: "<", mode: "NORMAL", description: "Move to previous blank line" },
                     { key: "i", mode: "NORMAL", description: "Enter INSERT mode" },
                     { key: "M", mode: "NORMAL", description: "Bookmark current node - at the current line" },
                     { key: "a", mode: "NORMAL", description: "Enter INSERT mode after cursor" },
@@ -3062,6 +3066,41 @@
                             moveChar(bufEnd, false);
                             performed = true;
                             scrollToCursor();
+                            break;
+                        case '>': // Next blank line
+                        case '<': // Previous blank line
+                            const textBL = editorArea.value;
+                            const posBL = editorArea.selectionStart;
+                            const linesBL = textBL.split("\n");
+                            const curLineBL = textBL.slice(0, posBL).split("\n").length - 1;
+                            const lastLineBL = textBL.endsWith("\n") ? linesBL.length - 2 : linesBL.length - 1;
+                            let targetBL = -1;
+                            if (e.key === ">") {
+                                let left = mode_repeat;
+                                for (let i = curLineBL + 1; i <= lastLineBL && left > 0; i++) {
+                                    if (/^\s*$/.test(linesBL[i])) {
+                                        left--;
+                                        targetBL = i;
+                                    }
+                                }
+                            } else {
+                                let left = mode_repeat;
+                                for (let i = curLineBL - 1; i >= 0 && left > 0; i--) {
+                                    if (/^\s*$/.test(linesBL[i])) {
+                                        left--;
+                                        targetBL = i;
+                                    }
+                                }
+                            }
+                            if (targetBL !== -1) {
+                                let offsetBL = 0;
+                                for (let i = 0; i < targetBL; i++) {
+                                    offsetBL = textBL.indexOf("\n", offsetBL) + 1;
+                                }
+                                moveChar(offsetBL, false);
+                                performed = true;
+                                scrollToCursor();
+                            }
                             break;
                         case 'M': // Bookmark current note and line
                             setMark(e, getCurrentLineNumber());
