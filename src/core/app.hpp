@@ -177,8 +177,8 @@ namespace nexyth
             void moveNavigationEdge(bool top, bool line);
             void selectHere();
             void yank(bool wholeLine);
+            void copyPaneAll();
             void paste();
-            void openPaneInEditor();
             void sendKeys(const std::string& data);
             //<<
         //!

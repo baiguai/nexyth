@@ -2358,11 +2358,11 @@ namespace nexyth
         //!
 
         /*!
-            Open Pane In Editor
+            Copy Pane All
 
             !_method
         */
-        void App::openPaneInEditor()
+        void App::copyPaneAll()
         {
             auto pane = workspace_.focusedPane();
             if (!pane) return;
@@ -2375,50 +2375,17 @@ namespace nexyth
                 {
                     std::string line;
                     for (const auto& cell : lines[i]) line += cell.text;
-                    while (!line.empty() && (line.back() == ' ' || line.back() == '\0')) line.pop_back();
+                    while (!line.empty() && (line.back() == ' ' || line.back() == '\t' || line.back() == '\0')) line.pop_back();
                     content += line;
                     if (i + 1 < lines.size()) content += '\n';
                 }
             }
+
             while (!content.empty() && content.back() == '\n') content.pop_back();
 
-            const auto temp = std::filesystem::temp_directory_path() / "nexyth-pane.txt";
-            {
-                std::ofstream out(temp, std::ios::binary | std::ios::trunc);
-                if (!out)
-                {
-                    statusMessage("failed to write pane buffer");
-                    return;
-                }
-                out << content;
-            }
-
-            std::string editor;
-#ifdef _WIN32
-            editor = "notepad";
-#else
-            if (const char* v = std::getenv("VISUAL"); v && *v) editor = v;
-            else if (const char* e = std::getenv("EDITOR"); e && *e) editor = e;
-            else editor = "vi";
-#endif
-            const std::string path = temp.string();
-            std::string command = editor + " \"" + path + "\"";
-
-            if (screen_)
-            {
-                screen_->WithRestoredIO([&]() {
-                    const int rc = std::system(command.c_str());
-                    (void)rc;
-                });
-            }
-            else
-            {
-                const int rc = std::system(command.c_str());
-                (void)rc;
-            }
-
-            refresh();
-            statusMessage("opened pane in " + editor);
+            clipboard_ = content;
+            emitClipboard(clipboard_);
+            statusMessage("copied pane (" + std::to_string(clipboard_.size()) + " bytes)");
         }
         //!
 

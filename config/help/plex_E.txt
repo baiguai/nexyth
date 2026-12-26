@@ -1,0 +1,18 @@
+Copy entire pane buffer
+=======================
+Key: E
+Mode: PLEX mode
+Action: copy-pane
+
+Copies the full text content of the focused pane to the clipboard.
+
+WHAT IT DOES
+- Reads the pane's buffer text (all lines) and copies it to the clipboard.
+- Trims trailing spaces/tabs from each line for clean paste.
+- Reports the copied size in the status line.
+
+WHEN TO USE
+- When you want to paste pane contents into an external editor to select/copy.
+
+NOTES
+- Requires binding: `bind plex E copy-pane` in your config.

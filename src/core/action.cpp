@@ -133,7 +133,7 @@ namespace nexyth
         add(*this, "yank", [](App& app, const auto&) { app.yank(false); });
         add(*this, "yank-line", [](App& app, const auto&) { app.yank(true); });
         add(*this, "paste", [](App& app, const auto&) { app.paste(); });
-        add(*this, "open-external-editor", [](App& app, const auto&) { app.openPaneInEditor(); });
+        add(*this, "copy-pane", [](App& app, const auto&) { app.copyPaneAll(); });
         add(*this, "send-keys", [](App& app, const auto& args) { app.sendKeys(join(args)); });
         add(*this, "interrupt", [](App& app, const auto&) { app.sendKeys(std::string(1, '\x03')); });
     }
